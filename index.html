@@ -11,13 +11,21 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,600;0,8..60,700;1,8..60,600&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap"
     rel="stylesheet"
   >
   <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- Top Civic Ribbon (Distinct from ESML's single-bar academic header) -->
+  <div class="top-ribbon">
+    <div class="container top-ribbon-inner">
+      <span><strong>PH-Collective</strong> (Working Name) · A Youth-Led Public Health Collective</span>
+      <span>Kerala, India · Founding Phase (0–3 Months)</span>
+    </div>
+  </div>
 
   <!-- Semantic Header with Single Responsive Navigation Tree -->
   <header class="site-header" id="site-header">
@@ -26,7 +34,7 @@
         <span class="brand-mark" aria-hidden="true">PH</span>
         <span class="brand-text">
           <span class="brand-name" data-brand-name>PH-Collective</span>
-          <span class="brand-sub">Youth-Led Public Health · Kerala</span>
+          <span class="brand-sub">All for Health · Kerala</span>
         </span>
       </a>
 
@@ -54,7 +62,7 @@
           <li><a href="#themes" data-route="themes">Thematic Areas</a></li>
           <li><a href="#team" data-route="team">Team</a></li>
           <li><a href="#governance" data-route="governance">Roadmap &amp; Governance</a></li>
-          <li><a href="#join" data-route="join" class="nav-cta">Join the Collective</a></li>
+          <li><a href="#join" data-route="join" class="nav-cta">Join Collective</a></li>
         </ul>
       </nav>
     </div>
@@ -62,77 +70,70 @@
 
   <main id="main-content" tabindex="-1">
     <!-- ===================================================================
-         VIEW 1: HOME / OVERVIEW
+         VIEW 1: HOME / OVERVIEW (Full-Bleed Espresso Hero + Docked 4-Pillar Strip)
          =================================================================== -->
     <section class="view-panel is-active" id="view-home" data-view="home" aria-labelledby="home-heading">
       <div class="hero">
-        <div class="container hero-grid">
-          <div>
-            <div class="hero-meta">
-              <span>Kerala, India</span>
-              <span>Founding Phase · 0–3 Months</span>
-              <span>Multidisciplinary &amp; Youth-Led</span>
-            </div>
+        <div class="container">
+          <div class="hero-content">
+            <span class="hero-eyebrow">Youth-Led · Multidisciplinary · Public Health Action</span>
             <h1 class="hero-title" id="home-heading">
-              All for Health: Building Perspectives. Mobilising People.
+              All for Health: <span class="hero-highlight">Building Perspectives.</span> Mobilising People.
             </h1>
             <p class="lead hero-lead">
-              <strong data-brand-name>PH-Collective</strong> is a youth-led, multidisciplinary public health collective
-              connecting health-science students, community medicine practitioners, researchers, and communities across
-              Kerala to advance population-health education, field learning, research, and collective action.
+              <strong data-brand-name>PH-Collective</strong> brings together health-science students, community
+              medicine practitioners, researchers, and communities across Kerala to champion population-health
+              education, field learning, interdisciplinary research, and collective action.
             </p>
             <div class="btn-group">
               <a class="btn btn-primary" href="#join" data-route="join">Join the Collective</a>
-              <a class="btn btn-secondary" href="#programmes" data-route="programmes">Explore Programmes</a>
-              <a class="btn btn-secondary" href="#team" data-route="team">Meet the Team</a>
+              <a class="btn btn-on-dark" href="#team" data-route="team">Meet the Team</a>
+              <a class="btn btn-on-dark" href="#programmes" data-route="programmes">Explore Programmes</a>
             </div>
           </div>
+        </div>
 
-          <aside class="model-ledger" aria-label="Collective Architecture at a Glance">
-            <div class="model-ledger-title">How PH-Collective Works</div>
-            <ul class="ledger-list">
-              <li class="ledger-item">
-                <span class="ledger-num">02</span>
-                <div class="ledger-desc">
-                  <strong>Foundational Visions</strong>
-                  <span>Building student public health perspectives &amp; mobilising society for shared health.</span>
-                </div>
-              </li>
-              <li class="ledger-item">
-                <span class="ledger-num">03</span>
-                <div class="ledger-desc">
-                  <strong>Functional Coordination Wings</strong>
-                  <span>Community Education, Research &amp; Collaboration, and Digital Public Health.</span>
-                </div>
-              </li>
-              <li class="ledger-item">
-                <span class="ledger-num">06</span>
-                <div class="ledger-desc">
-                  <strong>Core Programme Pillars</strong>
-                  <span>Including <em>Young Public Health Champions</em> &amp; monthly <em>Public Health Conversations</em>.</span>
-                </div>
-              </li>
-              <li class="ledger-item">
-                <span class="ledger-num">07</span>
-                <div class="ledger-desc">
-                  <strong>Open Membership Pathways</strong>
-                  <span>From students and youth volunteers to researchers and institutional collaborators.</span>
-                </div>
-              </li>
-            </ul>
-            <p class="ledger-footnote">
-              Working name: <strong data-brand-name>PH-Collective</strong> (subject to final naming during Phase 1 identity establishment).
-            </p>
-          </aside>
+        <!-- Docked Horizontal Conceptual Model Strip -->
+        <div class="hero-strip" aria-label="Collective Architecture at a Glance">
+          <div class="container hero-strip-grid">
+            <div class="strip-cell">
+              <span class="strip-num">02</span>
+              <div class="strip-text">
+                <strong>Foundational Visions</strong>
+                <span>Student public health perspectives &amp; All for Health.</span>
+              </div>
+            </div>
+            <div class="strip-cell">
+              <span class="strip-num">03</span>
+              <div class="strip-text">
+                <strong>Functional Wings</strong>
+                <span>Education &amp; Community, Research, and Digital Health.</span>
+              </div>
+            </div>
+            <div class="strip-cell">
+              <span class="strip-num">06</span>
+              <div class="strip-text">
+                <strong>Programme Pillars</strong>
+                <span>Flagships, monthly dialogues &amp; field mentorship.</span>
+              </div>
+            </div>
+            <div class="strip-cell">
+              <span class="strip-num">07</span>
+              <div class="strip-text">
+                <strong>Membership Pathways</strong>
+                <span>Open to students, youth, faculty &amp; institutions.</span>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
 
-      <!-- Goal-Directed Persona Pathways (Alan Cooper) -->
+      <!-- Goal-Directed Persona Pathways -->
       <div class="section">
         <div class="container">
           <div class="section-header">
             <span class="eyebrow">Start Where You Are</span>
-            <h2>Designed for every contributor to population health</h2>
+            <h2>Built for every contributor to population health</h2>
             <p class="lead">
               Health is shaped beyond clinic walls—by social, economic, environmental, and behavioural determinants.
               Choose the pathway that matches your role.
@@ -143,7 +144,7 @@
       </div>
 
       <!-- Dual Vision Snapshot -->
-      <div class="section section-tint">
+      <div class="section section-surface">
         <div class="container">
           <div class="section-header">
             <span class="eyebrow">Dual Vision</span>
@@ -157,7 +158,7 @@
         </div>
       </div>
 
-      <!-- Mission Band -->
+      <!-- Bold Terracotta Mission Callout -->
       <div class="mission-band">
         <div class="container" style="display: grid; gap: 1rem;">
           <span class="eyebrow">Our Mission</span>
@@ -167,7 +168,7 @@
           </h2>
           <div class="btn-group" style="margin-block-start: 0.5rem;">
             <a class="btn btn-secondary" href="#vision" data-route="vision">Read Full Mandate &amp; Principles</a>
-            <a class="btn btn-secondary" href="#governance" data-route="governance">View Roadmap &amp; M&amp;E</a>
+            <a class="btn btn-on-dark" href="#governance" data-route="governance">View Roadmap &amp; M&amp;E</a>
           </div>
         </div>
       </div>
@@ -199,7 +200,7 @@
         </div>
       </div>
 
-      <div class="section section-tint">
+      <div class="section section-surface">
         <div class="container">
           <div class="section-header">
             <span class="eyebrow">Core Objectives</span>
@@ -258,7 +259,7 @@
         </div>
       </div>
 
-      <div class="section section-tint">
+      <div class="section section-surface">
         <div class="container">
           <div class="section-header">
             <span class="eyebrow">Programme Portfolio</span>
@@ -296,7 +297,7 @@
     </section>
 
     <!-- ===================================================================
-         VIEW 5: THE TEAM (WITH EDITORIAL SVG AVATARS)
+         VIEW 5: THE TEAM (WITH WARM EDITORIAL SVG AVATARS)
          =================================================================== -->
     <section class="view-panel" id="view-team" data-view="team" aria-labelledby="team-heading" hidden>
       <div class="page-banner">
@@ -315,7 +316,6 @@
         <div class="container">
           <div class="filter-bar" id="team-filters" role="group" aria-label="Filter team directory by group"></div>
 
-          <!-- Founding Team -->
           <div class="team-group" data-team-section="founding">
             <div class="team-group-header">
               <h2>Founding Team</h2>
@@ -324,7 +324,6 @@
             <div class="grid-2" id="team-founding"></div>
           </div>
 
-          <!-- Regional & Student Coordination -->
           <div class="team-group" data-team-section="coordination">
             <div class="team-group-header">
               <h2>Regional &amp; Student Coordination</h2>
@@ -333,7 +332,6 @@
             <div class="grid-2" id="team-coordination"></div>
           </div>
 
-          <!-- Proposed Patrons -->
           <div class="team-group" data-team-section="patrons">
             <div class="team-group-header">
               <h2>Patrons (Proposed)</h2>
@@ -342,7 +340,6 @@
             <div class="grid-3" id="team-patrons"></div>
           </div>
 
-          <!-- Functional Wings & Multidisciplinary Volunteer Network -->
           <div class="team-group" data-team-section="network">
             <div class="team-group-header">
               <h2>Programme Coordination Wings &amp; Student Volunteer Network</h2>
@@ -351,7 +348,7 @@
             <div class="grid-3" id="team-wings" style="margin-block-end: 1.5rem;"></div>
 
             <div class="card">
-              <span class="tag">Student &amp; Youth Volunteers</span>
+              <span class="tag tag-olive">Student &amp; Youth Volunteers</span>
               <h3>A Multidisciplinary Campus &amp; Youth Network</h3>
               <p class="member-meta">
                 Coordinated through institutional and campus-level coordinators, welcoming students and young
@@ -407,7 +404,7 @@
         </div>
       </div>
 
-      <div class="section section-tint">
+      <div class="section section-surface">
         <div class="container grid-2">
           <div>
             <div class="section-header" style="margin-block-end: 1.4rem;">

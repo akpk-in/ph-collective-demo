@@ -1,47 +1,54 @@
 /* ==========================================================================
-   PH-Collective — Editorial Public Health Design System
-   Vanilla CSS · Accessible · Responsive · Modern Web Guidance Compliant
+   PH-Collective — Distinct Civic Public Health Visual Identity
+   Palette: Laterite Terracotta · Kasavu Sandstone · Warm Espresso · Ochre
+   Deliberately separated from teal/slate computational aesthetics.
+   Vanilla CSS · WCAG AA+ · Modern Web Guidance Compliant
    ========================================================================== */
 
 :root {
-  /* Curated HSL Editorial Palette */
-  --bg-canvas: hsl(42, 33%, 98%);
-  --bg-surface: hsl(0, 0%, 100%);
-  --bg-tint: hsl(154, 24%, 94%);
-  --bg-warm: hsl(34, 34%, 94%);
-  --bg-ink: hsl(176, 42%, 14%);
+  /* Warm Laterite & Sandstone Civic Palette (Zero Teal / Zero Navy) */
+  --bg-canvas: hsl(34, 38%, 95%);        /* Sun-warmed sandstone */
+  --bg-surface: hsl(0, 0%, 100%);        /* Crisp chalk */
+  --bg-tint: hsl(33, 35%, 90%);          /* Deeper warm linen */
+  --bg-espresso: hsl(15, 22%, 12%);      /* Deep peppercorn espresso */
+  --bg-espresso-elev: hsl(15, 19%, 17%); /* Elevated espresso surface */
 
-  --ink-primary: hsl(180, 20%, 13%);
-  --ink-secondary: hsl(180, 11%, 33%);
-  --ink-muted: hsl(180, 8%, 44%);
-  --ink-on-dark: hsl(42, 33%, 97%);
-  --ink-on-dark-muted: hsl(160, 16%, 80%);
+  --ink-primary: hsl(16, 22%, 12%);      /* Deep espresso ink (16.5:1 on white) */
+  --ink-secondary: hsl(18, 13%, 31%);    /* Warm umber body ink (8.0:1 on white) */
+  --ink-muted: hsl(20, 10%, 42%);        /* Muted clay ink */
+  --ink-on-dark: hsl(36, 44%, 96%);      /* Warm ivory on dark */
+  --ink-on-dark-muted: hsl(30, 18%, 76%);
 
-  --brand-primary: hsl(172, 68%, 19%);
-  --brand-primary-hover: hsl(172, 72%, 14%);
-  --brand-primary-soft: hsl(164, 34%, 90%);
-  --brand-accent: hsl(16, 58%, 44%);
-  --brand-accent-soft: hsl(18, 52%, 93%);
+  --brand-primary: hsl(10, 64%, 40%);        /* Laterite terracotta (#A63A24) */
+  --brand-primary-hover: hsl(10, 68%, 32%);  /* Deep kiln terracotta */
+  --brand-primary-soft: hsl(14, 65%, 94%);   /* Soft clay wash */
+  --brand-ochre: hsl(35, 86%, 30%);          /* Deep brass ochre (accessible text) */
+  --brand-ochre-bright: hsl(39, 72%, 69%);   /* Warm ochre on dark */
+  --brand-ochre-soft: hsl(40, 74%, 92%);     /* Soft ochre tint */
+  --brand-olive: hsl(96, 20%, 30%);          /* Muted botanical olive for secondary badges */
+  --brand-olive-soft: hsl(92, 24%, 92%);
 
-  --border-subtle: hsl(38, 16%, 87%);
-  --border-strong: hsl(174, 18%, 74%);
+  --border-subtle: hsl(32, 22%, 83%);
+  --border-strong: hsl(24, 18%, 68%);
+  --border-on-dark: hsla(36, 32%, 86%, 0.16);
 
-  --status-error: hsl(4, 70%, 44%);
-  --status-error-bg: hsl(5, 76%, 96%);
-  --status-valid: hsl(146, 62%, 28%);
+  --status-error: hsl(354, 72%, 42%);
+  --status-error-bg: hsl(355, 80%, 96%);
+  --status-valid: hsl(122, 46%, 28%);
 
-  /* Typography */
-  --font-serif: "Source Serif 4", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
-  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  /* Humanist Modern Display + Warm Sans (No Literary Serif / No Monospace Kickers) */
+  --font-display: "Bricolage Grotesque", "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 
-  /* Spacing & Layout */
+  /* Spacing & Shape (Warmer, more tactile radii) */
   --container-max: 74rem;
-  --radius-sm: 0.375rem;
-  --radius-md: 0.75rem;
-  --radius-lg: 1.125rem;
-  --shadow-sm: 0 1px 2px hsla(180, 20%, 13%, 0.05), 0 1px 3px hsla(180, 20%, 13%, 0.04);
-  --shadow-md: 0 10px 30px -12px hsla(180, 25%, 12%, 0.14);
-  --shadow-lg: 0 24px 48px -16px hsla(180, 25%, 10%, 0.22);
+  --radius-sm: 0.5rem;
+  --radius-md: 1rem;
+  --radius-lg: 1.35rem;
+  --radius-pill: 999px;
+  --shadow-sm: 0 2px 6px hsla(16, 28%, 14%, 0.05);
+  --shadow-md: 0 14px 32px -14px hsla(16, 30%, 12%, 0.14);
+  --shadow-lg: 0 24px 52px -18px hsla(16, 30%, 10%, 0.28);
 }
 
 *,
@@ -87,9 +94,9 @@ a:hover {
 }
 
 :focus-visible {
-  outline: 2.5px solid var(--brand-accent);
+  outline: 2.5px solid var(--brand-primary);
   outline-offset: 3px;
-  border-radius: 0.25rem;
+  border-radius: 0.3rem;
 }
 
 /* Accessibility Utility */
@@ -110,12 +117,12 @@ a:hover {
   inset-block-start: -4rem;
   inset-inline-start: 1rem;
   z-index: 100;
-  padding: 0.65rem 1.1rem;
+  padding: 0.65rem 1.15rem;
   background: var(--brand-primary);
   color: var(--ink-on-dark);
-  font-weight: 600;
+  font-weight: 700;
   text-decoration: none;
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-pill);
 }
 
 .skip-link:focus {
@@ -135,15 +142,37 @@ a:hover {
 }
 
 /* ==========================================================================
-   Site Header & Responsive Popover Navigation (Modern Web Guidance)
+   Two-Tier Civic Header & Responsive Popover Navigation (Modern Web Guidance)
    ========================================================================== */
+.top-ribbon {
+  background: var(--bg-espresso);
+  color: var(--ink-on-dark-muted);
+  font-size: 0.78rem;
+  font-weight: 500;
+  border-block-end: 1px solid var(--border-on-dark);
+}
+
+.top-ribbon-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem 1.25rem;
+  padding-block: 0.45rem;
+}
+
+.top-ribbon strong {
+  color: var(--brand-ochre-bright);
+  font-weight: 600;
+}
+
 .site-header {
   position: sticky;
   inset-block-start: 0;
   z-index: 40;
-  background: hsla(42, 33%, 98%, 0.94);
-  backdrop-filter: blur(10px);
+  background: var(--bg-surface);
   border-block-end: 1px solid var(--border-subtle);
+  box-shadow: 0 1px 0 hsla(16, 25%, 14%, 0.03);
 }
 
 .header-inner {
@@ -152,7 +181,7 @@ a:hover {
   justify-content: space-between;
   gap: 1.25rem;
   min-block-size: 4.5rem;
-  padding-block: 0.65rem;
+  padding-block: 0.6rem;
 }
 
 .header-inner > * {
@@ -167,7 +196,7 @@ a:hover {
 .site-brand {
   display: inline-flex;
   align-items: center;
-  gap: 0.7rem;
+  gap: 0.72rem;
   text-decoration: none;
   color: var(--ink-primary);
 }
@@ -175,28 +204,28 @@ a:hover {
 .brand-mark {
   display: grid;
   place-items: center;
-  inline-size: 2.35rem;
-  block-size: 2.35rem;
-  border-radius: 0.55rem;
+  inline-size: 2.45rem;
+  block-size: 2.45rem;
+  border-radius: var(--radius-pill);
   background: var(--brand-primary);
   color: var(--ink-on-dark);
-  font-family: var(--font-serif);
-  font-weight: 700;
-  font-size: 1.05rem;
-  letter-spacing: -0.02em;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 0.98rem;
+  letter-spacing: -0.03em;
 }
 
 .brand-text {
   display: flex;
   flex-direction: column;
-  line-height: 1.15;
+  line-height: 1.12;
 }
 
 .brand-name {
-  font-family: var(--font-serif);
+  font-family: var(--font-display);
   font-weight: 700;
-  font-size: 1.15rem;
-  letter-spacing: -0.015em;
+  font-size: 1.18rem;
+  letter-spacing: -0.025em;
 }
 
 .brand-sub {
@@ -215,14 +244,14 @@ a:hover {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  padding: 0.5rem 0.9rem;
+  padding: 0.5rem 1rem;
   font: inherit;
-  font-size: 0.9rem;
-  font-weight: 600;
+  font-size: 0.88rem;
+  font-weight: 700;
   color: var(--ink-primary);
-  background: var(--bg-surface);
+  background: var(--bg-canvas);
   border: 1px solid var(--border-strong);
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-pill);
   cursor: pointer;
 }
 
@@ -259,15 +288,15 @@ a:hover {
 
 .site-menu[popover]:is(:popover-open, .\:popover-open) {
   display: grid;
-  gap: 0.2rem;
+  gap: 0.25rem;
 }
 
 .site-menu a {
   display: block;
-  padding: 0.6rem 0.85rem;
-  border-radius: var(--radius-sm);
+  padding: 0.55rem 0.9rem;
+  border-radius: var(--radius-pill);
   text-decoration: none;
-  font-size: 0.92rem;
+  font-size: 0.9rem;
   font-weight: 500;
   color: var(--ink-secondary);
   position: relative;
@@ -275,23 +304,14 @@ a:hover {
 
 .site-menu a:hover {
   color: var(--ink-primary);
-  background: var(--bg-tint);
+  background: var(--bg-canvas);
 }
 
 .site-menu a[aria-current="page"] {
   color: var(--brand-primary);
   font-weight: 700;
   background: var(--brand-primary-soft);
-}
-
-.site-menu a[aria-current="page"]::before {
-  content: "";
-  position: absolute;
-  inset-inline-start: 0;
-  inset-block: 0.45rem;
-  inline-size: 3px;
-  border-radius: 2px;
-  background: var(--brand-primary);
+  box-shadow: inset 0 0 0 1.5px hsla(10, 64%, 40%, 0.35);
 }
 
 .site-menu .nav-cta {
@@ -299,7 +319,7 @@ a:hover {
   background: var(--brand-primary);
   color: var(--ink-on-dark);
   text-align: center;
-  font-weight: 600;
+  font-weight: 700;
 }
 
 .site-menu .nav-cta:hover {
@@ -310,11 +330,7 @@ a:hover {
 .site-menu .nav-cta[aria-current="page"] {
   background: var(--brand-primary-hover);
   color: var(--ink-on-dark);
-  box-shadow: inset 0 0 0 2px var(--brand-accent);
-}
-
-.site-menu .nav-cta[aria-current="page"]::before {
-  display: none;
+  box-shadow: inset 0 0 0 2px var(--brand-ochre-bright);
 }
 
 /* Wide Inline Layout */
@@ -326,7 +342,7 @@ a:hover {
   position: static;
   display: flex;
   align-items: center;
-  gap: 0.2rem;
+  gap: 0.25rem;
   inline-size: auto;
   max-inline-size: none;
   block-size: auto;
@@ -344,31 +360,13 @@ a:hover {
 }
 
 .site-header.is-wide .site-menu a {
-  padding: 0.45rem 0.72rem;
-  background: transparent;
-}
-
-.site-header.is-wide .site-menu a:hover {
-  background: var(--bg-tint);
-}
-
-.site-header.is-wide .site-menu a[aria-current="page"] {
-  background: transparent;
-  color: var(--brand-primary);
-}
-
-.site-header.is-wide .site-menu a[aria-current="page"]::before {
-  inset-inline: 0.72rem;
-  inset-block-start: auto;
-  inset-block-end: 0.1rem;
-  inline-size: auto;
-  block-size: 2.5px;
+  padding: 0.45rem 0.82rem;
 }
 
 .site-header.is-wide .site-menu .nav-cta {
   margin-block-start: 0;
-  margin-inline-start: 0.5rem;
-  padding: 0.5rem 1rem;
+  margin-inline-start: 0.45rem;
+  padding: 0.52rem 1.1rem;
   background: var(--brand-primary);
   color: var(--ink-on-dark);
 }
@@ -379,8 +377,8 @@ a:hover {
 }
 
 @media (forced-colors: active) {
-  .site-menu a[aria-current="page"]::before {
-    background: Highlight;
+  .site-menu a[aria-current="page"] {
+    outline: 2px solid Highlight;
   }
 }
 
@@ -391,27 +389,27 @@ h1,
 h2,
 h3,
 h4 {
-  font-family: var(--font-serif);
+  font-family: var(--font-display);
   color: var(--ink-primary);
   margin: 0;
-  line-height: 1.18;
-  letter-spacing: -0.02em;
+  line-height: 1.14;
+  letter-spacing: -0.03em;
 }
 
 h1 {
-  font-size: clamp(2rem, 4.4vw, 3.35rem);
-  font-weight: 700;
+  font-size: clamp(2.15rem, 4.8vw, 3.6rem);
+  font-weight: 800;
 }
 
 h2 {
-  font-size: clamp(1.55rem, 2.8vw, 2.25rem);
+  font-size: clamp(1.6rem, 3vw, 2.35rem);
   font-weight: 700;
 }
 
 h3 {
-  font-size: clamp(1.15rem, 1.6vw, 1.35rem);
-  font-weight: 600;
-  letter-spacing: -0.01em;
+  font-size: clamp(1.12rem, 1.6vw, 1.32rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
 }
 
 p {
@@ -423,21 +421,21 @@ p {
   font-family: var(--font-sans);
   font-size: 0.78rem;
   font-weight: 700;
-  letter-spacing: 0.09em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--brand-accent);
-  margin-block-end: 0.75rem;
+  color: var(--brand-primary);
+  margin-block-end: 0.6rem;
 }
 
 .lead {
-  font-size: clamp(1.05rem, 1.4vw, 1.2rem);
+  font-size: clamp(1.03rem, 1.35vw, 1.18rem);
   line-height: 1.65;
   color: var(--ink-secondary);
   max-inline-size: 62ch;
 }
 
 /* ==========================================================================
-   Buttons
+   Buttons (Warm Pill & Tactile Rectangular Affordances)
    ========================================================================== */
 .btn-group {
   display: flex;
@@ -451,13 +449,13 @@ p {
   align-items: center;
   justify-content: center;
   gap: 0.45rem;
-  padding: 0.72rem 1.25rem;
+  padding: 0.74rem 1.35rem;
   font-family: var(--font-sans);
   font-size: 0.94rem;
-  font-weight: 600;
+  font-weight: 700;
   line-height: 1.2;
   text-decoration: none;
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-pill);
   border: 1.5px solid transparent;
   cursor: pointer;
   transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease, transform 0.14s ease;
@@ -484,25 +482,38 @@ p {
 }
 
 .btn-secondary:hover {
-  background: var(--bg-tint);
+  background: var(--brand-primary-soft);
   border-color: var(--brand-primary);
   color: var(--brand-primary);
 }
 
+.btn-on-dark {
+  background: transparent;
+  color: var(--ink-on-dark);
+  border-color: hsla(36, 40%, 92%, 0.38);
+}
+
+.btn-on-dark:hover {
+  background: hsla(36, 40%, 92%, 0.12);
+  border-color: var(--brand-ochre-bright);
+  color: var(--ink-on-dark);
+}
+
 .btn-subtle {
-  padding: 0.5rem 0.9rem;
-  font-size: 0.86rem;
-  background: var(--bg-tint);
+  padding: 0.48rem 0.95rem;
+  font-size: 0.85rem;
+  background: var(--brand-primary-soft);
   color: var(--brand-primary);
   border-color: transparent;
 }
 
 .btn-subtle:hover {
-  background: var(--brand-primary-soft);
+  background: var(--brand-primary);
+  color: var(--ink-on-dark);
 }
 
 /* ==========================================================================
-   Sections & Page Views
+   Sections & Views
    ========================================================================== */
 .view-panel {
   display: none;
@@ -513,154 +524,153 @@ p {
 }
 
 .section {
-  padding-block: clamp(2.75rem, 6vw, 4.75rem);
+  padding-block: clamp(2.85rem, 6vw, 4.75rem);
 }
 
-.section-tint {
-  background: var(--bg-tint);
+.section-surface {
+  background: var(--bg-surface);
   border-block: 1px solid var(--border-subtle);
 }
 
 .section-warm {
-  background: var(--bg-warm);
+  background: var(--bg-tint);
   border-block: 1px solid var(--border-subtle);
 }
 
 .section-header {
   display: flex;
   flex-direction: column;
-  gap: 0.75rem;
+  gap: 0.65rem;
   margin-block-end: 2.25rem;
   max-inline-size: 64ch;
 }
 
 .page-banner {
-  padding-block: clamp(2.5rem, 5vw, 4rem);
-  border-block-end: 1px solid var(--border-subtle);
-  background: linear-gradient(180deg, var(--bg-tint) 0%, var(--bg-canvas) 100%);
+  padding-block: clamp(2.5rem, 5vw, 3.85rem);
+  background: var(--bg-espresso);
+  color: var(--ink-on-dark);
+  border-block-end: 4px solid var(--brand-primary);
+}
+
+.page-banner .eyebrow {
+  color: var(--brand-ochre-bright);
+}
+
+.page-banner h1 {
+  color: var(--ink-on-dark);
+  max-inline-size: 24ch;
 }
 
 .page-banner .lead {
+  color: var(--ink-on-dark-muted);
   margin-block-start: 0.9rem;
 }
 
 /* ==========================================================================
-   Hero Section (Krug Instant Clarity + Editorial Authority)
+   Full-Bleed Civic Poster Hero + Docked 4-Pillar Strip
+   (Completely distinct from ESML's 2-column light split hero)
    ========================================================================== */
 .hero {
-  padding-block: clamp(3rem, 7vw, 5.5rem) clamp(2.5rem, 5vw, 4rem);
-  border-block-end: 1px solid var(--border-subtle);
+  background: var(--bg-espresso);
+  color: var(--ink-on-dark);
+  padding-block: clamp(3rem, 6.5vw, 5.25rem) 0;
 }
 
-.hero-grid {
-  display: grid;
-  gap: 2.5rem;
-  align-items: start;
+.hero-content {
+  max-inline-size: 52rem;
+  padding-block-end: clamp(2.25rem, 4.5vw, 3.5rem);
 }
 
-@media (min-width: 60rem) {
-  .hero-grid {
-    grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr);
-    gap: 3.5rem;
-  }
-}
-
-.hero-meta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.6rem 1.1rem;
-  font-size: 0.84rem;
-  font-weight: 600;
-  color: var(--ink-secondary);
-  margin-block-end: 1.1rem;
-}
-
-.hero-meta span {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-}
-
-.hero-meta span + span::before {
-  content: "·";
-  color: var(--border-strong);
-  margin-inline-end: 0.5rem;
+.hero-eyebrow {
+  display: inline-block;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--brand-ochre-bright);
+  margin-block-end: 1rem;
 }
 
 .hero-title {
-  margin-block-end: 1.15rem;
-  max-inline-size: 18ch;
+  color: var(--ink-on-dark);
+  margin-block-end: 1.25rem;
+}
+
+.hero-highlight {
+  text-decoration: underline;
+  text-decoration-color: var(--brand-primary);
+  text-decoration-thickness: 0.16em;
+  text-underline-offset: 0.12em;
 }
 
 .hero-lead {
-  margin-block-end: 1.75rem;
+  color: var(--ink-on-dark-muted);
+  margin-block-end: 1.85rem;
+  max-inline-size: 60ch;
 }
 
-/* Conceptual Model Ledger Card (Don Norman Mental Model) */
-.model-ledger {
-  background: var(--bg-surface);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-lg);
-  padding: 1.5rem 1.6rem;
-  box-shadow: var(--shadow-sm);
+.hero-lead strong {
+  color: var(--ink-on-dark);
 }
 
-.model-ledger-title {
-  font-family: var(--font-sans);
-  font-size: 0.78rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--brand-primary);
-  margin-block-end: 1rem;
-  padding-block-end: 0.75rem;
-  border-block-end: 1px solid var(--border-subtle);
+/* Docked 4-Pillar Horizontal Conceptual Strip */
+.hero-strip {
+  background: var(--bg-espresso-elev);
+  border-block-start: 1px solid var(--border-on-dark);
+  border-block-end: 4px solid var(--brand-primary);
 }
 
-.ledger-list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
+.hero-strip-grid {
   display: grid;
-  gap: 0.9rem;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
 }
 
-.ledger-item {
-  display: grid;
-  grid-template-columns: 3.1rem 1fr;
-  gap: 0.85rem;
+.strip-cell {
+  padding: 1.35rem 1.25rem;
+  border-block-end: 1px solid var(--border-on-dark);
+  display: flex;
   align-items: baseline;
+  gap: 0.85rem;
 }
 
-.ledger-num {
-  font-family: var(--font-serif);
-  font-size: 1.6rem;
-  font-weight: 700;
-  color: var(--brand-primary);
+@media (min-width: 58rem) {
+  .strip-cell {
+    border-block-end: 0;
+    border-inline-end: 1px solid var(--border-on-dark);
+  }
+  .strip-cell:first-child {
+    padding-inline-start: 0;
+  }
+  .strip-cell:last-child {
+    border-inline-end: 0;
+    padding-inline-end: 0;
+  }
+}
+
+.strip-num {
+  font-family: var(--font-display);
+  font-size: 1.85rem;
+  font-weight: 800;
+  color: var(--brand-ochre-bright);
   line-height: 1;
 }
 
-.ledger-desc strong {
+.strip-text strong {
   display: block;
-  font-size: 0.94rem;
-  color: var(--ink-primary);
+  font-size: 0.92rem;
+  color: var(--ink-on-dark);
 }
 
-.ledger-desc span {
-  font-size: 0.85rem;
-  color: var(--ink-secondary);
-}
-
-.ledger-footnote {
-  margin-block-start: 1.2rem;
-  padding-block-start: 0.9rem;
-  border-block-start: 1px solid var(--border-subtle);
+.strip-text span {
+  display: block;
   font-size: 0.82rem;
-  color: var(--ink-muted);
+  color: var(--ink-on-dark-muted);
+  margin-block-start: 0.15rem;
+  line-height: 1.45;
 }
 
 /* ==========================================================================
-   Grids & Cards (Clean, Non-Nested, Scannable)
+   Grids & Warm Editorial Cards
    ========================================================================== */
 .grid-2 {
   display: grid;
@@ -724,17 +734,21 @@ p {
   align-self: flex-start;
 }
 
-/* Vision Cards */
 .vision-card {
   padding: 2rem;
   gap: 1.1rem;
+  border-block-start: 4px solid var(--brand-primary);
+}
+
+.vision-card:nth-child(even) {
+  border-block-start-color: var(--brand-ochre);
 }
 
 .vision-num {
-  font-family: var(--font-serif);
-  font-size: 0.9rem;
-  font-weight: 700;
-  color: var(--brand-accent);
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: var(--brand-primary);
   letter-spacing: 0.06em;
   text-transform: uppercase;
 }
@@ -767,43 +781,58 @@ p {
 
 .outcome-box {
   margin-block-start: auto;
-  padding: 1rem 1.1rem;
-  background: var(--bg-tint);
+  padding: 1rem 1.15rem;
+  background: var(--bg-canvas);
   border-radius: var(--radius-sm);
+  border-inline-start: 3px solid var(--brand-ochre);
   font-size: 0.92rem;
   color: var(--ink-primary);
 }
 
 .outcome-box strong {
   display: block;
-  font-size: 0.78rem;
+  font-size: 0.76rem;
   text-transform: uppercase;
   letter-spacing: 0.07em;
-  color: var(--brand-primary);
+  color: var(--brand-ochre);
   margin-block-end: 0.25rem;
+}
+
+.ledger-num {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: var(--brand-primary);
+  line-height: 1;
 }
 
 /* Tags & Badges */
 .tag {
   display: inline-flex;
   align-items: center;
-  padding: 0.22rem 0.6rem;
+  padding: 0.24rem 0.68rem;
   font-size: 0.76rem;
-  font-weight: 600;
-  border-radius: 0.25rem;
-  background: var(--bg-tint);
+  font-weight: 700;
+  border-radius: var(--radius-pill);
+  background: var(--brand-primary-soft);
   color: var(--brand-primary);
   width: fit-content;
 }
 
 .tag-accent {
-  background: var(--brand-accent-soft);
-  color: var(--brand-accent);
+  background: var(--brand-ochre-soft);
+  color: var(--brand-ochre);
 }
 
 .tag-neutral {
-  background: var(--bg-warm);
+  background: var(--bg-canvas);
   color: var(--ink-secondary);
+  border: 1px solid var(--border-subtle);
+}
+
+.tag-olive {
+  background: var(--brand-olive-soft);
+  color: var(--brand-olive);
 }
 
 .tag-row {
@@ -821,14 +850,14 @@ p {
 }
 
 .filter-btn {
-  padding: 0.48rem 0.95rem;
+  padding: 0.5rem 1.05rem;
   font: inherit;
-  font-size: 0.88rem;
+  font-size: 0.87rem;
   font-weight: 600;
   color: var(--ink-secondary);
   background: var(--bg-surface);
   border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-pill);
   cursor: pointer;
   transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
 }
@@ -845,7 +874,7 @@ p {
 }
 
 /* ==========================================================================
-   Team Directory & Editorial SVG Avatars
+   Team Directory & Warm Editorial SVG Avatars
    ========================================================================== */
 .team-group {
   margin-block-end: 3rem;
@@ -863,7 +892,7 @@ p {
   gap: 0.5rem 1rem;
   padding-block-end: 0.75rem;
   margin-block-end: 1.5rem;
-  border-block-end: 1px solid var(--border-subtle);
+  border-block-end: 2px solid var(--border-subtle);
 }
 
 .team-group-note {
@@ -878,22 +907,23 @@ p {
 .member-top {
   display: flex;
   align-items: center;
-  gap: 1rem;
+  gap: 1.05rem;
 }
 
 .avatar-frame {
   flex-shrink: 0;
-  inline-size: 4.75rem;
-  block-size: 4.75rem;
-  border-radius: 50%;
+  inline-size: 4.9rem;
+  block-size: 4.9rem;
+  border-radius: 1.15rem;
   overflow: hidden;
   border: 2px solid var(--border-subtle);
-  background: var(--bg-tint);
+  background: var(--bg-canvas);
 }
 
 .avatar-frame-lg {
-  inline-size: 6rem;
-  block-size: 6rem;
+  inline-size: 6.25rem;
+  block-size: 6.25rem;
+  border-radius: 1.35rem;
 }
 
 .avatar-frame img,
@@ -909,15 +939,15 @@ p {
 
 .member-role {
   font-size: 0.88rem;
-  font-weight: 600;
+  font-weight: 700;
   color: var(--brand-primary);
   margin-block-start: 0.2rem;
 }
 
 .member-meta {
-  font-size: 0.88rem;
+  font-size: 0.89rem;
   color: var(--ink-secondary);
-  line-height: 1.5;
+  line-height: 1.55;
 }
 
 .member-footer {
@@ -935,7 +965,6 @@ p {
   color: var(--ink-muted);
 }
 
-/* Discipline Chips for Volunteer Network */
 .discipline-grid {
   display: flex;
   flex-wrap: wrap;
@@ -944,12 +973,12 @@ p {
 }
 
 .discipline-chip {
-  padding: 0.42rem 0.85rem;
-  background: var(--bg-surface);
+  padding: 0.42rem 0.9rem;
+  background: var(--bg-canvas);
   border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-sm);
-  font-size: 0.88rem;
-  font-weight: 500;
+  border-radius: var(--radius-pill);
+  font-size: 0.86rem;
+  font-weight: 600;
   color: var(--ink-primary);
 }
 
@@ -983,7 +1012,7 @@ p {
   text-transform: uppercase;
   letter-spacing: 0.07em;
   color: var(--ink-muted);
-  background: var(--bg-tint);
+  background: var(--bg-canvas);
   font-weight: 700;
 }
 
@@ -992,8 +1021,8 @@ p {
 }
 
 .roadmap-phase {
-  font-family: var(--font-serif);
-  font-weight: 700;
+  font-family: var(--font-display);
+  font-weight: 800;
   color: var(--brand-primary);
   white-space: nowrap;
 }
@@ -1018,7 +1047,7 @@ p {
   align-items: center;
   gap: 0.7rem;
   padding: 1.05rem 1.25rem;
-  font-weight: 600;
+  font-weight: 700;
   color: var(--ink-primary);
   cursor: pointer;
 }
@@ -1100,7 +1129,7 @@ p {
 
 .field label {
   font-size: 0.9rem;
-  font-weight: 600;
+  font-weight: 700;
   color: var(--ink-primary);
 }
 
@@ -1118,7 +1147,7 @@ p {
   background: var(--bg-canvas);
   border: 1.5px solid var(--border-strong);
   border-radius: var(--radius-sm);
-  padding: 0.65rem 0.8rem;
+  padding: 0.65rem 0.85rem;
   inline-size: 100%;
 }
 
@@ -1130,7 +1159,7 @@ p {
 .error-msg {
   display: none;
   font-size: 0.84rem;
-  font-weight: 500;
+  font-weight: 600;
   color: var(--status-error);
   margin-block-start: 0.2rem;
 }
@@ -1151,8 +1180,8 @@ p {
 .form-success {
   padding: 1.25rem;
   border-radius: var(--radius-md);
-  background: var(--bg-tint);
-  border: 1px solid var(--brand-primary);
+  background: var(--brand-olive-soft);
+  border: 1px solid var(--brand-olive);
   color: var(--ink-primary);
 }
 
@@ -1180,7 +1209,7 @@ dialog:modal {
 }
 
 dialog::backdrop {
-  background: hsla(180, 30%, 10%, 0.56);
+  background: hsla(15, 25%, 9%, 0.62);
   backdrop-filter: blur(3px);
   overflow: hidden;
   overscroll-behavior: contain;
@@ -1205,7 +1234,7 @@ dialog::backdrop {
   display: grid;
   place-items: center;
   border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-pill);
   background: var(--bg-canvas);
   color: var(--ink-primary);
   font-size: 1.2rem;
@@ -1215,7 +1244,8 @@ dialog::backdrop {
 }
 
 .dialog-close:hover {
-  background: var(--bg-tint);
+  background: var(--brand-primary-soft);
+  color: var(--brand-primary);
 }
 
 .dialog-body {
@@ -1229,24 +1259,19 @@ dialog::backdrop {
    Mission Callout & Footer
    ========================================================================== */
 .mission-band {
-  background: var(--bg-ink);
+  background: var(--brand-primary);
   color: var(--ink-on-dark);
-  padding-block: clamp(2.5rem, 5vw, 3.75rem);
+  padding-block: clamp(2.75rem, 5.5vw, 4rem);
 }
 
 .mission-band h2 {
   color: var(--ink-on-dark);
-  font-size: clamp(1.45rem, 2.5vw, 2.05rem);
+  font-size: clamp(1.45rem, 2.6vw, 2.1rem);
   max-inline-size: 46ch;
 }
 
 .mission-band .eyebrow {
-  color: hsl(24, 72%, 72%);
-}
-
-.mission-band p {
-  color: var(--ink-on-dark-muted);
-  max-inline-size: 62ch;
+  color: var(--brand-ochre-soft);
 }
 
 .site-footer {
