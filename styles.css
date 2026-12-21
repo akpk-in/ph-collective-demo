@@ -1274,6 +1274,7 @@ li {
    Accessible Form (iOS No-Zoom 16px Inputs + Post-Interaction Validation)
    ========================================================================== */
 .form-panel {
+  container-type: inline-size;
   background: var(--bg-surface);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-lg);
@@ -1286,9 +1287,10 @@ li {
   gap: 1.15rem;
 }
 
-@media (min-width: 44rem) {
+@container (inline-size >= 32rem) {
   .form-grid-2 {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: end;
   }
 }
 
