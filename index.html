@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap"
     rel="stylesheet"
   >
   <link rel="stylesheet" href="./styles.css">
@@ -19,23 +19,75 @@
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
 
-  <!-- Top Civic Ribbon (Distinct from ESML's single-bar academic header) -->
-  <div class="top-ribbon">
-    <div class="container top-ribbon-inner">
-      <span><strong>PH-Collective</strong> (Working Name) · A Youth-Led Public Health Collective</span>
-      <span>Kerala, India · Founding Phase (0–3 Months)</span>
+  <!-- WHO Classic Band 1: White Institutional Emblem, Utility, Search & Amber CTA -->
+  <div class="who-header-top">
+    <div class="container who-header-top-inner">
+      <a class="who-brand" href="#home" data-route="home" aria-label="PH-Collective Home">
+        <!-- Classic Institutional Public Health Emblem SVG -->
+        <svg class="who-brand-emblem" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <circle cx="32" cy="32" r="28" stroke="#009ADE" stroke-width="2" stroke-dasharray="3 2.5" opacity="0.55" />
+          <!-- Laurel Branches -->
+          <path d="M16 48C10 40 9 28 14 18" stroke="#009ADE" stroke-width="2.4" stroke-linecap="round" />
+          <path d="M48 48C54 40 55 28 50 18" stroke="#009ADE" stroke-width="2.4" stroke-linecap="round" />
+          <path d="M13 38l-5-3M11 30l-5-2M12 22l-4-2M17 44l-5-1" stroke="#009ADE" stroke-width="2" stroke-linecap="round" />
+          <path d="M51 38l5-3M53 30l5-2M52 22l4-2M47 44l5-1" stroke="#009ADE" stroke-width="2" stroke-linecap="round" />
+          <!-- Central Globe & Public Health Cross -->
+          <circle cx="32" cy="31" r="14" stroke="#009ADE" stroke-width="2.2" />
+          <ellipse cx="32" cy="31" rx="7" ry="14" stroke="#009ADE" stroke-width="1.5" />
+          <line x1="18" y1="31" x2="46" y2="31" stroke="#009ADE" stroke-width="1.5" />
+          <rect x="30" y="23" width="4" height="16" rx="1" fill="#00205C" />
+          <rect x="24" y="29" width="16" height="4" rx="1" fill="#00205C" />
+          <path d="M24 52h16" stroke="#00205C" stroke-width="2.4" stroke-linecap="round" />
+        </svg>
+        <span class="who-brand-text">
+          <span class="who-brand-name" data-brand-name>PH-Collective</span>
+          <span class="who-brand-sub">Youth-Led Public Health Collective</span>
+        </span>
+      </a>
+
+      <div class="who-utility-cluster">
+        <div class="who-utility-meta">
+          <span>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="2" y1="12" x2="22" y2="12"></line>
+              <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+            </svg>
+            Kerala, India
+          </span>
+          <span>Founding Phase · 0–3 Months</span>
+          <span>Working Name</span>
+        </div>
+
+        <div class="who-action-row">
+          <form class="who-search-form" id="site-search-form" role="search">
+            <label for="site-search-input" class="visually-hidden">Search programmes, thematic areas, or team</label>
+            <input
+              id="site-search-input"
+              class="who-search-input"
+              type="search"
+              placeholder="Search topics, team, programmes"
+              autocomplete="off"
+            >
+            <button class="who-search-btn" type="submit" aria-label="Search site">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+            </button>
+          </form>
+
+          <a class="who-amber-btn" href="#join" data-route="join">Join Collective</a>
+        </div>
+      </div>
     </div>
   </div>
 
-  <!-- Semantic Header with Single Responsive Navigation Tree -->
+  <!-- WHO Classic Band 2: Full-Width Deep Navy Navigation Bar (Sticky) -->
   <header class="site-header" id="site-header">
     <div class="container header-inner" id="header-inner">
-      <a class="site-brand" href="#home" data-route="home" aria-label="PH-Collective Home">
-        <span class="brand-mark" aria-hidden="true">PH</span>
-        <span class="brand-text">
-          <span class="brand-name" data-brand-name>PH-Collective</span>
-          <span class="brand-sub">All for Health · Kerala</span>
-        </span>
+      <a class="compact-brand" href="#home" data-route="home">
+        <span data-brand-name>PH-Collective</span>
       </a>
 
       <nav class="site-nav" aria-label="Primary">
@@ -47,7 +99,7 @@
           popovertargetaction="toggle"
           aria-controls="site-menu"
         >
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
             <line x1="3" y1="6" x2="21" y2="6"></line>
             <line x1="3" y1="12" x2="21" y2="12"></line>
             <line x1="3" y1="18" x2="21" y2="18"></line>
@@ -57,12 +109,12 @@
 
         <ul id="site-menu" class="site-menu" popover="auto">
           <li><a href="#home" data-route="home" aria-current="page">Overview</a></li>
-          <li><a href="#vision" data-route="vision">Vision &amp; Mandate</a></li>
-          <li><a href="#programmes" data-route="programmes">Programmes</a></li>
           <li><a href="#themes" data-route="themes">Thematic Areas</a></li>
+          <li><a href="#programmes" data-route="programmes">Programmes</a></li>
+          <li><a href="#vision" data-route="vision">Vision &amp; Mandate</a></li>
           <li><a href="#team" data-route="team">Team</a></li>
-          <li><a href="#governance" data-route="governance">Roadmap &amp; Governance</a></li>
-          <li><a href="#join" data-route="join" class="nav-cta">Join Collective</a></li>
+          <li><a href="#governance" data-route="governance">Roadmap &amp; M&amp;E</a></li>
+          <li><a href="#join" data-route="join">Membership</a></li>
         </ul>
       </nav>
     </div>
@@ -70,106 +122,85 @@
 
   <main id="main-content" tabindex="-1">
     <!-- ===================================================================
-         VIEW 1: HOME / OVERVIEW (Full-Bleed Espresso Hero + Docked 4-Pillar Strip)
+         VIEW 1: HOME / OVERVIEW (Classic WHO Full-Bleed Hero + Structured Grids)
          =================================================================== -->
     <section class="view-panel is-active" id="view-home" data-view="home" aria-labelledby="home-heading">
-      <div class="hero">
-        <div class="container">
-          <div class="hero-content">
-            <span class="hero-eyebrow">Youth-Led · Multidisciplinary · Public Health Action</span>
-            <h1 class="hero-title" id="home-heading">
-              All for Health: <span class="hero-highlight">Building Perspectives.</span> Mobilising People.
-            </h1>
-            <p class="lead hero-lead">
-              <strong data-brand-name>PH-Collective</strong> brings together health-science students, community
-              medicine practitioners, researchers, and communities across Kerala to champion population-health
-              education, field learning, interdisciplinary research, and collective action.
-            </p>
-            <div class="btn-group">
-              <a class="btn btn-primary" href="#join" data-route="join">Join the Collective</a>
-              <a class="btn btn-on-dark" href="#team" data-route="team">Meet the Team</a>
-              <a class="btn btn-on-dark" href="#programmes" data-route="programmes">Explore Programmes</a>
-            </div>
+      <!-- Classic WHO Full-Bleed Hero Banner -->
+      <div class="who-hero">
+        <img
+          class="who-hero-img"
+          src="./assets/hero-kerala-public-health.jpg"
+          alt="Young Indian medical doctors and health-science students conducting a community health awareness dialogue with local residents and school students in Kerala"
+          fetchpriority="high"
+        >
+        <div class="who-hero-scrim" aria-hidden="true"></div>
+        <div class="container who-hero-content">
+          <h1 class="who-hero-title" id="home-heading">
+            <span>All for Health: Building Perspectives. Mobilising People. Creating Healthier Societies.</span>
+          </h1>
+          <p class="who-hero-sub">
+            <strong data-brand-name>PH-Collective</strong> is a youth-led, multidisciplinary public health collective
+            in Kerala connecting health-science students, professionals, researchers, and communities.
+          </p>
+          <div class="btn-group">
+            <a class="btn btn-primary" href="#vision" data-route="vision">Read our mandate</a>
+            <a class="btn btn-secondary" href="#team" data-route="team">Meet the team</a>
           </div>
         </div>
-
-        <!-- Docked Horizontal Conceptual Model Strip -->
-        <div class="hero-strip" aria-label="Collective Architecture at a Glance">
-          <div class="container hero-strip-grid">
-            <div class="strip-cell">
-              <span class="strip-num">02</span>
-              <div class="strip-text">
-                <strong>Foundational Visions</strong>
-                <span>Student public health perspectives &amp; All for Health.</span>
-              </div>
-            </div>
-            <div class="strip-cell">
-              <span class="strip-num">03</span>
-              <div class="strip-text">
-                <strong>Functional Wings</strong>
-                <span>Education &amp; Community, Research, and Digital Health.</span>
-              </div>
-            </div>
-            <div class="strip-cell">
-              <span class="strip-num">06</span>
-              <div class="strip-text">
-                <strong>Programme Pillars</strong>
-                <span>Flagships, monthly dialogues &amp; field mentorship.</span>
-              </div>
-            </div>
-            <div class="strip-cell">
-              <span class="strip-num">07</span>
-              <div class="strip-text">
-                <strong>Membership Pathways</strong>
-                <span>Open to students, youth, faculty &amp; institutions.</span>
-              </div>
-            </div>
-          </div>
-        </div>
+        <div class="who-hero-credits">Kerala Community Health Outreach · Illustrative Documentary Image</div>
       </div>
 
-      <!-- Goal-Directed Persona Pathways -->
+      <!-- Section 1: Who We Serve (Classic 4-Column WHO Feature Grid) -->
       <div class="section">
         <div class="container">
-          <div class="section-header">
-            <span class="eyebrow">Start Where You Are</span>
-            <h2>Built for every contributor to population health</h2>
-            <p class="lead">
-              Health is shaped beyond clinic walls—by social, economic, environmental, and behavioural determinants.
-              Choose the pathway that matches your role.
-            </p>
+          <div class="who-section-head">
+            <h2>Pathways to participate</h2>
+            <a class="who-section-link" href="#join" data-route="join">All 7 membership categories &rarr;</a>
           </div>
           <div class="grid-4" id="home-pathways"></div>
         </div>
       </div>
 
-      <!-- Dual Vision Snapshot -->
+      <!-- Section 2: Two Foundational Visions -->
       <div class="section section-surface">
         <div class="container">
-          <div class="section-header">
-            <span class="eyebrow">Dual Vision</span>
-            <h2>Bridging academic training and community action</h2>
-            <p class="lead">
-              Conventional health-science education rarely provides structured field exposure to real-world public health
-              challenges, while communities need trustworthy, scientific health literacy. Our work closes both gaps together.
-            </p>
+          <div class="who-section-head">
+            <h2>Our dual vision</h2>
+            <a class="who-section-link" href="#vision" data-route="vision">Full mandate &amp; principles &rarr;</a>
           </div>
           <div class="grid-2" id="home-visions"></div>
         </div>
       </div>
 
-      <!-- Bold Terracotta Mission Callout -->
-      <div class="mission-band">
-        <div class="container" style="display: grid; gap: 1rem;">
-          <span class="eyebrow">Our Mission</span>
-          <h2>
-            To mobilise youth, students, professionals, and communities towards a comprehensive public health perspective
-            through education, exposure, research, collaboration, and collective action.
-          </h2>
-          <div class="btn-group" style="margin-block-start: 0.5rem;">
-            <a class="btn btn-secondary" href="#vision" data-route="vision">Read Full Mandate &amp; Principles</a>
-            <a class="btn btn-on-dark" href="#governance" data-route="governance">View Roadmap &amp; M&amp;E</a>
+      <!-- Section 3: Asymmetric WHO Split (Flagship Initiatives / Roadmap & Conversations) -->
+      <div class="section">
+        <div class="container who-asymmetric">
+          <div>
+            <div class="who-section-head">
+              <h2>Flagship initiatives</h2>
+              <a class="who-section-link" href="#programmes" data-route="programmes">All &rarr;</a>
+            </div>
+            <div style="display: grid; gap: 1rem;" id="home-flagships"></div>
           </div>
+
+          <div>
+            <div class="who-section-head">
+              <h2>Implementation roadmap</h2>
+              <a class="who-section-link" href="#governance" data-route="governance">M&amp;E &amp; funding &rarr;</a>
+            </div>
+            <div class="who-row-list" id="home-roadmap-rows"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section 4: Priority Thematic Areas Snapshot -->
+      <div class="section section-surface">
+        <div class="container">
+          <div class="who-section-head">
+            <h2>Thematic priorities</h2>
+            <a class="who-section-link" href="#themes" data-route="themes">All 9 thematic areas &rarr;</a>
+          </div>
+          <div class="grid-4" id="home-themes-preview"></div>
         </div>
       </div>
     </section>
@@ -180,21 +211,20 @@
     <section class="view-panel" id="view-vision" data-view="vision" aria-labelledby="vision-heading" hidden>
       <div class="page-banner">
         <div class="container">
-          <span class="eyebrow">About &amp; Mandate</span>
-          <h1 id="vision-heading">Why population-level public health demands collective stewardship</h1>
+          <div class="breadcrumb"><a href="#home" data-route="home">Home</a> / Vision &amp; Mandate</div>
+          <h1 id="vision-heading">About the Initiative, Vision &amp; Guiding Principles</h1>
           <p class="lead">
-            Health is everyone's concern, and ensuring a healthy society is everyone's responsibility. Emerging
-            infections, non-communicable diseases, mental health challenges, climate change, and health inequalities
-            demand a comprehensive approach that goes far beyond curative healthcare delivery.
+            Health is everyone's concern, and ensuring a healthy society is everyone's responsibility. Shaped by social,
+            economic, environmental, and behavioural determinants, today's evolving public health landscape demands a
+            comprehensive approach beyond conventional curative healthcare delivery.
           </p>
         </div>
       </div>
 
       <div class="section">
         <div class="container">
-          <div class="section-header">
-            <span class="eyebrow">Two Foundational Visions</span>
-            <h2>Approaches and expected population outcomes</h2>
+          <div class="who-section-head">
+            <h2>Two foundational visions</h2>
           </div>
           <div class="grid-2" id="vision-full-cards"></div>
         </div>
@@ -202,11 +232,14 @@
 
       <div class="section section-surface">
         <div class="container">
-          <div class="section-header">
-            <span class="eyebrow">Core Objectives</span>
-            <h2>Eight operational commitments across Kerala</h2>
-            <p class="lead">
-              Translating our mission into measurable academic, community, and institutional outcomes.
+          <div class="who-section-head">
+            <h2>Mission &amp; core objectives</h2>
+          </div>
+          <div class="card card-white" style="margin-block-end: 1.5rem;">
+            <span class="meta-line"><strong>MISSION STATEMENT</strong></span>
+            <p style="font-size: 1.12rem; font-weight: 700; color: var(--who-navy);">
+              To mobilise youth, students, professionals, and communities towards a comprehensive public health
+              perspective through education, exposure, research, collaboration, and collective action.
             </p>
           </div>
           <div class="grid-2" id="objectives-grid"></div>
@@ -215,21 +248,21 @@
 
       <div class="section">
         <div class="container">
-          <div class="section-header">
-            <span class="eyebrow">Guiding Principles</span>
-            <h2>The ethical and scientific standards that govern our work</h2>
+          <div class="who-section-head">
+            <h2>Eight guiding principles</h2>
           </div>
           <div class="grid-4" id="principles-grid"></div>
         </div>
       </div>
 
-      <div class="section section-warm">
+      <div class="section section-surface">
         <div class="container">
-          <div class="section-header">
-            <span class="eyebrow">Long-Term Aspiration</span>
-            <h2>Building an enduring Kerala-wide public health network</h2>
+          <div class="who-section-head">
+            <h2>Long-term aspiration</h2>
           </div>
-          <ul class="check-list" id="aspirations-list" style="max-inline-size: 64ch;"></ul>
+          <div class="card card-white">
+            <ul class="check-list" id="aspirations-list"></ul>
+          </div>
         </div>
       </div>
     </section>
@@ -240,20 +273,19 @@
     <section class="view-panel" id="view-programmes" data-view="programmes" aria-labelledby="programmes-heading" hidden>
       <div class="page-banner">
         <div class="container">
-          <span class="eyebrow">Programmes &amp; Activities</span>
-          <h1 id="programmes-heading">Six programme pillars powered by three functional wings</h1>
+          <div class="breadcrumb"><a href="#home" data-route="home">Home</a> / Programmes &amp; Activities</div>
+          <h1 id="programmes-heading">Programmes, Flagship Initiatives &amp; Functional Wings</h1>
           <p class="lead">
-            From school health clubs and grassroots campaigns to epidemiology training and student research cohorts,
-            every programme pairs scientific rigor with community participation.
+            Six interconnected programme pillars coordinated across three functional wings—combining public health
+            education, youth mobilisation, grassroots engagement, research training, and mentorship.
           </p>
         </div>
       </div>
 
       <div class="section">
         <div class="container">
-          <div class="section-header">
-            <span class="eyebrow">Functional Organisation</span>
-            <h2>Three dedicated coordination wings</h2>
+          <div class="who-section-head">
+            <h2>Three functional coordination wings</h2>
           </div>
           <div class="grid-3" id="programmes-wings"></div>
         </div>
@@ -261,10 +293,8 @@
 
       <div class="section section-surface">
         <div class="container">
-          <div class="section-header">
-            <span class="eyebrow">Programme Portfolio</span>
-            <h2>Core activities and flagship initiatives</h2>
-            <p class="lead">Filter programmes by coordinating wing to explore how student learning and community outreach interlock.</p>
+          <div class="who-section-head">
+            <h2>Programme portfolio</h2>
           </div>
           <div class="filter-bar" id="programme-filters" role="group" aria-label="Filter programmes by wing"></div>
           <div class="grid-2" id="programmes-grid"></div>
@@ -278,12 +308,12 @@
     <section class="view-panel" id="view-themes" data-view="themes" aria-labelledby="themes-heading" hidden>
       <div class="page-banner">
         <div class="container">
-          <span class="eyebrow">Thematic Priorities</span>
-          <h1 id="themes-heading">Nine priority public health domains</h1>
+          <div class="breadcrumb"><a href="#home" data-route="home">Home</a> / Thematic Areas</div>
+          <h1 id="themes-heading">Health Topics &amp; Thematic Priorities</h1>
           <p class="lead">
-            Our thematic scope reflects the evolving epidemiological profile of Kerala and India—addressing emerging
-            infections, chronic disease, mental health, social determinants, and digital health systems. Priorities
-            remain responsive to emerging public health challenges and community needs.
+            Nine priority public health domains addressing emerging infections, non-communicable diseases, mental and
+            adolescent health, occupational risks, digital public health, social determinants, and health systems policy.
+            Thematic priorities evolve in response to emerging public health challenges and community needs.
           </p>
         </div>
       </div>
@@ -297,17 +327,17 @@
     </section>
 
     <!-- ===================================================================
-         VIEW 5: THE TEAM (WITH WARM EDITORIAL SVG AVATARS)
+         VIEW 5: THE TEAM (CLASSIC INSTITUTIONAL DIRECTORY WITH AVATARS)
          =================================================================== -->
     <section class="view-panel" id="view-team" data-view="team" aria-labelledby="team-heading" hidden>
       <div class="page-banner">
         <div class="container">
-          <span class="eyebrow">People &amp; Stewardship</span>
-          <h1 id="team-heading">The Team behind PH-Collective</h1>
+          <div class="breadcrumb"><a href="#home" data-route="home">Home</a> / Team</div>
+          <h1 id="team-heading">Leadership, Coordination &amp; Proposed Patrons</h1>
           <p class="lead">
-            Uniting Community Medicine resident doctors, public health activists, digital public health researchers,
-            regional leads, and undergraduate coordinators across Kerala. Illustrated avatars are displayed while
-            official team portraits are being compiled.
+            Bringing together Community Medicine resident doctors, public health activists, digital public health
+            researchers, regional leads, and undergraduate coordinators across Kerala. Illustrated avatars are displayed
+            while official photographs are being compiled.
           </p>
         </div>
       </div>
@@ -317,47 +347,47 @@
           <div class="filter-bar" id="team-filters" role="group" aria-label="Filter team directory by group"></div>
 
           <div class="team-group" data-team-section="founding">
-            <div class="team-group-header">
+            <div class="who-section-head">
               <h2>Founding Team</h2>
-              <span class="team-group-note">Core co-founders &amp; Digital Public Health leadership</span>
+              <span class="meta-line">Co-founders &amp; Digital Public Health Leadership</span>
             </div>
             <div class="grid-2" id="team-founding"></div>
           </div>
 
           <div class="team-group" data-team-section="coordination">
-            <div class="team-group-header">
+            <div class="who-section-head">
               <h2>Regional &amp; Student Coordination</h2>
-              <span class="team-group-note">Expanding institutional &amp; campus networks across Kerala</span>
+              <span class="meta-line">Kerala Zonal &amp; Undergraduate Networks</span>
             </div>
             <div class="grid-2" id="team-coordination"></div>
           </div>
 
           <div class="team-group" data-team-section="patrons">
-            <div class="team-group-header">
+            <div class="who-section-head">
               <h2>Patrons (Proposed)</h2>
-              <span class="team-group-note">Proposed advisory patronage under confirmation in Phase 1 (0–3 months)</span>
+              <span class="meta-line">Advisory patronage under Phase 1 confirmation</span>
             </div>
             <div class="grid-3" id="team-patrons"></div>
           </div>
 
           <div class="team-group" data-team-section="network">
-            <div class="team-group-header">
+            <div class="who-section-head">
               <h2>Programme Coordination Wings &amp; Student Volunteer Network</h2>
-              <span class="team-group-note">Open multidisciplinary structure across Kerala campuses</span>
+              <span class="meta-line">Open Multidisciplinary Structure</span>
             </div>
             <div class="grid-3" id="team-wings" style="margin-block-end: 1.5rem;"></div>
 
-            <div class="card">
-              <span class="tag tag-olive">Student &amp; Youth Volunteers</span>
-              <h3>A Multidisciplinary Campus &amp; Youth Network</h3>
+            <div class="card card-azure">
+              <span class="meta-line"><strong>STUDENT &amp; YOUTH VOLUNTEERS</strong></span>
+              <h3>Multidisciplinary Campus &amp; Institutional Coordinator Network</h3>
               <p class="member-meta">
-                Coordinated through institutional and campus-level coordinators, welcoming students and young
-                volunteers across health sciences, social sciences, and environmental disciplines:
+                Open to students across health sciences, social sciences, and environmental disciplines with institutional
+                and campus-level coordinators across Kerala:
               </p>
               <div class="discipline-grid" id="volunteer-disciplines"></div>
               <div style="margin-block-start: 0.75rem;">
                 <a class="btn btn-primary" href="#join" data-route="join" data-preselect="Student Members">
-                  Apply as a Student Member or Campus Coordinator
+                  Apply as Student Member or Campus Coordinator
                 </a>
               </div>
             </div>
@@ -372,20 +402,19 @@
     <section class="view-panel" id="view-governance" data-view="governance" aria-labelledby="governance-heading" hidden>
       <div class="page-banner">
         <div class="container">
-          <span class="eyebrow">Execution &amp; Accountability</span>
+          <div class="breadcrumb"><a href="#home" data-route="home">Home</a> / Roadmap &amp; Governance</div>
           <h1 id="governance-heading">Implementation Roadmap, Monitoring &amp; Funding Transparency</h1>
           <p class="lead">
-            Institutional trust is earned through phased milestones, verifiable monitoring indicators, regulatory
-            compliance, and open financial accounting.
+            Structured execution across four phased horizons, evaluated through seven public indicators and governed by
+            transparent, regulation-compliant financial stewardship.
           </p>
         </div>
       </div>
 
       <div class="section">
         <div class="container">
-          <div class="section-header">
-            <span class="eyebrow">Phased Implementation</span>
-            <h2>From founding charter to Kerala-wide Public Health Forum</h2>
+          <div class="who-section-head">
+            <h2>Phased implementation roadmap</h2>
           </div>
           <div class="table-wrap">
             <table class="roadmap-table">
@@ -407,28 +436,22 @@
       <div class="section section-surface">
         <div class="container grid-2">
           <div>
-            <div class="section-header" style="margin-block-end: 1.4rem;">
-              <span class="eyebrow">Monitoring &amp; Evaluation</span>
-              <h2>How we track collective impact</h2>
-              <p class="lead">Seven transparent indicators guide our quarterly reviews and annual reporting.</p>
+            <div class="who-section-head">
+              <h2>Monitoring &amp; evaluation</h2>
             </div>
             <div class="accordion" id="me-accordion"></div>
           </div>
 
           <div>
-            <div class="section-header" style="margin-block-end: 1.4rem;">
-              <span class="eyebrow">Funding &amp; Resource Mobilisation</span>
-              <h2>Ethical, transparent stewardship</h2>
-              <p class="lead">
-                Sustaining youth-led public health work through diversified, compliant, and publicly accountable resources.
-              </p>
+            <div class="who-section-head">
+              <h2>Funding &amp; resource mobilisation</h2>
             </div>
-            <div class="card">
+            <div class="card card-white">
               <ul class="check-list" id="funding-list"></ul>
               <div class="outcome-box">
-                <strong>Accountability Commitment</strong>
-                All external national or international grants are pursued strictly in accordance with applicable Indian
-                statutory and regulatory frameworks, backed by transparent accounting and public reporting.
+                <strong>Regulatory &amp; Financial Accountability</strong>
+                All external national and international funding is pursued strictly subject to applicable statutory
+                regulations, supported by transparent accounting and public financial reporting.
               </div>
             </div>
           </div>
@@ -442,11 +465,11 @@
     <section class="view-panel" id="view-join" data-view="join" aria-labelledby="join-heading" hidden>
       <div class="page-banner">
         <div class="container">
-          <span class="eyebrow">Open Membership</span>
-          <h1 id="join-heading">Join PH-Collective</h1>
+          <div class="breadcrumb"><a href="#home" data-route="home">Home</a> / Membership</div>
+          <h1 id="join-heading">Membership &amp; Expression of Interest</h1>
           <p class="lead">
-            Membership is open to every individual and institution committed to public health across seven distinct
-            categories. Submit an expression of interest below to connect with our Founding Team.
+            Membership is open to all individuals and institutions committed to public health across seven distinct
+            categories.
           </p>
         </div>
       </div>
@@ -454,15 +477,16 @@
       <div class="section">
         <div class="container grid-2" style="align-items: start;">
           <div>
-            <h2 style="margin-block-end: 1rem;">Seven Membership Categories</h2>
-            <div style="display: grid; gap: 0.85rem;" id="membership-list"></div>
+            <div class="who-section-head">
+              <h2>Seven membership categories</h2>
+            </div>
+            <div style="display: grid; gap: 0.75rem;" id="membership-list"></div>
           </div>
 
           <div class="form-panel">
-            <span class="eyebrow">Expression of Interest</span>
-            <h2 style="margin-block-end: 0.5rem;">Register your interest</h2>
-            <p class="member-meta" style="margin-block-end: 1.35rem;">
-              Complete the form below. Validation feedback appears only after you interact with each field.
+            <h2 style="margin-block-end: 0.35rem;">Register your interest</h2>
+            <p class="member-meta" style="margin-block-end: 1.25rem;">
+              Submit your details to connect with the Founding Team. Validation feedback appears only after you interact with a field.
             </p>
 
             <form id="join-form" novalidate>
@@ -541,9 +565,9 @@
 
                   <div class="field">
                     <label for="member-wing">Preferred Functional Wing</label>
-                    <span id="wing-hint" class="field-hint">Optional — helps us route your onboarding.</span>
+                    <span id="wing-hint" class="field-hint">Optional — helps route onboarding.</span>
                     <select id="member-wing" name="wing" aria-describedby="wing-hint">
-                      <option value="Open to any wing">Open to any functional wing</option>
+                      <option value="Open to any functional wing">Open to any functional wing</option>
                       <option value="Public Health Education & Community Engagement">Public Health Education &amp; Community Engagement</option>
                       <option value="Research & Academic Collaboration">Research &amp; Academic Collaboration</option>
                       <option value="Digital Public Health & Communication">Digital Public Health &amp; Communication</option>
@@ -575,7 +599,7 @@
             </form>
 
             <div id="join-success" class="form-success" hidden tabindex="-1" style="margin-block-start: 1.25rem;">
-              <h3 style="margin-block-end: 0.4rem;">Expression of Interest Recorded (Preview Mode)</h3>
+              <h3 style="margin-block-end: 0.35rem;">Expression of Interest Recorded (Preview Mode)</h3>
               <p id="join-success-detail" class="member-meta"></p>
             </div>
           </div>
@@ -584,12 +608,12 @@
     </section>
   </main>
 
-  <!-- Native Modal Dialog for Team Member Full Profile (Modern Web Guidance) -->
+  <!-- Native Modal Dialog: Team Member Full Profile -->
   <dialog id="member-dialog" closedby="any" aria-labelledby="member-dialog-title">
     <div class="dialog-header">
       <div>
         <span class="tag" id="member-dialog-group"></span>
-        <h1 class="dialog-title" id="member-dialog-title" style="margin-block-start: 0.45rem;"></h1>
+        <h1 class="dialog-title" id="member-dialog-title" style="margin-block-start: 0.4rem;"></h1>
       </div>
       <form method="dialog">
         <button class="dialog-close" value="close" aria-label="Close profile dialog" autofocus>&times;</button>
@@ -598,46 +622,81 @@
     <div class="dialog-body" id="member-dialog-body"></div>
   </dialog>
 
-  <footer class="site-footer">
-    <div class="container">
-      <div class="footer-grid">
+  <!-- Native Modal Dialog: Site Search Results -->
+  <dialog id="search-dialog" closedby="any" aria-labelledby="search-dialog-title">
+    <div class="dialog-header">
+      <div>
+        <span class="tag">Site Search</span>
+        <h1 class="dialog-title" id="search-dialog-title" style="margin-block-start: 0.4rem;">Search Results</h1>
+      </div>
+      <form method="dialog">
+        <button class="dialog-close" value="close" aria-label="Close search results" autofocus>&times;</button>
+      </form>
+    </div>
+    <div class="dialog-body" id="search-dialog-body"></div>
+  </dialog>
+
+  <!-- Classic WHO Two-Tier Deep Navy Footer (#0C2B64 + #274375) -->
+  <footer class="who-footer">
+    <div class="container who-footer-main">
+      <div class="who-footer-grid">
         <div>
-          <div class="site-brand" style="margin-block-end: 0.75rem;">
-            <span class="brand-mark" aria-hidden="true">PH</span>
-            <span class="brand-text">
-              <span class="brand-name" data-brand-name>PH-Collective</span>
-              <span class="brand-sub">A Youth-Led Public Health Collective</span>
-            </span>
+          <h2>Mandate &amp; Vision</h2>
+          <ul class="who-footer-links">
+            <li><a href="#vision" data-route="vision">About the Initiative</a></li>
+            <li><a href="#vision" data-route="vision">Dual Vision &amp; Mission</a></li>
+            <li><a href="#vision" data-route="vision">Core Objectives</a></li>
+            <li><a href="#vision" data-route="vision">Eight Guiding Principles</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h2>Programmes &amp; Topics</h2>
+          <ul class="who-footer-links">
+            <li><a href="#themes" data-route="themes">Nine Thematic Areas</a></li>
+            <li><a href="#programmes" data-route="programmes">Young Public Health Champions</a></li>
+            <li><a href="#programmes" data-route="programmes">Student Research Collaborative</a></li>
+            <li><a href="#programmes" data-route="programmes">Public Health Conversations</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h2>People &amp; Accountability</h2>
+          <ul class="who-footer-links">
+            <li><a href="#team" data-route="team">Founding Team &amp; Coordination</a></li>
+            <li><a href="#team" data-route="team">Proposed Patrons</a></li>
+            <li><a href="#governance" data-route="governance">Implementation Roadmap</a></li>
+            <li><a href="#governance" data-route="governance">Monitoring &amp; Funding Transparency</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h2>Participate</h2>
+          <div style="display: grid; gap: 0.65rem;">
+            <a class="who-footer-btn" href="#join" data-route="join">Join PH-Collective</a>
+            <a class="who-footer-btn" href="#team" data-route="team">View Functional Wings</a>
           </div>
-          <p style="max-inline-size: 40ch;">
-            All for Health: Building Perspectives. Mobilising People. Creating Healthier Societies.
-            Rooted in Kerala and open to multidisciplinary collaboration.
-          </p>
-        </div>
-
-        <div>
-          <h3 style="font-size: 1rem;">Navigate</h3>
-          <ul class="footer-links">
-            <li><a href="#home" data-route="home">Overview</a></li>
-            <li><a href="#vision" data-route="vision">Vision &amp; Mandate</a></li>
-            <li><a href="#programmes" data-route="programmes">Programmes &amp; Flagships</a></li>
-            <li><a href="#themes" data-route="themes">Thematic Areas</a></li>
-          </ul>
-        </div>
-
-        <div>
-          <h3 style="font-size: 1rem;">People &amp; Governance</h3>
-          <ul class="footer-links">
-            <li><a href="#team" data-route="team">The Team (Avatars)</a></li>
-            <li><a href="#governance" data-route="governance">Implementation Roadmap &amp; M&amp;E</a></li>
-            <li><a href="#join" data-route="join">Membership &amp; Expression of Interest</a></li>
-          </ul>
         </div>
       </div>
 
-      <div class="footer-bottom">
-        <span><strong data-brand-name>PH-Collective</strong> (working name) · Youth-Led Public Health Initiative, Kerala.</span>
-        <span>Editorial avatars displayed pending official photography · Built for accessibility &amp; clarity.</span>
+      <div class="who-footer-emblem-bar">
+        <svg width="42" height="42" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <path d="M16 48C10 40 9 28 14 18M48 48C54 40 55 28 50 18" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" />
+          <circle cx="32" cy="31" r="14" stroke="#FFFFFF" stroke-width="2" />
+          <rect x="30" y="23" width="4" height="16" rx="1" fill="#FFFFFF" />
+          <rect x="24" y="29" width="16" height="4" rx="1" fill="#FFFFFF" />
+        </svg>
+        <div style="line-height: 1.2;">
+          <div style="font-size: 1.15rem; font-weight: 700;" data-brand-name>PH-Collective</div>
+          <div style="font-size: 0.82rem; color: #dbe6f7;">All for Health · Kerala, India</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="who-footer-bottom">
+      <div class="container who-footer-bottom-inner">
+        <span><strong data-brand-name>PH-Collective</strong> (working name) · Youth-Led Public Health Initiative</span>
+        <span>Editorial avatars displayed pending official team portraits</span>
       </div>
     </div>
   </footer>

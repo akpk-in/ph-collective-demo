@@ -17,7 +17,7 @@ import {
 } from "./data.js";
 
 /* ==========================================================================
-   1. Custom Editorial SVG Avatar Renderer (with automatic photoUrl upgrade)
+   1. Custom Institutional SVG Avatar Renderer (with automatic photoUrl upgrade)
    ========================================================================== */
 function renderHairPath(style, color) {
   switch (style) {
@@ -54,7 +54,7 @@ function renderHairPath(style, color) {
       return `
         <path d="M39 46c0-11 9-20 21-20s21 9 21 20c-6-5-12-7-21-7s-15 2-21 7z" fill="${color}" />
       `;
-    default: // short-part
+    default:
       return `
         <path d="M37 47c0-14 10-23 23-23s23 9 23 23c-5-7-13-11-23-11s-18 4-23 11z" fill="${color}" />
       `;
@@ -75,30 +75,30 @@ function renderAvatarMarkup(member, large = false) {
   const collarMarkup =
     a.collar === "coat"
       ? `
-        <path d="M22 116c3-22 18-33 38-33s35 11 38 33z" fill="#F9FAF9" />
+        <path d="M22 116c3-22 18-33 38-33s35 11 38 33z" fill="#FFFFFF" />
         <path d="M47 84l13 18 13-18" fill="none" stroke="${a.attire}" stroke-width="3.5" stroke-linejoin="round" />
         <path d="M51 84l9 14 9-14z" fill="${a.attire}" />
       `
       : a.collar === "blazer"
         ? `
           <path d="M22 116c3-22 18-33 38-33s35 11 38 33z" fill="${a.attire}" />
-          <path d="M50 83l10 19 10-19z" fill="#F5F3EE" />
+          <path d="M50 83l10 19 10-19z" fill="#F6F7F9" />
         `
         : `
           <path d="M22 116c3-22 18-33 38-33s35 11 38 33z" fill="${a.attire}" />
-          <path d="M50 83c3 6 17 6 20 0" fill="none" stroke="#F5F3EE" stroke-width="2.5" />
+          <path d="M50 83c3 6 17 6 20 0" fill="none" stroke="#F6F7F9" stroke-width="2.5" />
         `;
 
   const stethoscopeMarkup = a.stethoscope
     ? `
-      <path d="M43 87c-1 11 5 18 17 18s18-7 17-18" fill="none" stroke="#2D3A3A" stroke-width="2.4" stroke-linecap="round" />
-      <circle cx="77" cy="103" r="3.4" fill="#B54F30" stroke="#F9FAF9" stroke-width="1.2" />
+      <path d="M43 87c-1 11 5 18 17 18s18-7 17-18" fill="none" stroke="#00205C" stroke-width="2.4" stroke-linecap="round" />
+      <circle cx="77" cy="103" r="3.4" fill="#0078D4" stroke="#FFFFFF" stroke-width="1.2" />
     `
     : "";
 
   const glassesMarkup = a.glasses
     ? `
-      <g stroke="#243030" stroke-width="1.8" fill="none">
+      <g stroke="#101723" stroke-width="1.8" fill="none">
         <rect x="44" y="48" width="13" height="9" rx="3.5" />
         <rect x="63" y="48" width="13" height="9" rx="3.5" />
         <line x1="57" y1="52" x2="63" y2="52" />
@@ -112,24 +112,19 @@ function renderAvatarMarkup(member, large = false) {
       : "";
 
   return `
-    <div class="${frameClass}" style="border-color: ${a.ring}33;">
+    <div class="${frameClass}">
       <svg viewBox="0 0 120 120" role="img" aria-label="Illustrated avatar for ${escapeHtml(member.name)} (photograph to be added)">
         <rect width="120" height="120" fill="${a.bg}" />
-        <circle cx="60" cy="60" r="54" fill="none" stroke="${a.ring}" stroke-opacity="0.16" stroke-width="2" />
+        <rect x="4" y="4" width="112" height="112" fill="none" stroke="${a.ring}" stroke-opacity="0.16" stroke-width="1.5" />
         ${shoulderBackHair}
         ${collarMarkup}
-        <!-- Neck -->
         <rect x="52" y="70" width="16" height="16" rx="7" fill="${a.skin}" />
-        <!-- Face -->
         <ellipse cx="60" cy="53" rx="20" ry="23" fill="${a.skin}" />
-        <!-- Ears -->
         <circle cx="40" cy="54" r="4" fill="${a.skin}" />
         <circle cx="80" cy="54" r="4" fill="${a.skin}" />
-        <!-- Hair -->
         ${renderHairPath(a.hairStyle, a.hair)}
-        <!-- Eyes & Warm Expression -->
-        <circle cx="51" cy="52.5" r="2.1" fill="#1F2424" />
-        <circle cx="69" cy="52.5" r="2.1" fill="#1F2424" />
+        <circle cx="51" cy="52.5" r="2.1" fill="#101723" />
+        <circle cx="69" cy="52.5" r="2.1" fill="#101723" />
         <path d="M53 63.5c4 3.2 10 3.2 14 0" fill="none" stroke="#5A3727" stroke-width="2" stroke-linecap="round" />
         ${glassesMarkup}
         ${stethoscopeMarkup}
@@ -148,7 +143,7 @@ function escapeHtml(str) {
 }
 
 /* ==========================================================================
-   2. Populate All Views from Centralized Data
+   2. Populate All Views (Classic WHO Structure)
    ========================================================================== */
 function hydrateBrandName() {
   document.querySelectorAll("[data-brand-name]").forEach((el) => {
@@ -157,25 +152,23 @@ function hydrateBrandName() {
 }
 
 function renderHome() {
-  const pathwaysEl = document.getElementById("home-pathways");
-  pathwaysEl.innerHTML = PERSONA_PATHWAYS.map(
+  document.getElementById("home-pathways").innerHTML = PERSONA_PATHWAYS.map(
     (p) => `
-      <article class="card card-interactive pathway-card">
-        <span class="tag">${escapeHtml(p.targetCategory)}</span>
+      <article class="card card-interactive">
+        <span class="meta-line"><strong>${escapeHtml(p.targetCategory)}</strong></span>
         <h3>${escapeHtml(p.audience)}</h3>
         <p class="member-meta">${escapeHtml(p.goal)}</p>
-        <a class="btn btn-subtle" href="#${p.targetView}" data-route="${p.targetView}">
-          ${escapeHtml(p.cta)} →
+        <a class="card-action" href="#${p.targetView}" data-route="${p.targetView}">
+          ${escapeHtml(p.cta)} &rarr;
         </a>
       </article>
     `
   ).join("");
 
-  const homeVisionsEl = document.getElementById("home-visions");
-  homeVisionsEl.innerHTML = VISIONS.map(
-    (v) => `
-      <article class="card vision-card">
-        <span class="vision-num">Vision ${v.number}</span>
+  document.getElementById("home-visions").innerHTML = VISIONS.map(
+    (v, i) => `
+      <article class="card card-white ${i === 1 ? "card-azure" : ""}">
+        <span class="meta-line"><strong>VISION ${v.number}</strong> | Core Mandate</span>
         <h3>${escapeHtml(v.title)}</h3>
         <p class="member-meta">${escapeHtml(v.summary)}</p>
         <div class="outcome-box">
@@ -185,17 +178,59 @@ function renderHome() {
       </article>
     `
   ).join("");
+
+  const flagships = PROGRAMMES.filter((p) => p.flagship);
+  document.getElementById("home-flagships").innerHTML = flagships
+    .map(
+      (p) => `
+      <article class="card card-interactive card-azure">
+        <span class="meta-line"><strong>${escapeHtml(p.flagship)}</strong></span>
+        <h3>${escapeHtml(p.title)}</h3>
+        <p class="member-meta">${escapeHtml(p.summary)}</p>
+        <a class="card-action" href="#programmes" data-route="programmes">View programme details &rarr;</a>
+      </article>
+    `
+    )
+    .join("");
+
+  document.getElementById("home-roadmap-rows").innerHTML = ROADMAP.map(
+    (r) => `
+      <div class="who-row-item">
+        <div class="who-row-badge ${r.status === "Current Phase" ? "is-current" : ""}">
+          <div>${escapeHtml(r.phase)}</div>
+          <div style="font-weight: 400; font-size: 0.72rem; margin-top: 2px;">${escapeHtml(r.timeline)}</div>
+        </div>
+        <div>
+          <div class="meta-line" style="margin-block-end: 0.2rem;"><strong>${escapeHtml(r.status)}</strong></div>
+          <p class="member-meta">${escapeHtml(r.milestones)}</p>
+        </div>
+      </div>
+    `
+  ).join("");
+
+  document.getElementById("home-themes-preview").innerHTML = THEMATIC_AREAS.slice(0, 4)
+    .map(
+      (t) => `
+      <article class="card card-white card-interactive">
+        <span class="meta-line">${escapeHtml(t.category)}</span>
+        <h3>${escapeHtml(t.title)}</h3>
+        <p class="member-meta">${escapeHtml(t.scope)}</p>
+        <a class="card-action" href="#themes" data-route="themes">Explore thematic area &rarr;</a>
+      </article>
+    `
+    )
+    .join("");
 }
 
 function renderVisionPage() {
   document.getElementById("vision-full-cards").innerHTML = VISIONS.map(
-    (v) => `
-      <article class="card vision-card">
-        <span class="vision-num">Vision ${v.number}</span>
+    (v, i) => `
+      <article class="card ${i === 1 ? "card-azure" : ""}">
+        <span class="meta-line"><strong>VISION ${v.number}</strong></span>
         <h3>${escapeHtml(v.title)}</h3>
         <p class="member-meta">${escapeHtml(v.summary)}</p>
         <div>
-          <h4 style="font-size: 0.92rem; font-family: var(--font-sans); text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-muted); margin-block-end: 0.65rem;">
+          <h4 style="font-size: 0.84rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--who-muted); margin-block-end: 0.55rem;">
             Key Approaches
           </h4>
           <ul class="check-list">
@@ -212,9 +247,9 @@ function renderVisionPage() {
 
   document.getElementById("objectives-grid").innerHTML = OBJECTIVES.map(
     (obj, idx) => `
-      <div class="card" style="flex-direction: row; align-items: baseline; gap: 1rem;">
-        <span class="ledger-num" style="font-size: 1.25rem; flex-shrink: 0;">0${idx + 1}</span>
-        <p class="member-meta" style="color: var(--ink-primary);">${escapeHtml(obj)}</p>
+      <div class="card card-white card-neutral" style="flex-direction: row; align-items: baseline; gap: 0.9rem;">
+        <span style="font-weight: 700; color: var(--who-azure); flex-shrink: 0;">0${idx + 1}</span>
+        <p class="member-meta" style="color: var(--who-ink-dark);">${escapeHtml(obj)}</p>
       </div>
     `
   ).join("");
@@ -229,7 +264,7 @@ function renderVisionPage() {
   ).join("");
 
   document.getElementById("aspirations-list").innerHTML = LONG_TERM_ASPIRATIONS.map(
-    (item) => `<li style="color: var(--ink-primary); font-size: 1rem;">${escapeHtml(item)}</li>`
+    (item) => `<li style="color: var(--who-ink-dark); font-size: 0.98rem;">${escapeHtml(item)}</li>`
   ).join("");
 }
 
@@ -238,8 +273,8 @@ let activeProgrammeWing = "All";
 function renderProgrammesPage() {
   document.getElementById("programmes-wings").innerHTML = FUNCTIONAL_WINGS.map(
     (w, i) => `
-      <article class="card">
-        <span class="tag">Wing 0${i + 1}</span>
+      <article class="card card-azure">
+        <span class="meta-line"><strong>WING 0${i + 1}</strong> | Functional Coordination</span>
         <h3>${escapeHtml(w.name)}</h3>
         <p class="member-meta">${escapeHtml(w.focus)}</p>
       </article>
@@ -247,8 +282,7 @@ function renderProgrammesPage() {
   ).join("");
 
   const wings = ["All", ...FUNCTIONAL_WINGS.map((w) => w.name)];
-  const filterBar = document.getElementById("programme-filters");
-  filterBar.innerHTML = wings
+  document.getElementById("programme-filters").innerHTML = wings
     .map(
       (wing) => `
       <button
@@ -271,7 +305,7 @@ function renderProgrammesPage() {
   document.getElementById("programmes-grid").innerHTML = filtered
     .map(
       (p) => `
-      <article class="card">
+      <article class="card card-white">
         <div class="tag-row">
           <span class="tag">${escapeHtml(p.wing)}</span>
           ${p.flagship ? `<span class="tag tag-accent">${escapeHtml(p.flagship)}</span>` : ""}
@@ -315,7 +349,7 @@ function renderThemesPage() {
     .map(
       (t) => `
       <article class="card">
-        <span class="tag tag-neutral">${escapeHtml(t.category)}</span>
+        <span class="meta-line"><strong>${escapeHtml(t.category)}</strong></span>
         <h3>${escapeHtml(t.title)}</h3>
         <p class="member-meta">${escapeHtml(t.scope)}</p>
       </article>
@@ -330,14 +364,20 @@ function renderThemesPage() {
 let activeTeamFilter = "all";
 
 function renderMemberCard(member) {
-  const badgeClass = member.group === "patrons" ? "tag tag-neutral" : "tag";
+  const tierClass =
+    member.group === "patrons"
+      ? "card-neutral"
+      : member.group === "coordination"
+        ? "card-azure"
+        : "";
+
   return `
-    <article class="card card-interactive member-card">
+    <article class="card card-interactive ${tierClass}">
       <div class="member-top">
         ${renderAvatarMarkup(member, false)}
         <div class="member-identity">
-          <span class="${badgeClass}">${escapeHtml(member.statusTag)}</span>
-          <h3 style="margin-block-start: 0.35rem;">${escapeHtml(member.name)}</h3>
+          <span class="tag ${member.group === "patrons" ? "tag-neutral" : ""}">${escapeHtml(member.statusTag)}</span>
+          <h3 style="margin-block-start: 0.3rem;">${escapeHtml(member.name)}</h3>
           <div class="member-role">${escapeHtml(member.role)}</div>
         </div>
       </div>
@@ -351,7 +391,7 @@ function renderMemberCard(member) {
       <div class="member-footer">
         <span class="avatar-caption">${member.photoUrl ? "Official portrait" : "Avatar · Photo to be added"}</span>
         <button type="button" class="btn btn-subtle" data-member-id="${escapeHtml(member.id)}">
-          View Profile
+          View profile
         </button>
       </div>
     </article>
@@ -396,8 +436,8 @@ function renderTeamPage() {
 
   document.getElementById("team-wings").innerHTML = FUNCTIONAL_WINGS.map(
     (w, idx) => `
-      <article class="card">
-        <span class="tag">${escapeHtml(w.leadStatus)} · 0${idx + 1}</span>
+      <article class="card card-azure">
+        <span class="meta-line"><strong>WING 0${idx + 1}</strong></span>
         <h3>${escapeHtml(w.name)}</h3>
         <p class="member-meta">${escapeHtml(w.focus)}</p>
       </article>
@@ -423,22 +463,20 @@ function openMemberDialog(memberId) {
   document.getElementById("member-dialog-title").textContent = member.name;
 
   document.getElementById("member-dialog-body").innerHTML = `
-    <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 1.2rem;">
+    <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 1.15rem;">
       ${renderAvatarMarkup(member, true)}
       <div style="min-inline-size: 0; flex: 1;">
-        <div class="member-role" style="font-size: 1rem;">${escapeHtml(member.role)}</div>
-        <p class="member-meta" style="margin-block-start: 0.35rem;"><strong>${escapeHtml(member.credentials)}</strong></p>
+        <div class="member-role" style="font-size: 0.98rem;">${escapeHtml(member.role)}</div>
+        <p class="member-meta" style="margin-block-start: 0.3rem;"><strong>${escapeHtml(member.credentials)}</strong></p>
         <p class="member-meta">${escapeHtml(member.affiliation)}</p>
-        <p class="avatar-caption" style="margin-block-start: 0.35rem;">
+        <p class="avatar-caption" style="margin-block-start: 0.3rem;">
           ${member.photoUrl ? "Official photograph" : "Illustrated avatar placeholder — official photograph will be updated."}
         </p>
       </div>
     </div>
-    <p style="color: var(--ink-primary); line-height: 1.68;">${escapeHtml(member.bio)}</p>
+    <p style="color: var(--who-ink-dark); line-height: 1.6;">${escapeHtml(member.bio)}</p>
     <div>
-      <div style="font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em; color: var(--ink-muted); margin-block-end: 0.5rem;">
-        Focus &amp; Domains
-      </div>
+      <div class="meta-line" style="margin-block-end: 0.45rem;">FOCUS &amp; DOMAINS</div>
       <div class="tag-row">
         ${member.domains.map((d) => `<span class="tag">${escapeHtml(d)}</span>`).join("")}
       </div>
@@ -456,9 +494,9 @@ function renderGovernancePage() {
     (r) => `
       <tr>
         <td class="roadmap-phase">${escapeHtml(r.phase)}</td>
-        <td style="white-space: nowrap; font-weight: 600;">${escapeHtml(r.timeline)}</td>
+        <td style="white-space: nowrap; font-weight: 700;">${escapeHtml(r.timeline)}</td>
         <td><span class="tag ${r.status === "Current Phase" ? "tag-accent" : "tag-neutral"}">${escapeHtml(r.status)}</span></td>
-        <td style="color: var(--ink-secondary);">${escapeHtml(r.milestones)}</td>
+        <td style="color: var(--who-body);">${escapeHtml(r.milestones)}</td>
       </tr>
     `
   ).join("");
@@ -480,9 +518,9 @@ function renderGovernancePage() {
 function renderJoinPage() {
   document.getElementById("membership-list").innerHTML = MEMBERSHIP_CATEGORIES.map(
     (cat, idx) => `
-      <article class="card" style="padding: 1.15rem 1.3rem;">
+      <article class="card" style="padding: 1.05rem 1.2rem;">
         <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 0.75rem;">
-          <h3 style="font-size: 1.08rem;">${escapeHtml(cat.name)}</h3>
+          <h3 style="font-size: 1.02rem;">${escapeHtml(cat.name)}</h3>
           <span class="tag tag-neutral">0${idx + 1}</span>
         </div>
         <p class="member-meta">${escapeHtml(cat.who)}</p>
@@ -500,7 +538,82 @@ function renderJoinPage() {
 }
 
 /* ==========================================================================
-   5. Client-Side View Router (Single Active H1, History Hash Support)
+   5. Live Classic WHO Site Search (Programmes, Themes, Team & Roadmap)
+   ========================================================================== */
+function initSiteSearch() {
+  const form = document.getElementById("site-search-form");
+  const input = document.getElementById("site-search-input");
+  const dialog = document.getElementById("search-dialog");
+  const titleEl = document.getElementById("search-dialog-title");
+  const bodyEl = document.getElementById("search-dialog-body");
+
+  const corpus = [
+    ...TEAM_MEMBERS.map((m) => ({
+      type: m.groupLabel,
+      title: m.name,
+      snippet: `${m.role} — ${m.credentials} · ${m.affiliation}`,
+      route: "team",
+      memberId: m.id
+    })),
+    ...PROGRAMMES.map((p) => ({
+      type: "Programme",
+      title: p.flagship ? `${p.title} (${p.flagship})` : p.title,
+      snippet: p.summary,
+      route: "programmes"
+    })),
+    ...THEMATIC_AREAS.map((t) => ({
+      type: `Thematic Area · ${t.category}`,
+      title: t.title,
+      snippet: t.scope,
+      route: "themes"
+    })),
+    ...ROADMAP.map((r) => ({
+      type: `Roadmap · ${r.timeline}`,
+      title: `${r.phase}: ${r.status}`,
+      snippet: r.milestones,
+      route: "governance"
+    }))
+  ];
+
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const q = input.value.trim().toLowerCase();
+    if (!q) return;
+
+    const matches = corpus.filter(
+      (item) =>
+        item.title.toLowerCase().includes(q) ||
+        item.snippet.toLowerCase().includes(q) ||
+        item.type.toLowerCase().includes(q)
+    );
+
+    titleEl.textContent = `Search results for "${input.value.trim()}" (${matches.length})`;
+    if (!matches.length) {
+      bodyEl.innerHTML = `<p class="member-meta">No matching programmes, thematic areas, or team profiles found. Try searching for "One Health", "Research", "Digital", "Thiruvananthapuram", or "Champions".</p>`;
+    } else {
+      bodyEl.innerHTML = matches
+        .map(
+          (m) => `
+          <button
+            type="button"
+            class="search-result-btn"
+            data-search-route="${escapeHtml(m.route)}"
+            ${m.memberId ? `data-search-member="${escapeHtml(m.memberId)}"` : ""}
+          >
+            <span class="meta-line"><strong>${escapeHtml(m.type)}</strong></span>
+            <strong style="color: var(--who-navy); font-size: 1rem;">${escapeHtml(m.title)}</strong>
+            <span class="member-meta">${escapeHtml(m.snippet)}</span>
+          </button>
+        `
+        )
+        .join("");
+    }
+    dialog.showModal();
+  });
+}
+
+/* ==========================================================================
+   6. Client-Side View Router & Responsive Popover Navbar
    ========================================================================== */
 const VALID_ROUTES = ["home", "vision", "programmes", "themes", "team", "governance", "join"];
 
@@ -521,13 +634,12 @@ function navigateTo(route, options = { updateHash: true, focusMain: false }) {
     }
   });
 
-  // Close mobile popover menu if open
   const menu = document.getElementById("site-menu");
   if (menu.hasAttribute("popover") && menu.matches(":popover-open")) {
     try {
       menu.hidePopover();
     } catch {
-      // ignore if browser lacks popover API
+      // ignore
     }
   }
 
@@ -541,21 +653,16 @@ function navigateTo(route, options = { updateHash: true, focusMain: false }) {
   }
 }
 
-/* ==========================================================================
-   6. Modern Web Guidance: Responsive Popover Navbar Measurement
-   ========================================================================== */
 function initResponsiveNavbar() {
   const header = document.getElementById("site-header");
   const inner = document.getElementById("header-inner");
   const menu = document.getElementById("site-menu");
-
   let lastMeasuredWidth = 0;
 
   const updateNavLayout = () => {
     const currentWidth = header.clientWidth;
     const isWideNow = header.classList.contains("is-wide");
 
-    // Avoid thrashing when already collapsed and shrinking
     if (!isWideNow && currentWidth <= lastMeasuredWidth && lastMeasuredWidth !== 0) {
       lastMeasuredWidth = currentWidth;
       return;
@@ -596,44 +703,40 @@ function initResponsiveNavbar() {
   }
   updateNavLayout();
 
-  // Conditional Popover polyfill fallback note: for zero-dependency static HTML,
-  // add lightweight click toggle fallback only if native popover is missing
   if (!Object.hasOwn(HTMLElement.prototype, "popover")) {
-    const toggleBtn = document.getElementById("menu-toggle");
-    toggleBtn.addEventListener("click", () => {
+    document.getElementById("menu-toggle").addEventListener("click", () => {
       menu.classList.toggle(":popover-open");
     });
   }
 }
 
 /* ==========================================================================
-   7. Modern Web Guidance: Dialog Light-Dismiss Fallback & ReturnValue Cleanup
+   7. Dialogs & Post-Interaction Accessible Form Validation
    ========================================================================== */
 function initDialogs() {
-  const dialog = document.getElementById("member-dialog");
+  const dialogs = [document.getElementById("member-dialog"), document.getElementById("search-dialog")];
 
-  dialog.addEventListener("close", () => {
-    dialog.returnValue = "";
-  });
+  for (const dialog of dialogs) {
+    dialog.addEventListener("close", () => {
+      dialog.returnValue = "";
+    });
 
-  if (!("closedBy" in HTMLDialogElement.prototype)) {
-    const outside = (e, dlg) => {
-      const r = dlg.getBoundingClientRect();
-      return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
-    };
-    let pressedOutside = false;
-    dialog.addEventListener("pointerdown", (e) => {
-      pressedOutside = outside(e, dialog);
-    });
-    dialog.addEventListener("pointerup", (e) => {
-      if (pressedOutside && outside(e, dialog)) dialog.close();
-    });
+    if (!("closedBy" in HTMLDialogElement.prototype)) {
+      const outside = (e, dlg) => {
+        const r = dlg.getBoundingClientRect();
+        return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+      };
+      let pressedOutside = false;
+      dialog.addEventListener("pointerdown", (e) => {
+        pressedOutside = outside(e, dialog);
+      });
+      dialog.addEventListener("pointerup", (e) => {
+        if (pressedOutside && outside(e, dialog)) dialog.close();
+      });
+    }
   }
 }
 
-/* ==========================================================================
-   8. Modern Web Guidance: Post-Interaction Form Validation + ARIA Sync
-   ========================================================================== */
 function initAccessibleForm() {
   const form = document.getElementById("join-form");
   const successBox = document.getElementById("join-success");
@@ -650,7 +753,6 @@ function initAccessibleForm() {
     else el.removeAttribute("aria-describedby");
   };
 
-  // Single polite live region for post-interaction validation announcements
   const announcer = document.createElement("div");
   announcer.setAttribute("aria-live", "polite");
   announcer.className = "visually-hidden";
@@ -754,9 +856,7 @@ function initAccessibleForm() {
   form.addEventListener(
     "invalid",
     (e) => {
-      if (!supportsUserInvalid) {
-        e.target.classList.add("user-invalid-fallback");
-      }
+      if (!supportsUserInvalid) e.target.classList.add("user-invalid-fallback");
       announced.add(e.target);
       syncAria(e.target);
     },
@@ -778,9 +878,7 @@ function initAccessibleForm() {
     e.preventDefault();
     if (!form.checkValidity()) {
       const firstInvalid = form.querySelector(":invalid");
-      if (firstInvalid) {
-        firstInvalid.focus();
-      }
+      if (firstInvalid) firstInvalid.focus();
       form.reportValidity();
       return;
     }
@@ -790,7 +888,7 @@ function initAccessibleForm() {
     const category = fd.get("category");
     const wing = fd.get("wing");
 
-    successDetail.textContent = `Thank you, ${name}. Your expression of interest as a ${category} (${wing}) has been validated locally. Connect a backend form endpoint or Google Cloud Firestore when ready to accept live submissions.`;
+    successDetail.textContent = `Thank you, ${name}. Your expression of interest as a ${category} (${wing}) has been validated locally. Connect a backend form endpoint or Firestore when ready to accept live submissions.`;
     form.reset();
     successBox.hidden = false;
     successBox.focus();
@@ -798,7 +896,7 @@ function initAccessibleForm() {
 }
 
 /* ==========================================================================
-   9. Global Event Wiring & Initialization
+   8. Event Wiring & Initialization
    ========================================================================== */
 function bindEvents() {
   document.addEventListener("click", (e) => {
@@ -812,6 +910,17 @@ function bindEvents() {
         const sel = document.getElementById("member-category");
         if (sel) sel.value = preselect;
       }
+      return;
+    }
+
+    const searchItem = e.target.closest("[data-search-route]");
+    if (searchItem) {
+      const dlg = document.getElementById("search-dialog");
+      dlg.close();
+      const route = searchItem.getAttribute("data-search-route");
+      const memberId = searchItem.getAttribute("data-search-member");
+      navigateTo(route, { updateHash: true, focusMain: !memberId });
+      if (memberId) openMemberDialog(memberId);
       return;
     }
 
@@ -857,6 +966,7 @@ function init() {
   renderTeamPage();
   renderGovernancePage();
   renderJoinPage();
+  initSiteSearch();
   initResponsiveNavbar();
   initDialogs();
   initAccessibleForm();
