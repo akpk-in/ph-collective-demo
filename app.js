@@ -91,8 +91,8 @@ function renderAvatarMarkup(member, large = false) {
 
   const stethoscopeMarkup = a.stethoscope
     ? `
-      <path d="M43 87c-1 11 5 18 17 18s18-7 17-18" fill="none" stroke="#2D3A3A" stroke-width="2.4" stroke-linecap="round" />
-      <circle cx="77" cy="103" r="3.4" fill="#B54F30" stroke="#F9FAF9" stroke-width="1.2" />
+      <path d="M43 87c-1 11 5 18 17 18s18-7 17-18" fill="none" stroke="#0F283D" stroke-width="2.4" stroke-linecap="round" />
+      <circle cx="77" cy="103" r="3.4" fill="#0284C7" stroke="#FFFFFF" stroke-width="1.2" />
     `
     : "";
 
