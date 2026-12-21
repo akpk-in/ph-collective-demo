@@ -455,10 +455,10 @@ function renderGovernancePage() {
   document.getElementById("roadmap-body").innerHTML = ROADMAP.map(
     (r) => `
       <tr>
-        <td class="roadmap-phase">${escapeHtml(r.phase)}</td>
-        <td style="white-space: nowrap; font-weight: 600;">${escapeHtml(r.timeline)}</td>
-        <td><span class="tag ${r.status === "Current Phase" ? "tag-accent" : "tag-neutral"}">${escapeHtml(r.status)}</span></td>
-        <td style="color: var(--ink-secondary);">${escapeHtml(r.milestones)}</td>
+        <th scope="row" class="roadmap-phase">${escapeHtml(r.phase)}</th>
+        <td data-label="Timeline" style="font-weight: 600;">${escapeHtml(r.timeline)}</td>
+        <td data-label="Status"><span class="tag ${r.status === "Current Phase" ? "tag-accent" : "tag-neutral"}">${escapeHtml(r.status)}</span></td>
+        <td data-label="Key Milestones" style="color: var(--ink-secondary);">${escapeHtml(r.milestones)}</td>
       </tr>
     `
   ).join("");
@@ -500,7 +500,7 @@ function renderJoinPage() {
 }
 
 /* ==========================================================================
-   5. Client-Side View Router (Single Active H1, History Hash Support)
+   5. Client-Side View Router (Single Active H1, Cross-Browser Safe Scroll)
    ========================================================================== */
 const VALID_ROUTES = ["home", "vision", "programmes", "themes", "team", "governance", "join"];
 
@@ -521,21 +521,31 @@ function navigateTo(route, options = { updateHash: true, focusMain: false }) {
     }
   });
 
-  // Close mobile popover menu if open
+  // Close mobile popover menu if open (native or fallback)
   const menu = document.getElementById("site-menu");
-  if (menu.hasAttribute("popover") && menu.matches(":popover-open")) {
-    try {
-      menu.hidePopover();
-    } catch {
-      // ignore if browser lacks popover API
+  const toggleBtn = document.getElementById("menu-toggle");
+  if (menu.hasAttribute("popover")) {
+    if (typeof menu.hidePopover === "function" && menu.matches(":popover-open")) {
+      try {
+        menu.hidePopover();
+      } catch {
+        // ignore
+      }
     }
+    menu.classList.remove(":popover-open");
+    if (toggleBtn) toggleBtn.setAttribute("aria-expanded", "false");
   }
 
   if (options.updateHash && window.location.hash !== `#${target}`) {
     history.pushState(null, "", `#${target}`);
   }
 
-  window.scrollTo({ top: 0, behavior: "instant" });
+  // Instant scroll to top safe across iOS Safari, Android Chrome, Firefox, Edge
+  const prevBehavior = document.documentElement.style.scrollBehavior;
+  document.documentElement.style.scrollBehavior = "auto";
+  window.scrollTo(0, 0);
+  document.documentElement.style.scrollBehavior = prevBehavior;
+
   if (options.focusMain) {
     document.getElementById("main-content").focus({ preventScroll: true });
   }
@@ -548,6 +558,7 @@ function initResponsiveNavbar() {
   const header = document.getElementById("site-header");
   const inner = document.getElementById("header-inner");
   const menu = document.getElementById("site-menu");
+  const toggleBtn = document.getElementById("menu-toggle");
 
   let lastMeasuredWidth = 0;
 
@@ -563,7 +574,9 @@ function initResponsiveNavbar() {
     lastMeasuredWidth = currentWidth;
 
     const wasPopoverOpen =
-      menu.hasAttribute("popover") && typeof menu.matches === "function" && menu.matches(":popover-open");
+      menu.hasAttribute("popover") &&
+      ((typeof menu.matches === "function" && menu.matches(":popover-open")) ||
+        menu.classList.contains(":popover-open"));
 
     header.classList.add("is-measuring", "is-wide");
     menu.removeAttribute("popover");
@@ -594,14 +607,36 @@ function initResponsiveNavbar() {
   } else {
     window.addEventListener("resize", updateNavLayout);
   }
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(updateNavLayout);
+  }
   updateNavLayout();
 
-  // Conditional Popover polyfill fallback note: for zero-dependency static HTML,
-  // add lightweight click toggle fallback only if native popover is missing
+  // Keep aria-expanded synced on native popover toggle
+  menu.addEventListener("toggle", (e) => {
+    if (toggleBtn) toggleBtn.setAttribute("aria-expanded", e.newState === "open" ? "true" : "false");
+  });
+
+  // Lightweight fallback for older iOS Safari (< 17) / Android WebView lacking native Popover API
   if (!Object.hasOwn(HTMLElement.prototype, "popover")) {
-    const toggleBtn = document.getElementById("menu-toggle");
+    if (toggleBtn) toggleBtn.setAttribute("aria-expanded", "false");
     toggleBtn.addEventListener("click", () => {
-      menu.classList.toggle(":popover-open");
+      const open = menu.classList.toggle(":popover-open");
+      toggleBtn.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+    document.addEventListener("click", (e) => {
+      if (!menu.classList.contains(":popover-open")) return;
+      if (!menu.contains(e.target) && !toggleBtn.contains(e.target)) {
+        menu.classList.remove(":popover-open");
+        toggleBtn.setAttribute("aria-expanded", "false");
+      }
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && menu.classList.contains(":popover-open")) {
+        menu.classList.remove(":popover-open");
+        toggleBtn.setAttribute("aria-expanded", "false");
+        toggleBtn.focus();
+      }
     });
   }
 }
