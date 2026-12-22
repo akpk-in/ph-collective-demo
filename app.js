@@ -14,7 +14,7 @@ import {
   FUNDING_STREAMS,
   MEMBERSHIP_CATEGORIES,
   LONG_TERM_ASPIRATIONS
-} from "./data.js";
+} from "./data.js?v=update4";
 
 /* ==========================================================================
    1. Custom Editorial SVG Avatar Renderer (with automatic photoUrl upgrade)

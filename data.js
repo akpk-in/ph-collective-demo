@@ -29,7 +29,7 @@ export const PERSONA_PATHWAYS = [
   },
   {
     id: "youth",
-    audience: "Youth & School Communities",
+    audience: "Youth & Student Communities",
     goal: "Lead peer health literacy, school health clubs, and evidence-based community awareness campaigns.",
     cta: "See Youth Mobilisation",
     targetView: "programmes",
