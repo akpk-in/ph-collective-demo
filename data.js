@@ -374,7 +374,7 @@ export const TEAM_MEMBERS = [
   // REGIONAL & STUDENT COORDINATION
   {
     id: "dr-meera-raman",
-    name: "Dr Meera Raman",
+    name: "Dr Meera M R",
     initials: "MR",
     group: "coordination",
     groupLabel: "Regional & Student Coordination",
