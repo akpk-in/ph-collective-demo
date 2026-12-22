@@ -710,7 +710,8 @@ li {
   position: absolute;
   inset: 50% auto auto 50%;
   transform: translate(-50%, -50%);
-  inline-size: clamp(19rem, 62vw, 42rem);
+  inline-size: clamp(20rem, 72vw, 42rem);
+  max-inline-size: none;
   block-size: auto;
   pointer-events: none;
   z-index: 1;
