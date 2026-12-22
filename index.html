@@ -11,13 +11,41 @@
     name="description"
     content="PH-Collective is a youth-led, multidisciplinary public health collective in Kerala bringing together health-science students, professionals, researchers, and communities for public health education, field learning, research, and collective action."
   >
+  <link rel="canonical" href="https://akpk-in.github.io/ph-collective-demo/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="PH-Collective">
+  <meta property="og:title" content="PH-Collective — All for Health | Kerala">
+  <meta property="og:description" content="A youth-led, multidisciplinary public health collective in Kerala advancing public health education, field learning, student research, and collective community action.">
+  <meta property="og:url" content="https://akpk-in.github.io/ph-collective-demo/">
+  <meta property="og:image" content="https://akpk-in.github.io/ph-collective-demo/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="PH-Collective — All for health. Youth-led public health collective in Kerala.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="PH-Collective — All for Health | Kerala">
+  <meta name="twitter:description" content="A youth-led, multidisciplinary public health collective in Kerala advancing education, field exposure, research, and collective action.">
+  <meta name="twitter:image" content="https://akpk-in.github.io/ph-collective-demo/og-card.png">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "PH-Collective",
+      "description": "A youth-led, multidisciplinary public health collective in Kerala bringing together health-science students, researchers, professionals, and communities for public health education, field learning, research, and collective action.",
+      "url": "https://akpk-in.github.io/ph-collective-demo/",
+      "logo": "https://akpk-in.github.io/ph-collective-demo/og-card.png",
+      "areaServed": {
+        "@type": "AdministrativeArea",
+        "name": "Kerala, India"
+      }
+    }
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
     href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
     rel="stylesheet"
   >
-  <link rel="stylesheet" href="./styles.css?v=nk5">
+  <link rel="stylesheet" href="./styles.css?v=nk6">
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -119,10 +147,10 @@
                 <defs>
                   <linearGradient id="ecgStroke" x1="12" y1="150" x2="668" y2="150" gradientUnits="userSpaceOnUse">
                     <stop offset="0%" stop-color="#0EA5E9" stop-opacity="0" />
-                    <stop offset="16%" stop-color="#38BDF8" stop-opacity="0.55" />
+                    <stop offset="16%" stop-color="#38BDF8" stop-opacity="0.58" />
                     <stop offset="46%" stop-color="#0EA5E9" stop-opacity="0.95" />
                     <stop offset="56%" stop-color="#0284C7" stop-opacity="0.95" />
-                    <stop offset="84%" stop-color="#38BDF8" stop-opacity="0.55" />
+                    <stop offset="84%" stop-color="#38BDF8" stop-opacity="0.58" />
                     <stop offset="100%" stop-color="#0EA5E9" stop-opacity="0" />
                   </linearGradient>
                   <linearGradient id="ecgGlow" x1="12" y1="150" x2="668" y2="150" gradientUnits="userSpaceOnUse">
@@ -133,66 +161,78 @@
                     <stop offset="100%" stop-color="#BAE6FD" stop-opacity="0" />
                   </linearGradient>
                   <radialGradient id="crossAura" cx="50%" cy="50%" r="50%">
-                    <stop offset="0%" stop-color="#E0F2FE" stop-opacity="0.72" />
-                    <stop offset="70%" stop-color="#F0F9FF" stop-opacity="0.22" />
+                    <stop offset="0%" stop-color="#E0F2FE" stop-opacity="0.65" />
+                    <stop offset="70%" stop-color="#F0F9FF" stop-opacity="0.2" />
                     <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
                   </radialGradient>
+                  <!-- Subtle center softening behind headline letterforms for art-directed legibility -->
+                  <radialGradient id="titleHaloGrad" cx="50%" cy="50%" r="36%">
+                    <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.36" />
+                    <stop offset="68%" stop-color="#FFFFFF" stop-opacity="0.78" />
+                    <stop offset="100%" stop-color="#FFFFFF" stop-opacity="1" />
+                  </radialGradient>
+                  <mask id="titleHaloMask">
+                    <rect width="680" height="300" fill="#FFFFFF" />
+                    <ellipse cx="340" cy="150" rx="160" ry="88" fill="url(#titleHaloGrad)" />
+                  </mask>
                 </defs>
 
                 <!-- Soft atmospheric sky-blue aura -->
                 <circle cx="340" cy="150" r="138" fill="url(#crossAura)" />
 
-                <!-- Concentric population-health orbit rings -->
-                <circle cx="340" cy="150" r="126" stroke="#7DD3FC" stroke-width="0.95" stroke-dasharray="4 6" opacity="0.62" />
-                <circle cx="340" cy="150" r="94" stroke="#BAE6FD" stroke-width="0.9" opacity="0.65" />
+                <g mask="url(#titleHaloMask)">
+                  <!-- Concentric population-health orbit rings -->
+                  <circle cx="340" cy="150" r="126" stroke="#7DD3FC" stroke-width="0.95" stroke-dasharray="4 6" opacity="0.62" />
+                  <circle cx="340" cy="150" r="94" stroke="#BAE6FD" stroke-width="0.9" opacity="0.65" />
 
-                <!-- Multidisciplinary community nodes on outer orbit -->
-                <g fill="#0EA5E9" opacity="0.78">
-                  <circle cx="429" cy="61" r="2.8" />
-                  <circle cx="429" cy="239" r="2.8" />
-                  <circle cx="251" cy="239" r="2.8" />
-                  <circle cx="251" cy="61" r="2.8" />
+                  <!-- Multidisciplinary community nodes on outer orbit -->
+                  <g fill="#0EA5E9" opacity="0.78">
+                    <circle cx="429" cy="61" r="2.8" />
+                    <circle cx="429" cy="239" r="2.8" />
+                    <circle cx="251" cy="239" r="2.8" />
+                    <circle cx="251" cy="61" r="2.8" />
+                  </g>
+
+                  <!-- Architectural Swiss Wireframe Public Health Cross (+) -->
+                  <path
+                    d="M306 44 H374 V116 H446 V184 H374 V256 H306 V184 H234 V116 H306 Z"
+                    fill="rgba(14, 165, 233, 0.045)"
+                    stroke="#0EA5E9"
+                    stroke-width="1.6"
+                    stroke-opacity="0.52"
+                    stroke-linejoin="round"
+                  />
+                  <path
+                    d="M315 53 H365 V125 H437 V175 H365 V247 H315 V175 H243 V125 H315 Z"
+                    stroke="#38BDF8"
+                    stroke-width="0.85"
+                    stroke-opacity="0.48"
+                    stroke-linejoin="round"
+                  />
+
+                  <!-- Subtle clinical registration hairline -->
+                  <line x1="340" y1="22" x2="340" y2="278" stroke="#7DD3FC" stroke-width="0.7" opacity="0.34" />
+
+                  <!-- Medically Accurate Sinus Rhythm ECG Heartbeat Pulse (P-QRS-T) -->
+                  <path
+                    d="M12 150 L216 150 C226 150 232 135 244 135 C256 135 262 150 272 150 L290 150 L299 165 L320 62 L339 224 L354 150 L378 150 C392 150 401 122 418 122 C435 122 444 150 458 150 L668 150"
+                    stroke="url(#ecgGlow)"
+                    stroke-width="6.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                  <path
+                    class="ecg-pulse-line"
+                    d="M12 150 L216 150 C226 150 232 135 244 135 C256 135 262 150 272 150 L290 150 L299 165 L320 62 L339 224 L354 150 L378 150 C392 150 401 122 418 122 C435 122 444 150 458 150 L668 150"
+                    stroke="url(#ecgStroke)"
+                    stroke-width="2.3"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                  <!-- Vital peak indicator at R-wave -->
+                  <circle cx="320" cy="62" r="3.4" fill="#0EA5E9" />
+                  <circle cx="320" cy="62" r="7.5" stroke="#38BDF8" stroke-width="1" opacity="0.48" />
                 </g>
-
-                <!-- Architectural Swiss Wireframe Public Health Cross (+) -->
-                <path
-                  d="M306 44 H374 V116 H446 V184 H374 V256 H306 V184 H234 V116 H306 Z"
-                  fill="rgba(14, 165, 233, 0.05)"
-                  stroke="#0EA5E9"
-                  stroke-width="1.65"
-                  stroke-opacity="0.52"
-                  stroke-linejoin="round"
-                />
-                <path
-                  d="M315 53 H365 V125 H437 V175 H365 V247 H315 V175 H243 V125 H315 Z"
-                  stroke="#38BDF8"
-                  stroke-width="0.85"
-                  stroke-opacity="0.48"
-                  stroke-linejoin="round"
-                />
-
-                <!-- Subtle clinical registration hairlines -->
-                <line x1="340" y1="22" x2="340" y2="278" stroke="#7DD3FC" stroke-width="0.7" opacity="0.34" />
-
-                <!-- Medically Accurate Sinus Rhythm ECG Heartbeat Pulse (P-QRS-T) -->
-                <path
-                  d="M12 150 L216 150 C226 150 232 135 244 135 C256 135 262 150 272 150 L290 150 L299 165 L320 62 L339 224 L354 150 L378 150 C392 150 401 122 418 122 C435 122 444 150 458 150 L668 150"
-                  stroke="url(#ecgGlow)"
-                  stroke-width="6.5"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                />
-                <path
-                  class="ecg-pulse-line"
-                  d="M12 150 L216 150 C226 150 232 135 244 135 C256 135 262 150 272 150 L290 150 L299 165 L320 62 L339 224 L354 150 L378 150 C392 150 401 122 418 122 C435 122 444 150 458 150 L668 150"
-                  stroke="url(#ecgStroke)"
-                  stroke-width="2.35"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                />
-                <!-- Vital peak indicator at R-wave -->
-                <circle cx="320" cy="62" r="3.4" fill="#0EA5E9" />
-                <circle cx="320" cy="62" r="7.5" stroke="#38BDF8" stroke-width="1" opacity="0.48" />
               </svg>
             </div>
 
@@ -203,33 +243,40 @@
             </p>
 
             <div class="hero-nk-actions">
+              <a class="hero-cta-primary" href="#join" data-route="join">Join the collective &rarr;</a>
               <a class="action-underline" href="#vision" data-route="vision">See our mandate &rarr;</a>
-              <a class="action-underline" href="#team" data-route="team">Meet the team &rarr;</a>
-              <a class="action-underline" href="#join" data-route="join">Join the collective &rarr;</a>
             </div>
           </div>
 
-          <!-- Architectural Proof / Context Bar (Mirrors Bottom Row of Reference) -->
+          <!-- Interactive Architectural Proof / Context Bar -->
           <div class="hero-proof-bar" aria-label="Collective architecture at a glance">
             <div class="hero-proof-intro">
               <span class="slash">/</span>Building Kerala's youth-led public health movement.
             </div>
             <ul class="hero-proof-metrics">
               <li class="proof-metric">
-                <span class="proof-metric-num">02</span>
-                <span class="proof-metric-label">Foundational Visions</span>
+                <a class="proof-metric-link" href="#vision" data-route="vision">
+                  <span class="proof-metric-num">02 <span class="proof-metric-arrow" aria-hidden="true">&rarr;</span></span>
+                  <span class="proof-metric-label">Foundational Visions</span>
+                </a>
               </li>
               <li class="proof-metric">
-                <span class="proof-metric-num">03</span>
-                <span class="proof-metric-label">Functional Wings</span>
+                <a class="proof-metric-link" href="#programmes" data-route="programmes">
+                  <span class="proof-metric-num">03 <span class="proof-metric-arrow" aria-hidden="true">&rarr;</span></span>
+                  <span class="proof-metric-label">Functional Wings</span>
+                </a>
               </li>
               <li class="proof-metric">
-                <span class="proof-metric-num">06</span>
-                <span class="proof-metric-label">Programme Pillars</span>
+                <a class="proof-metric-link" href="#programmes" data-route="programmes">
+                  <span class="proof-metric-num">06 <span class="proof-metric-arrow" aria-hidden="true">&rarr;</span></span>
+                  <span class="proof-metric-label">Programme Pillars</span>
+                </a>
               </li>
               <li class="proof-metric">
-                <span class="proof-metric-num">07</span>
-                <span class="proof-metric-label">Membership Pathways</span>
+                <a class="proof-metric-link" href="#join" data-route="join">
+                  <span class="proof-metric-num">07 <span class="proof-metric-arrow" aria-hidden="true">&rarr;</span></span>
+                  <span class="proof-metric-label">Membership Pathways</span>
+                </a>
               </li>
             </ul>
           </div>
@@ -309,15 +356,17 @@
       </div>
 
       <div class="section section-tint">
-        <div class="container">
-          <div class="section-header">
-            <span class="eyebrow">Core Objectives</span>
-            <h2>Eight operational commitments across Kerala</h2>
-            <p class="lead">
-              Translating our mission into measurable academic, community, and institutional outcomes.
-            </p>
+        <div class="container editorial-split">
+          <div class="editorial-sticky">
+            <div class="section-header" style="margin-block-end: 0;">
+              <span class="eyebrow">Core Objectives</span>
+              <h2>Eight operational commitments across Kerala</h2>
+              <p class="lead">
+                Translating our mission into measurable academic, community, and institutional outcomes.
+              </p>
+            </div>
           </div>
-          <div class="grid-2" id="objectives-grid"></div>
+          <div class="editorial-grid editorial-grid-2" id="objectives-grid"></div>
         </div>
       </div>
 
@@ -327,7 +376,7 @@
             <span class="eyebrow">Guiding Principles</span>
             <h2>The ethical and scientific standards that govern our work</h2>
           </div>
-          <div class="grid-4" id="principles-grid"></div>
+          <div class="editorial-grid editorial-grid-3" id="principles-grid"></div>
         </div>
       </div>
 
@@ -363,7 +412,7 @@
             <span class="eyebrow">Functional Organisation</span>
             <h2>Three dedicated coordination wings</h2>
           </div>
-          <div class="grid-3" id="programmes-wings"></div>
+          <div class="grid-3 grid-3-compact" id="programmes-wings"></div>
         </div>
       </div>
 
@@ -399,7 +448,7 @@
       <div class="section">
         <div class="container">
           <div class="filter-bar" id="theme-filters" role="group" aria-label="Filter thematic areas by cluster"></div>
-          <div class="grid-3" id="themes-grid"></div>
+          <div class="editorial-grid editorial-grid-3" id="themes-grid"></div>
         </div>
       </div>
     </section>
@@ -413,8 +462,8 @@
           <span class="eyebrow">People &amp; Stewardship</span>
           <h1 id="team-heading">The Team behind PH-Collective<span class="hero-nk-dot" aria-hidden="true">.</span></h1>
           <p class="lead">
-            Uniting Community Medicine resident doctors, public health activists, regional leads, and undergraduate
-            coordinators across Kerala. Illustrated avatars are shown where official portraits are still being compiled.
+            Uniting Community Medicine resident doctors, public health activists, regional coordinators, and advisory
+            patrons across Kerala.
           </p>
         </div>
       </div>
@@ -456,7 +505,7 @@
               <h2>Programme Coordination Wings &amp; Student Volunteer Network</h2>
               <span class="team-group-note">Open multidisciplinary structure across Kerala campuses</span>
             </div>
-            <div class="grid-3" id="team-wings" style="margin-block-end: 1.5rem;"></div>
+            <div class="grid-3 grid-3-compact" id="team-wings" style="margin-block-end: 1.5rem;"></div>
 
             <div class="card">
               <span class="tag">Student &amp; Youth Volunteers</span>
@@ -564,15 +613,19 @@
       <div class="section">
         <div class="container join-layout">
           <div>
-            <h2 style="margin-block-end: 1rem;">Seven Membership Categories</h2>
-            <div style="display: grid; gap: 0.85rem;" id="membership-list"></div>
+            <span class="eyebrow">Select Your Pathway</span>
+            <h2 style="margin-block-end: 0.45rem;">Seven Membership Categories</h2>
+            <p class="member-meta" style="margin-block-end: 1.1rem;">
+              Select any pathway below to pre-fill the expression of interest form.
+            </p>
+            <div class="membership-list" id="membership-list"></div>
           </div>
 
-          <div class="form-panel">
+          <div class="form-panel" id="join-form-panel">
             <span class="eyebrow">Expression of Interest</span>
             <h2 style="margin-block-end: 0.5rem;">Register your interest</h2>
             <p class="member-meta" style="margin-block-end: 1.35rem;">
-              Complete the form below. Validation feedback appears only after you interact with each field.
+              Share your affiliation and focus area below to connect with our Founding Team.
             </p>
 
             <form id="join-form" novalidate>
@@ -678,15 +731,24 @@
                 </div>
 
                 <div class="btn-group">
-                  <button class="btn btn-primary" type="submit">Submit Expression of Interest</button>
+                  <button class="btn btn-primary" id="join-submit-btn" type="submit">Submit Expression of Interest</button>
                   <button class="btn btn-secondary" type="reset">Clear Form</button>
                 </div>
+
+                <p class="form-privacy">
+                  <strong>Review &amp; Privacy:</strong> Expressions of interest are coordinated by the Founding Team across Kerala and used solely for onboarding and programme communication.
+                </p>
               </div>
             </form>
 
             <div id="join-success" class="form-success" hidden tabindex="-1" style="margin-block-start: 1.25rem;">
-              <h3 style="margin-block-end: 0.4rem;">Expression of Interest Recorded (Preview Mode)</h3>
+              <span class="success-ref" id="join-success-ref"></span>
+              <h3 style="margin-block-end: 0.4rem;">Expression of Interest Prepared</h3>
               <p id="join-success-detail" class="member-meta"></p>
+              <div class="success-actions">
+                <button type="button" class="btn-ghost-sm" id="copy-submission-btn">Copy Summary</button>
+                <a class="btn-ghost-sm" id="mailto-submission-link" href="#">Open in Email App &rarr;</a>
+              </div>
             </div>
           </div>
         </div>
@@ -721,6 +783,11 @@
             All for Health: Building Perspectives. Mobilising People. Creating Healthier Societies.
             Rooted in Kerala and open to multidisciplinary collaboration.
           </p>
+          <div class="footer-meta-note">
+            <span>Thiruvananthapuram &amp; Kochi · Kerala, India</span>
+            <span>·</span>
+            <span>Phase 1 Founding Charter</span>
+          </div>
         </div>
 
         <div>
@@ -745,11 +812,18 @@
 
       <div class="footer-bottom">
         <span><strong data-brand-name>PH-Collective</strong> (working name) · Youth-Led Public Health Initiative, Kerala.</span>
-        <span>Built for accessibility, clarity &amp; collective action.</span>
+        <button type="button" class="btn-ghost-sm" id="print-brief-btn" aria-label="Print or save current view as PDF">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="6 9 6 2 18 2 18 9"></polyline>
+            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+            <rect x="6" y="14" width="12" height="8"></rect>
+          </svg>
+          Print / Save Brief
+        </button>
       </div>
     </div>
   </footer>
 
-  <script type="module" src="./app.js?v=nk5"></script>
+  <script type="module" src="./app.js?v=nk6"></script>
 </body>
 </html>

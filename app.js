@@ -14,7 +14,30 @@ import {
   FUNDING_STREAMS,
   MEMBERSHIP_CATEGORIES,
   LONG_TERM_ASPIRATIONS
-} from "./data.js?v=nk5";
+} from "./data.js?v=nk6";
+
+/* ==========================================================================
+   0. Uniform 1.5px Stroke Architectural Public Health Icon Set
+   ========================================================================== */
+const ICON_PATHS = {
+  "wing-education": '<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
+  "wing-research": '<path d="M6 18h8"/><path d="M3 22h18"/><path d="M14 22a7 7 0 1 0 0-14h-1"/><path d="M9 14h2"/><path d="M9 12a2 2 0 0 1-2-2V6h6v4a2 2 0 0 1-2 2Z"/><path d="M12 6V3a1 1 0 0 0-1-1H9a1 1 0 0 0-1 1v3"/>',
+  "wing-digital": '<rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/><path d="M7 10h2l1.5-3 2 6 1.5-3H17"/>',
+  "one-health": '<circle cx="12" cy="12" r="9"/><path d="M12 3a14 14 0 0 0 0 18"/><path d="M12 3a14 14 0 0 1 0 18"/><path d="M3.6 9h16.8"/><path d="M3.6 15h16.8"/>',
+  "communicable-diseases": '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M12 8v8"/><path d="M8 12h8"/>',
+  "ncds": '<path d="M22 12h-4l-3 9L9 3l-3 9H2"/>',
+  "mental-adolescent": '<path d="M12 2a7 7 0 0 0-4 12.7V17a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2v-2.3A7 7 0 0 0 12 2z"/><path d="M9 22h6"/>',
+  "women-child": '<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>',
+  "occupational-health": '<path d="M2 18a1 1 0 0 0 1 1h18a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1H3a1 1 0 0 0-1 1v2z"/><path d="M10 10V5a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v5"/><path d="M4 15v-3a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v3"/>',
+  "digital-ph": '<circle cx="12" cy="12" r="2"/><path d="M16.24 7.76a6 6 0 0 1 0 8.49"/><path d="M7.76 16.24a6 6 0 0 1 0-8.49"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/><path d="M4.93 19.07a10 10 0 0 1 0-14.14"/>',
+  "sdoh": '<path d="M12 3v18"/><path d="M5 7h14"/><path d="m3 14 3-7 3 7a3 3 0 0 1-6 0Z"/><path d="m15 14 3-7 3 7a3 3 0 0 1-6 0Z"/>',
+  "health-systems": '<path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-4h6v4"/><path d="M12 8v4"/><path d="M10 10h4"/>'
+};
+
+function renderIconMark(key) {
+  const path = ICON_PATHS[key] || '<circle cx="12" cy="12" r="8"/>';
+  return `<span class="icon-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">${path}</svg></span>`;
+}
 
 /* ==========================================================================
    1. Custom Editorial SVG Avatar Renderer (with automatic photoUrl upgrade)
@@ -238,16 +261,17 @@ function renderVisionPage() {
 
   document.getElementById("objectives-grid").innerHTML = OBJECTIVES.map(
     (obj, idx) => `
-      <div class="card" style="flex-direction: row; align-items: baseline; gap: 1rem;">
-        <span class="ledger-num" style="font-size: 1.25rem; flex-shrink: 0;">0${idx + 1}</span>
+      <div class="editorial-item editorial-item-row">
+        <span class="editorial-index">0${idx + 1}</span>
         <p class="member-meta" style="color: var(--ink-primary);">${escapeHtml(obj)}</p>
       </div>
     `
   ).join("");
 
   document.getElementById("principles-grid").innerHTML = GUIDING_PRINCIPLES.map(
-    (p) => `
-      <article class="card">
+    (p, idx) => `
+      <article class="editorial-item">
+        <span class="editorial-index">0${idx + 1}</span>
         <h3>${escapeHtml(p.title)}</h3>
         <p class="member-meta">${escapeHtml(p.detail)}</p>
       </article>
@@ -265,7 +289,10 @@ function renderProgrammesPage() {
   document.getElementById("programmes-wings").innerHTML = FUNCTIONAL_WINGS.map(
     (w, i) => `
       <article class="card">
-        <span class="tag">Wing 0${i + 1}</span>
+        <div class="wing-head">
+          <span class="tag">Wing 0${i + 1}</span>
+          ${renderIconMark(w.id)}
+        </div>
         <h3>${escapeHtml(w.name)}</h3>
         <p class="member-meta">${escapeHtml(w.focus)}</p>
       </article>
@@ -346,8 +373,12 @@ function renderThemesPage() {
 
   document.getElementById("themes-grid").innerHTML = filtered
     .map(
-      (t) => `
-      <article class="card">
+      (t, idx) => `
+      <article class="editorial-item">
+        <div class="editorial-item-head">
+          ${renderIconMark(t.id)}
+          <span class="editorial-index">0${idx + 1}</span>
+        </div>
         <span class="tag tag-neutral">${escapeHtml(t.category)}</span>
         <h3>${escapeHtml(t.title)}</h3>
         <p class="member-meta">${escapeHtml(t.scope)}</p>
@@ -382,7 +413,7 @@ function renderMemberCard(member) {
         ${member.domains.map((d) => `<span class="tag tag-neutral">${escapeHtml(d)}</span>`).join("")}
       </div>
       <div class="member-footer">
-        <span class="avatar-caption">${member.photoUrl ? "Official portrait" : "Avatar · Photo to be added"}</span>
+        <span class="avatar-caption">${member.photoUrl ? "Official portrait" : "Editorial avatar"}</span>
         <button type="button" class="btn btn-subtle" data-member-id="${escapeHtml(member.id)}">
           View Profile
         </button>
@@ -434,7 +465,10 @@ function renderTeamPage() {
   document.getElementById("team-wings").innerHTML = FUNCTIONAL_WINGS.map(
     (w, idx) => `
       <article class="card">
-        <span class="tag">${escapeHtml(w.leadStatus)} · 0${idx + 1}</span>
+        <div class="wing-head">
+          <span class="tag">${escapeHtml(w.leadStatus)} · 0${idx + 1}</span>
+          ${renderIconMark(w.id)}
+        </div>
         <h3>${escapeHtml(w.name)}</h3>
         <p class="member-meta">${escapeHtml(w.focus)}</p>
       </article>
@@ -467,7 +501,7 @@ function openMemberDialog(memberId) {
         <p class="member-meta" style="margin-block-start: 0.35rem;"><strong>${escapeHtml(member.credentials)}</strong></p>
         <p class="member-meta">${escapeHtml(member.affiliation)}</p>
         <p class="avatar-caption" style="margin-block-start: 0.35rem;">
-          ${member.photoUrl ? "Official photograph" : "Illustrated avatar placeholder — official photograph will be updated."}
+          ${member.photoUrl ? "Official photograph" : "Editorial avatar"}
         </p>
       </div>
     </div>
@@ -514,19 +548,19 @@ function renderGovernancePage() {
   ).join("");
 }
 
-function renderJoinPage() {
-  document.getElementById("membership-list").innerHTML = MEMBERSHIP_CATEGORIES.map(
-    (cat, idx) => `
-      <article class="card" style="padding: 1.15rem 1.3rem;">
-        <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 0.75rem;">
-          <h3 style="font-size: 1.08rem;">${escapeHtml(cat.name)}</h3>
-          <span class="tag tag-neutral">0${idx + 1}</span>
-        </div>
-        <p class="member-meta">${escapeHtml(cat.who)}</p>
-      </article>
-    `
-  ).join("");
+function syncMembershipSelection(selectedCategory) {
+  document.querySelectorAll("[data-select-category]").forEach((btn) => {
+    const isMatch = btn.getAttribute("data-select-category") === selectedCategory;
+    btn.classList.toggle("is-selected", isMatch);
+    btn.setAttribute("aria-pressed", isMatch ? "true" : "false");
+    const pill = btn.querySelector(".membership-row-pill");
+    if (pill) {
+      pill.textContent = isMatch ? "Selected" : `0${Number(btn.getAttribute("data-cat-index")) + 1} · Select`;
+    }
+  });
+}
 
+function renderJoinPage() {
   const select = document.getElementById("member-category");
   if (select.options.length <= 1) {
     MEMBERSHIP_CATEGORIES.forEach((cat) => {
@@ -536,10 +570,30 @@ function renderJoinPage() {
       select.appendChild(opt);
     });
   }
+
+  document.getElementById("membership-list").innerHTML = MEMBERSHIP_CATEGORIES.map(
+    (cat, idx) => `
+      <button
+        type="button"
+        class="membership-row"
+        data-select-category="${escapeHtml(cat.name)}"
+        data-cat-index="${idx}"
+        aria-pressed="false"
+      >
+        <div class="membership-row-top">
+          <span class="membership-row-title">${escapeHtml(cat.name)}</span>
+          <span class="membership-row-pill">0${idx + 1} · Select</span>
+        </div>
+        <span class="member-meta">${escapeHtml(cat.who)}</span>
+      </button>
+    `
+  ).join("");
+
+  syncMembershipSelection(select.value);
 }
 
 /* ==========================================================================
-   5. Client-Side View Router (Single Active H1, Dynamic Title, Safe Scroll)
+   5. Client-Side View Router (View Transitions API, Single Active H1, Title)
    ========================================================================== */
 const VALID_ROUTES = ["home", "vision", "programmes", "themes", "team", "governance", "join"];
 const ROUTE_TITLES = {
@@ -554,21 +608,37 @@ const ROUTE_TITLES = {
 
 function navigateTo(route, options = { updateHash: true, focusMain: false }) {
   const target = VALID_ROUTES.includes(route) ? route : "home";
-  document.title = ROUTE_TITLES[target] || ROUTE_TITLES.home;
+  const currentActive = document.querySelector(".view-panel.is-active")?.getAttribute("data-view");
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  document.querySelectorAll(".view-panel").forEach((panel) => {
-    const isMatch = panel.getAttribute("data-view") === target;
-    panel.hidden = !isMatch;
-    panel.classList.toggle("is-active", isMatch);
-  });
+  const commitRoute = () => {
+    document.title = ROUTE_TITLES[target] || ROUTE_TITLES.home;
 
-  document.querySelectorAll("#site-menu a[data-route], .footer-links a[data-route]").forEach((link) => {
-    if (link.getAttribute("data-route") === target) {
-      link.setAttribute("aria-current", "page");
-    } else {
-      link.removeAttribute("aria-current");
-    }
-  });
+    document.querySelectorAll(".view-panel").forEach((panel) => {
+      const isMatch = panel.getAttribute("data-view") === target;
+      panel.hidden = !isMatch;
+      panel.classList.toggle("is-active", isMatch);
+    });
+
+    document.querySelectorAll("#site-menu a[data-route], .footer-links a[data-route]").forEach((link) => {
+      if (link.getAttribute("data-route") === target) {
+        link.setAttribute("aria-current", "page");
+      } else {
+        link.removeAttribute("aria-current");
+      }
+    });
+  };
+
+  if (
+    currentActive &&
+    currentActive !== target &&
+    !reducedMotion &&
+    typeof document.startViewTransition === "function"
+  ) {
+    document.startViewTransition(commitRoute);
+  } else {
+    commitRoute();
+  }
 
   // Close mobile popover menu if open (native or fallback)
   const menu = document.getElementById("site-menu");
@@ -857,8 +927,33 @@ function initAccessibleForm() {
         el.classList.remove("user-invalid-fallback", "user-valid-fallback");
         syncAria(el);
       });
+      syncMembershipSelection("");
     });
   });
+
+  const categorySelect = document.getElementById("member-category");
+  if (categorySelect) {
+    categorySelect.addEventListener("change", () => {
+      syncMembershipSelection(categorySelect.value);
+    });
+  }
+
+  let lastSummaryText = "";
+  const copyBtn = document.getElementById("copy-submission-btn");
+  if (copyBtn) {
+    copyBtn.addEventListener("click", async () => {
+      if (!lastSummaryText) return;
+      try {
+        await navigator.clipboard.writeText(lastSummaryText);
+        copyBtn.textContent = "Copied Summary ✓";
+        setTimeout(() => {
+          copyBtn.textContent = "Copy Summary";
+        }, 2500);
+      } catch {
+        copyBtn.textContent = "Select & Copy Above";
+      }
+    });
+  }
 
   form.addEventListener("submit", (e) => {
     e.preventDefault();
@@ -881,11 +976,36 @@ function initAccessibleForm() {
     }
 
     const fd = new FormData(form);
-    const name = fd.get("fullName");
-    const category = fd.get("category");
-    const wing = fd.get("wing");
+    const name = String(fd.get("fullName") || "").trim();
+    const email = String(fd.get("email") || "").trim();
+    const category = String(fd.get("category") || "").trim();
+    const institution = String(fd.get("institution") || "").trim();
+    const wing = String(fd.get("wing") || "").trim();
+    const note = String(fd.get("note") || "").trim();
 
-    successDetail.textContent = `Thank you, ${name}. Your expression of interest under the ${category} pathway (${wing}) has been validated locally. Connect a backend form endpoint or Google Cloud Firestore when ready to accept live submissions.`;
+    const refCode = `PHC-${new Date().getFullYear()}-${String(Math.floor(1000 + Math.random() * 9000))}`;
+    lastSummaryText = [
+      `${SITE_CONFIG.name} — Expression of Interest (${refCode})`,
+      `Name: ${name}`,
+      `Email: ${email}`,
+      `Membership Pathway: ${category}`,
+      `Institution / Affiliation: ${institution}`,
+      `Preferred Functional Wing: ${wing}`,
+      `Contribution Note: ${note}`
+    ].join("\n");
+
+    const refEl = document.getElementById("join-success-ref");
+    if (refEl) refEl.textContent = `Reference · ${refCode}`;
+
+    successDetail.textContent = `Thank you, ${name}. Your expression of interest under the ${category} pathway (${wing}) is ready. Use "Open in Email App" or "Copy Summary" below to forward it directly to the Founding Team.`;
+
+    const mailtoEl = document.getElementById("mailto-submission-link");
+    if (mailtoEl) {
+      const subject = encodeURIComponent(`${SITE_CONFIG.name} Expression of Interest — ${category} (${refCode})`);
+      const body = encodeURIComponent(lastSummaryText);
+      mailtoEl.href = `mailto:?subject=${subject}&body=${body}`;
+    }
+
     form.reset();
     successBox.hidden = false;
     successBox.focus();
@@ -905,7 +1025,31 @@ function bindEvents() {
       navigateTo(target, { updateHash: true, focusMain: true });
       if (preselect) {
         const sel = document.getElementById("member-category");
-        if (sel) sel.value = preselect;
+        if (sel) {
+          sel.value = preselect;
+          syncMembershipSelection(preselect);
+        }
+      }
+      return;
+    }
+
+    const catRow = e.target.closest("[data-select-category]");
+    if (catRow) {
+      const chosen = catRow.getAttribute("data-select-category");
+      const sel = document.getElementById("member-category");
+      if (sel) {
+        sel.value = chosen;
+        sel.dispatchEvent(new Event("change", { bubbles: true }));
+      }
+      syncMembershipSelection(chosen);
+      const panel = document.getElementById("join-form-panel");
+      if (panel) {
+        const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        panel.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "nearest" });
+      }
+      const nameInput = document.getElementById("member-name");
+      if (nameInput && !nameInput.value) {
+        nameInput.focus({ preventScroll: true });
       }
       return;
     }
@@ -934,6 +1078,11 @@ function bindEvents() {
     if (teamBtn) {
       activeTeamFilter = teamBtn.getAttribute("data-team-filter");
       renderTeamPage();
+      return;
+    }
+
+    if (e.target.closest("#print-brief-btn")) {
+      window.print();
     }
   });
 

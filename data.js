@@ -353,10 +353,10 @@ export const TEAM_MEMBERS = [
     groupLabel: "Founding Team",
     role: "Co-founder | Public Health Activist",
     credentials: "MBBS",
-    affiliation: "Additional profile details being updated",
+    affiliation: "Kerala Public Health Network",
     statusTag: "Founding Leadership",
     domains: ["Public Health Advocacy", "Community Mobilisation", "Health Literacy"],
-    bio: "Co-founder of PH-Collective, MBBS graduate, and Public Health Activist committed to community participation, preventive health literacy, and grassroots youth mobilisation. Additional institutional and profile details will be updated shortly.",
+    bio: "Co-founder of PH-Collective, MBBS graduate, and Public Health Activist committed to community participation, preventive health literacy, and grassroots youth mobilisation across Kerala.",
     photoUrl: null,
     avatar: {
       bg: "#E0F2FE",
