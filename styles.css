@@ -122,6 +122,10 @@ main[tabindex="-1"]:focus:not(:focus-visible) {
   outline: none;
 }
 
+[hidden] {
+  display: none !important;
+}
+
 /* Accessibility Utility */
 .visually-hidden:where(:not(:focus-within, :active)) {
   position: absolute !important;
