@@ -14,7 +14,7 @@ import {
   FUNDING_STREAMS,
   MEMBERSHIP_CATEGORIES,
   LONG_TERM_ASPIRATIONS
-} from "./data.js?v=nk2";
+} from "./data.js?v=nk4";
 
 /* ==========================================================================
    1. Custom Editorial SVG Avatar Renderer (with automatic photoUrl upgrade)
@@ -385,11 +385,15 @@ function renderMemberCard(member) {
 }
 
 function renderTeamPage() {
+  const foundingCount = TEAM_MEMBERS.filter((m) => m.group === "founding").length;
+  const coordinationCount = TEAM_MEMBERS.filter((m) => m.group === "coordination").length;
+  const patronsCount = TEAM_MEMBERS.filter((m) => m.group === "patrons").length;
+
   const filters = [
     { key: "all", label: "All Teams & Wings" },
-    { key: "founding", label: "Founding Team (3)" },
-    { key: "coordination", label: "Regional & Student Leads (2)" },
-    { key: "patrons", label: "Proposed Patrons (3)" },
+    { key: "founding", label: `Founding Team (${foundingCount})` },
+    { key: "coordination", label: `Regional & Student Leads (${coordinationCount})` },
+    { key: "patrons", label: `Proposed Patrons (${patronsCount})` },
     { key: "network", label: "Wings & Volunteers" }
   ];
 

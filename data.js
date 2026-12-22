@@ -397,31 +397,6 @@ export const TEAM_MEMBERS = [
       stethoscope: true
     }
   },
-  {
-    id: "amal-ahmed-salam",
-    name: "Amal Ahmed Salam",
-    initials: "AS",
-    group: "coordination",
-    groupLabel: "Regional & Student Coordination",
-    role: "Undergraduate Coordinator",
-    credentials: "Student Coordination Lead",
-    affiliation: "Undergraduate Student Network, Kerala",
-    statusTag: "Student Leadership",
-    domains: ["Undergraduate Outreach", "Youth Mobilisation", "Peer Learning"],
-    bio: "Undergraduate Coordinator at PH-Collective, bridging campus-level health-science student bodies with experiential learning opportunities, research collaboratives, and youth-led public health campaigns.",
-    photoUrl: null,
-    avatar: {
-      bg: "#E2EFFA",
-      ring: "#2563EB",
-      skin: "#BD835E",
-      hair: "#1F222A",
-      hairStyle: "youth-crop",
-      attire: "#1D4ED8",
-      collar: "classic",
-      glasses: false,
-      stethoscope: false
-    }
-  },
 
   // PROPOSED PATRONS
   {
