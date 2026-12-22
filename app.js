@@ -1089,11 +1089,7 @@ function initAccessibleForm() {
         `Contribution Note: ${note}`
       ].join("\n");
 
-      const mailtoEl = document.getElementById("mailto-submission-link");
       const subjectStr = `${SITE_CONFIG.name} Expression of Interest — ${category} (${refCode})`;
-      if (mailtoEl) {
-        mailtoEl.href = `mailto:${recipient}?subject=${encodeURIComponent(subjectStr)}&body=${encodeURIComponent(lastJoinSummary)}`;
-      }
 
       if (joinSubmitBtn) {
         joinSubmitBtn.disabled = true;
@@ -1124,13 +1120,11 @@ function initAccessibleForm() {
       if (result.ok) {
         if (refEl) refEl.textContent = `Sent · ${refCode}`;
         if (joinTitle) joinTitle.textContent = "Expression of Interest Sent";
-        joinDetail.textContent = `Thank you, ${name}. Your expression of interest under the ${category} pathway (${wing}) has been delivered to ${recipient}. You can also save a copy for your records below.`;
-        if (mailtoEl) mailtoEl.textContent = "Backup: Send via Email App →";
+        joinDetail.textContent = `Thank you, ${name}. Your expression of interest under the ${category} pathway (${wing}) has been delivered to our Founding Team. You can also save a copy for your records below.`;
       } else {
         if (refEl) refEl.textContent = `Reference · ${refCode}`;
-        if (joinTitle) joinTitle.textContent = "Expression of Interest Ready to Send";
-        joinDetail.textContent = `Thank you, ${name}. Direct delivery was unavailable in this browser—click "Send via Email App" below to send straight to ${recipient}, or copy the formatted summary.`;
-        if (mailtoEl) mailtoEl.textContent = "Send via Email App →";
+        if (joinTitle) joinTitle.textContent = "Submission Saved Locally — Please Retry";
+        joinDetail.textContent = `Thank you, ${name}. We could not reach the delivery service right now (check your connection and try again, or copy your formatted summary below).`;
       }
 
       joinForm.reset();
@@ -1178,11 +1172,7 @@ function initAccessibleForm() {
         `Message: ${message}`
       ].join("\n");
 
-      const mailtoEl = document.getElementById("contact-mailto-link");
       const subjectStr = `${SITE_CONFIG.name} Inquiry — ${topic} (${refCode})`;
-      if (mailtoEl) {
-        mailtoEl.href = `mailto:${recipient}?subject=${encodeURIComponent(subjectStr)}&body=${encodeURIComponent(lastContactSummary)}`;
-      }
 
       if (contactSubmitBtn) {
         contactSubmitBtn.disabled = true;
@@ -1211,13 +1201,11 @@ function initAccessibleForm() {
       if (result.ok) {
         if (refEl) refEl.textContent = `Sent · ${refCode}`;
         if (contactTitle) contactTitle.textContent = "Message Sent to PH-Collective";
-        contactDetail.textContent = `Thank you, ${name}. Your "${topic}" inquiry has been delivered directly to ${recipient}. Our Founding Team typically replies within 2–5 working days.`;
-        if (mailtoEl) mailtoEl.textContent = "Backup: Send via Email App →";
+        contactDetail.textContent = `Thank you, ${name}. Your "${topic}" inquiry has been delivered to our Founding Team. We typically respond within 2–5 working days.`;
       } else {
         if (refEl) refEl.textContent = `Reference · ${refCode}`;
-        if (contactTitle) contactTitle.textContent = "Message Ready to Send";
-        contactDetail.textContent = `Thank you, ${name}. Direct delivery was unavailable in this browser—click "Send via Email App" below to send your "${topic}" inquiry straight to ${recipient}, or copy the message.`;
-        if (mailtoEl) mailtoEl.textContent = "Send via Email App →";
+        if (contactTitle) contactTitle.textContent = "Message Saved Locally — Please Retry";
+        contactDetail.textContent = `Thank you, ${name}. We could not reach the delivery service right now (check your connection and try again, or copy your formatted message below).`;
       }
 
       contactForm.reset();
