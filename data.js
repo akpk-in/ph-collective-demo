@@ -370,31 +370,6 @@ export const TEAM_MEMBERS = [
       stethoscope: false
     }
   },
-  {
-    id: "arun-kumar-pk",
-    name: "Arun Kumar P. K.",
-    initials: "AK",
-    group: "founding",
-    groupLabel: "Founding Team",
-    role: "Head, Digital Public Health",
-    credentials: "Tech + Society Emerging Practitioner Fellow (2026), CDAIS, Ashoka University · Research Associate, University of Pittsburgh",
-    affiliation: "MA Sociology (JNU) · PG Diploma in Applied Statistics (IGNOU) · B.Tech ECE (CUSAT)",
-    statusTag: "Founding Leadership",
-    domains: ["Digital Public Health", "Tech & Society", "Applied Statistics", "Sociology"],
-    bio: "Heads Digital Public Health at PH-Collective. Tech + Society Emerging Practitioner Fellow (2026) at the Centre for Digitalisation, AI and Society (CDAIS), Ashoka University, and Research Associate at the University of Pittsburgh. Combines interdisciplinary training in Sociology (JNU), Applied Statistics (IGNOU), and Electronics & Communication Engineering (CUSAT).",
-    photoUrl: null,
-    avatar: {
-      bg: "#E6EFF8",
-      ring: "#0F3D66",
-      skin: "#B57B57",
-      hair: "#1D222A",
-      hairStyle: "short-wave",
-      attire: "#163A5F",
-      collar: "blazer",
-      glasses: true,
-      stethoscope: false
-    }
-  },
 
   // REGIONAL & STUDENT COORDINATION
   {
