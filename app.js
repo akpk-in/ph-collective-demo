@@ -13,7 +13,7 @@ import {
   FUNDING_STREAMS,
   MEMBERSHIP_CATEGORIES,
   LONG_TERM_ASPIRATIONS
-} from "./data.js?v=nk7";
+} from "./data.js?v=nk8";
 
 function announceFilterStatus(message) {
   const el = document.getElementById("filter-announcer");
@@ -596,10 +596,48 @@ function renderJoinPage() {
   syncMembershipSelection(select.value);
 }
 
+function syncContactTopicSelection(selectedTopic) {
+  document.querySelectorAll("[data-select-topic]").forEach((btn) => {
+    const isMatch = btn.getAttribute("data-select-topic") === selectedTopic;
+    btn.classList.toggle("is-selected", isMatch);
+    btn.setAttribute("aria-pressed", isMatch ? "true" : "false");
+    const pill = btn.querySelector(".membership-row-pill");
+    if (pill) {
+      pill.textContent = isMatch ? "Selected" : `0${Number(btn.getAttribute("data-topic-index")) + 1} · Select`;
+    }
+  });
+}
+
+function setJoinTab(tab, updateHash = false) {
+  const isContact = tab === "contact";
+  const tabJoin = document.getElementById("tab-join");
+  const tabContact = document.getElementById("tab-contact");
+  const panelJoin = document.getElementById("panel-join");
+  const panelContact = document.getElementById("panel-contact");
+
+  if (tabJoin) tabJoin.setAttribute("aria-selected", String(!isContact));
+  if (tabContact) tabContact.setAttribute("aria-selected", String(isContact));
+  if (panelJoin) panelJoin.hidden = isContact;
+  if (panelContact) panelContact.hidden = !isContact;
+
+  const activeRoute = isContact ? "contact" : "join";
+  document.title = ROUTE_TITLES[activeRoute] || ROUTE_TITLES.join;
+
+  document.querySelectorAll(".footer-links a[data-route]").forEach((link) => {
+    const r = link.getAttribute("data-route");
+    if (r === activeRoute) link.setAttribute("aria-current", "page");
+    else if (r === "join" || r === "contact") link.removeAttribute("aria-current");
+  });
+
+  if (updateHash && window.location.hash !== `#${activeRoute}`) {
+    history.pushState(null, "", `#${activeRoute}`);
+  }
+}
+
 /* ==========================================================================
    5. Client-Side View Router (View Transitions API, Single Active H1, Title)
    ========================================================================== */
-const VALID_ROUTES = ["home", "vision", "programmes", "themes", "team", "governance", "join"];
+const VALID_ROUTES = ["home", "vision", "programmes", "themes", "team", "governance", "join", "contact"];
 const ROUTE_TITLES = {
   home: `${SITE_CONFIG.name} — A Youth-Led Public Health Collective | Kerala`,
   vision: `Vision & Mandate — ${SITE_CONFIG.name}`,
@@ -607,11 +645,13 @@ const ROUTE_TITLES = {
   themes: `Thematic Areas — ${SITE_CONFIG.name}`,
   team: `The Team — ${SITE_CONFIG.name}`,
   governance: `Governance, M&E & Funding — ${SITE_CONFIG.name}`,
-  join: `Join ${SITE_CONFIG.name} — Open Membership`
+  join: `Join ${SITE_CONFIG.name} — Open Membership`,
+  contact: `Contact ${SITE_CONFIG.name} — General Inquiries`
 };
 
 function navigateTo(route, options = { updateHash: true, focusMain: false }) {
   const target = VALID_ROUTES.includes(route) ? route : "home";
+  const panelTarget = target === "contact" ? "join" : target;
   const currentActive = document.querySelector(".view-panel.is-active")?.getAttribute("data-view");
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -619,12 +659,25 @@ function navigateTo(route, options = { updateHash: true, focusMain: false }) {
     document.title = ROUTE_TITLES[target] || ROUTE_TITLES.home;
 
     document.querySelectorAll(".view-panel").forEach((panel) => {
-      const isMatch = panel.getAttribute("data-view") === target;
+      const isMatch = panel.getAttribute("data-view") === panelTarget;
       panel.hidden = !isMatch;
       panel.classList.toggle("is-active", isMatch);
     });
 
-    document.querySelectorAll("#site-menu a[data-route], .footer-links a[data-route]").forEach((link) => {
+    if (panelTarget === "join") {
+      setJoinTab(target === "contact" ? "contact" : "join", false);
+    }
+
+    document.querySelectorAll("#site-menu a[data-route]").forEach((link) => {
+      const r = link.getAttribute("data-route");
+      if (r === panelTarget) {
+        link.setAttribute("aria-current", "page");
+      } else {
+        link.removeAttribute("aria-current");
+      }
+    });
+
+    document.querySelectorAll(".footer-links a[data-route]").forEach((link) => {
       if (link.getAttribute("data-route") === target) {
         link.setAttribute("aria-current", "page");
       } else {
@@ -635,7 +688,7 @@ function navigateTo(route, options = { updateHash: true, focusMain: false }) {
 
   if (
     currentActive &&
-    currentActive !== target &&
+    currentActive !== panelTarget &&
     !reducedMotion &&
     typeof document.startViewTransition === "function"
   ) {
@@ -790,13 +843,31 @@ function initDialogs() {
 }
 
 /* ==========================================================================
-   8. Modern Web Guidance: Post-Interaction Form Validation + ARIA Sync
+   8. Modern Web Guidance: Post-Interaction Form Validation + Live Delivery
    ========================================================================== */
-function initAccessibleForm() {
-  const form = document.getElementById("join-form");
-  const successBox = document.getElementById("join-success");
-  const successDetail = document.getElementById("join-success-detail");
+async function deliverViaFormSubmit(recipient, payload) {
+  if (!recipient) return { ok: false };
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 8000);
+  try {
+    const res = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(recipient)}`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "Accept": "application/json"
+      },
+      body: JSON.stringify(payload),
+      signal: controller.signal
+    });
+    clearTimeout(timer);
+    return { ok: res.ok };
+  } catch {
+    clearTimeout(timer);
+    return { ok: false };
+  }
+}
 
+function initAccessibleForm() {
   const linkError = (el, shown) => {
     const errorId = el.dataset.error;
     if (!errorId) return;
@@ -838,132 +909,110 @@ function initAccessibleForm() {
   };
 
   const supportsUserInvalid = typeof CSS !== "undefined" && CSS.supports("selector(:user-invalid)");
-  const dirtyState = new WeakMap();
-  const flagged = new WeakSet();
-  const announced = new WeakSet();
 
-  const syncAria = (el, announce = false) => {
-    if (!el.matches?.("input, select, textarea")) return;
-    if (el.validity.valid) {
-      el.classList.remove("user-invalid-fallback");
-    }
-    const invalid = supportsUserInvalid
-      ? el.matches(":user-invalid") || (el.classList.contains("user-invalid-fallback") && !el.validity.valid)
-      : el.classList.contains("user-invalid-fallback");
+  const attachValidation = (form, successBox, onResetExtra) => {
+    const dirtyState = new WeakMap();
+    const flagged = new WeakSet();
+    const announced = new WeakSet();
 
-    if (invalid) {
-      if (announce && !announced.has(el)) {
-        announceError(el);
-        announced.add(el);
+    const syncAria = (el, announce = false) => {
+      if (!el.matches?.("input, select, textarea") || el.name === "_honey") return;
+      if (el.validity.valid) {
+        el.classList.remove("user-invalid-fallback");
       }
-      el.setAttribute("aria-invalid", "true");
-      linkError(el, true);
-      flagged.add(el);
-    } else if (flagged.has(el) || el.getAttribute("aria-invalid") !== "true") {
-      el.setAttribute("aria-invalid", "false");
-      linkError(el, false);
-      flagged.delete(el);
-      announced.delete(el);
-      if (announcedField === el) {
-        clearTimeout(announceTimer);
-        announcer.textContent = "";
+      const invalid = supportsUserInvalid
+        ? el.matches(":user-invalid") || (el.classList.contains("user-invalid-fallback") && !el.validity.valid)
+        : el.classList.contains("user-invalid-fallback");
+
+      if (invalid) {
+        if (announce && !announced.has(el)) {
+          announceError(el);
+          announced.add(el);
+        }
+        el.setAttribute("aria-invalid", "true");
+        linkError(el, true);
+        flagged.add(el);
+      } else if (flagged.has(el) || el.getAttribute("aria-invalid") !== "true") {
+        el.setAttribute("aria-invalid", "false");
+        linkError(el, false);
+        flagged.delete(el);
+        announced.delete(el);
+        if (announcedField === el) {
+          clearTimeout(announceTimer);
+          announcer.textContent = "";
+        }
       }
-    }
-  };
-
-  form.querySelectorAll("input, select, textarea").forEach((el) => {
-    el.setAttribute("aria-invalid", "false");
-  });
-
-  if (!supportsUserInvalid) {
-    const updateFallback = (el) => {
-      const ok = el.validity.valid;
-      el.classList.toggle("user-invalid-fallback", !ok);
-      el.classList.toggle("user-valid-fallback", ok);
-      syncAria(el, !ok);
     };
-    form.addEventListener(
-      "blur",
-      (e) => {
+
+    form.querySelectorAll("input, select, textarea").forEach((el) => {
+      if (el.name !== "_honey") el.setAttribute("aria-invalid", "false");
+    });
+
+    if (!supportsUserInvalid) {
+      const updateFallback = (el) => {
+        if (el.name === "_honey") return;
+        const ok = el.validity.valid;
+        el.classList.toggle("user-invalid-fallback", !ok);
+        el.classList.toggle("user-valid-fallback", ok);
+        syncAria(el, !ok);
+      };
+      form.addEventListener(
+        "blur",
+        (e) => {
+          const st = dirtyState.get(e.target) || { interacted: false, blurred: false };
+          st.blurred = true;
+          dirtyState.set(e.target, st);
+          if (st.interacted) updateFallback(e.target);
+        },
+        true
+      );
+      form.addEventListener("input", (e) => {
         const st = dirtyState.get(e.target) || { interacted: false, blurred: false };
-        st.blurred = true;
+        st.interacted = true;
         dirtyState.set(e.target, st);
-        if (st.interacted) updateFallback(e.target);
+        if (st.blurred) updateFallback(e.target);
+      });
+      form.addEventListener("change", (e) => {
+        const st = dirtyState.get(e.target) || { interacted: false, blurred: false };
+        st.interacted = true;
+        dirtyState.set(e.target, st);
+        updateFallback(e.target);
+      });
+    } else {
+      form.addEventListener("blur", (e) => syncAria(e.target, true), true);
+      form.addEventListener("input", (e) => {
+        if (e.target.hasAttribute("aria-invalid")) syncAria(e.target);
+      });
+      form.addEventListener("change", (e) => syncAria(e.target, true), true);
+    }
+
+    form.addEventListener(
+      "invalid",
+      (e) => {
+        e.preventDefault();
+        e.target.classList.add("user-invalid-fallback");
+        announced.add(e.target);
+        syncAria(e.target);
       },
       true
     );
-    form.addEventListener("input", (e) => {
-      const st = dirtyState.get(e.target) || { interacted: false, blurred: false };
-      st.interacted = true;
-      dirtyState.set(e.target, st);
-      if (st.blurred) updateFallback(e.target);
-    });
-    form.addEventListener("change", (e) => {
-      const st = dirtyState.get(e.target) || { interacted: false, blurred: false };
-      st.interacted = true;
-      dirtyState.set(e.target, st);
-      updateFallback(e.target);
-    });
-  } else {
-    form.addEventListener("blur", (e) => syncAria(e.target, true), true);
-    form.addEventListener("input", (e) => {
-      if (e.target.hasAttribute("aria-invalid")) syncAria(e.target);
-    });
-    form.addEventListener("change", (e) => syncAria(e.target, true), true);
-  }
 
-  form.addEventListener(
-    "invalid",
-    (e) => {
-      e.preventDefault();
-      e.target.classList.add("user-invalid-fallback");
-      announced.add(e.target);
-      syncAria(e.target);
-    },
-    true
-  );
-
-  form.addEventListener("reset", () => {
-    successBox.hidden = true;
-    setTimeout(() => {
-      [...form.elements].forEach((el) => {
-        dirtyState.delete(el);
-        el.classList.remove("user-invalid-fallback", "user-valid-fallback");
-        syncAria(el);
+    form.addEventListener("reset", () => {
+      successBox.hidden = true;
+      setTimeout(() => {
+        [...form.elements].forEach((el) => {
+          dirtyState.delete(el);
+          el.classList.remove("user-invalid-fallback", "user-valid-fallback");
+          syncAria(el);
+        });
+        if (onResetExtra) onResetExtra();
       });
-      syncMembershipSelection("");
     });
-  });
 
-  const categorySelect = document.getElementById("member-category");
-  if (categorySelect) {
-    categorySelect.addEventListener("change", () => {
-      syncMembershipSelection(categorySelect.value);
-    });
-  }
-
-  let lastSummaryText = "";
-  const copyBtn = document.getElementById("copy-submission-btn");
-  if (copyBtn) {
-    copyBtn.addEventListener("click", async () => {
-      if (!lastSummaryText) return;
-      try {
-        await navigator.clipboard.writeText(lastSummaryText);
-        copyBtn.textContent = "Copied Summary ✓";
-        setTimeout(() => {
-          copyBtn.textContent = "Copy Summary";
-        }, 2500);
-      } catch {
-        copyBtn.textContent = "Select & Copy Above";
-      }
-    });
-  }
-
-  form.addEventListener("submit", (e) => {
-    e.preventDefault();
-    if (!form.checkValidity()) {
+    return () => {
+      if (form.checkValidity()) return true;
       const invalidFields = [...form.querySelectorAll("input, select, textarea")].filter(
-        (el) => !el.validity.valid
+        (el) => el.name !== "_honey" && !el.validity.valid
       );
       invalidFields.forEach((el) => {
         el.classList.add("user-invalid-fallback");
@@ -976,45 +1025,206 @@ function initAccessibleForm() {
         announceError(firstInvalid);
         firstInvalid.focus();
       }
-      return;
+      return false;
+    };
+  };
+
+  const wireCopyButton = (btn, getText, defaultLabel) => {
+    if (!btn) return;
+    btn.addEventListener("click", async () => {
+      const text = getText();
+      if (!text) return;
+      try {
+        await navigator.clipboard.writeText(text);
+        btn.textContent = "Copied ✓";
+        setTimeout(() => {
+          btn.textContent = defaultLabel;
+        }, 2500);
+      } catch {
+        btn.textContent = "Select & Copy Above";
+      }
+    });
+  };
+
+  /* --- A. Membership Expression of Interest Form (#join-form) --- */
+  const joinForm = document.getElementById("join-form");
+  const joinSuccess = document.getElementById("join-success");
+  const joinTitle = document.getElementById("join-success-title");
+  const joinDetail = document.getElementById("join-success-detail");
+  const joinSubmitBtn = document.getElementById("join-submit-btn");
+
+  if (joinForm && joinSuccess) {
+    const validateJoin = attachValidation(joinForm, joinSuccess, () => syncMembershipSelection(""));
+    const categorySelect = document.getElementById("member-category");
+    if (categorySelect) {
+      categorySelect.addEventListener("change", () => syncMembershipSelection(categorySelect.value));
     }
 
-    const fd = new FormData(form);
-    const name = String(fd.get("fullName") || "").trim();
-    const email = String(fd.get("email") || "").trim();
-    const category = String(fd.get("category") || "").trim();
-    const institution = String(fd.get("institution") || "").trim();
-    const wing = String(fd.get("wing") || "").trim();
-    const note = String(fd.get("note") || "").trim();
+    let lastJoinSummary = "";
+    wireCopyButton(document.getElementById("copy-submission-btn"), () => lastJoinSummary, "Copy Summary");
 
-    const refCode = `PHC-${new Date().getFullYear()}-${String(Math.floor(1000 + Math.random() * 9000))}`;
-    lastSummaryText = [
-      `${SITE_CONFIG.name} — Expression of Interest (${refCode})`,
-      `Name: ${name}`,
-      `Email: ${email}`,
-      `Membership Pathway: ${category}`,
-      `Institution / Affiliation: ${institution}`,
-      `Preferred Functional Wing: ${wing}`,
-      `Contribution Note: ${note}`
-    ].join("\n");
+    joinForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!validateJoin()) return;
 
-    const refEl = document.getElementById("join-success-ref");
-    if (refEl) refEl.textContent = `Reference · ${refCode}`;
+      const fd = new FormData(joinForm);
+      if (String(fd.get("_honey") || "").trim()) return;
 
-    const recipient = SITE_CONFIG.contactEmail || "";
-    successDetail.textContent = `Thank you, ${name}. Your expression of interest under the ${category} pathway (${wing}) is ready to send to ${recipient}. Click "Send via Email App" below or copy the formatted summary.`;
+      const name = String(fd.get("fullName") || "").trim();
+      const email = String(fd.get("email") || "").trim();
+      const category = String(fd.get("category") || "").trim();
+      const institution = String(fd.get("institution") || "").trim();
+      const wing = String(fd.get("wing") || "").trim();
+      const note = String(fd.get("note") || "").trim();
+      const recipient = SITE_CONFIG.contactEmail || "";
+      const refCode = `PHC-${new Date().getFullYear()}-${String(Math.floor(1000 + Math.random() * 9000))}`;
 
-    const mailtoEl = document.getElementById("mailto-submission-link");
-    if (mailtoEl) {
-      const subject = encodeURIComponent(`${SITE_CONFIG.name} Expression of Interest — ${category} (${refCode})`);
-      const body = encodeURIComponent(lastSummaryText);
-      mailtoEl.href = `mailto:${recipient}?subject=${subject}&body=${body}`;
+      lastJoinSummary = [
+        `${SITE_CONFIG.name} — Expression of Interest (${refCode})`,
+        `Name: ${name}`,
+        `Email: ${email}`,
+        `Membership Pathway: ${category}`,
+        `Institution / Affiliation: ${institution}`,
+        `Preferred Functional Wing: ${wing}`,
+        `Contribution Note: ${note}`
+      ].join("\n");
+
+      const mailtoEl = document.getElementById("mailto-submission-link");
+      const subjectStr = `${SITE_CONFIG.name} Expression of Interest — ${category} (${refCode})`;
+      if (mailtoEl) {
+        mailtoEl.href = `mailto:${recipient}?subject=${encodeURIComponent(subjectStr)}&body=${encodeURIComponent(lastJoinSummary)}`;
+      }
+
+      if (joinSubmitBtn) {
+        joinSubmitBtn.disabled = true;
+        joinSubmitBtn.setAttribute("aria-busy", "true");
+        joinSubmitBtn.textContent = "Submitting...";
+      }
+
+      const result = await deliverViaFormSubmit(recipient, {
+        _subject: subjectStr,
+        _template: "table",
+        _captcha: "false",
+        Reference: refCode,
+        Name: name,
+        Email: email,
+        "Membership Pathway": category,
+        "Institution / Affiliation": institution,
+        "Preferred Functional Wing": wing,
+        "Contribution Note": note
+      });
+
+      if (joinSubmitBtn) {
+        joinSubmitBtn.disabled = false;
+        joinSubmitBtn.removeAttribute("aria-busy");
+        joinSubmitBtn.textContent = "Submit Expression of Interest";
+      }
+
+      const refEl = document.getElementById("join-success-ref");
+      if (result.ok) {
+        if (refEl) refEl.textContent = `Sent · ${refCode}`;
+        if (joinTitle) joinTitle.textContent = "Expression of Interest Sent";
+        joinDetail.textContent = `Thank you, ${name}. Your expression of interest under the ${category} pathway (${wing}) has been delivered to ${recipient}. You can also save a copy for your records below.`;
+        if (mailtoEl) mailtoEl.textContent = "Backup: Send via Email App →";
+      } else {
+        if (refEl) refEl.textContent = `Reference · ${refCode}`;
+        if (joinTitle) joinTitle.textContent = "Expression of Interest Ready to Send";
+        joinDetail.textContent = `Thank you, ${name}. Direct delivery was unavailable in this browser—click "Send via Email App" below to send straight to ${recipient}, or copy the formatted summary.`;
+        if (mailtoEl) mailtoEl.textContent = "Send via Email App →";
+      }
+
+      joinForm.reset();
+      joinSuccess.hidden = false;
+      joinSuccess.focus();
+    });
+  }
+
+  /* --- B. General Contact Form (#contact-form) --- */
+  const contactForm = document.getElementById("contact-form");
+  const contactSuccess = document.getElementById("contact-success");
+  const contactTitle = document.getElementById("contact-success-title");
+  const contactDetail = document.getElementById("contact-success-detail");
+  const contactSubmitBtn = document.getElementById("contact-submit-btn");
+
+  if (contactForm && contactSuccess) {
+    const validateContact = attachValidation(contactForm, contactSuccess, () => syncContactTopicSelection(""));
+    const topicSelect = document.getElementById("contact-topic");
+    if (topicSelect) {
+      topicSelect.addEventListener("change", () => syncContactTopicSelection(topicSelect.value));
     }
 
-    form.reset();
-    successBox.hidden = false;
-    successBox.focus();
-  });
+    let lastContactSummary = "";
+    wireCopyButton(document.getElementById("contact-copy-btn"), () => lastContactSummary, "Copy Message");
+
+    contactForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!validateContact()) return;
+
+      const fd = new FormData(contactForm);
+      if (String(fd.get("_honey") || "").trim()) return;
+
+      const name = String(fd.get("name") || "").trim();
+      const email = String(fd.get("email") || "").trim();
+      const topic = String(fd.get("topic") || "").trim();
+      const message = String(fd.get("message") || "").trim();
+      const recipient = SITE_CONFIG.contactEmail || "";
+      const refCode = `PHC-MSG-${String(Math.floor(1000 + Math.random() * 9000))}`;
+
+      lastContactSummary = [
+        `${SITE_CONFIG.name} — General Inquiry (${refCode})`,
+        `Name: ${name}`,
+        `Email: ${email}`,
+        `Topic: ${topic}`,
+        `Message: ${message}`
+      ].join("\n");
+
+      const mailtoEl = document.getElementById("contact-mailto-link");
+      const subjectStr = `${SITE_CONFIG.name} Inquiry — ${topic} (${refCode})`;
+      if (mailtoEl) {
+        mailtoEl.href = `mailto:${recipient}?subject=${encodeURIComponent(subjectStr)}&body=${encodeURIComponent(lastContactSummary)}`;
+      }
+
+      if (contactSubmitBtn) {
+        contactSubmitBtn.disabled = true;
+        contactSubmitBtn.setAttribute("aria-busy", "true");
+        contactSubmitBtn.textContent = "Sending...";
+      }
+
+      const result = await deliverViaFormSubmit(recipient, {
+        _subject: subjectStr,
+        _template: "table",
+        _captcha: "false",
+        Reference: refCode,
+        Name: name,
+        Email: email,
+        Topic: topic,
+        Message: message
+      });
+
+      if (contactSubmitBtn) {
+        contactSubmitBtn.disabled = false;
+        contactSubmitBtn.removeAttribute("aria-busy");
+        contactSubmitBtn.textContent = "Send Message";
+      }
+
+      const refEl = document.getElementById("contact-success-ref");
+      if (result.ok) {
+        if (refEl) refEl.textContent = `Sent · ${refCode}`;
+        if (contactTitle) contactTitle.textContent = "Message Sent to PH-Collective";
+        contactDetail.textContent = `Thank you, ${name}. Your "${topic}" inquiry has been delivered directly to ${recipient}. Our Founding Team typically replies within 2–5 working days.`;
+        if (mailtoEl) mailtoEl.textContent = "Backup: Send via Email App →";
+      } else {
+        if (refEl) refEl.textContent = `Reference · ${refCode}`;
+        if (contactTitle) contactTitle.textContent = "Message Ready to Send";
+        contactDetail.textContent = `Thank you, ${name}. Direct delivery was unavailable in this browser—click "Send via Email App" below to send your "${topic}" inquiry straight to ${recipient}, or copy the message.`;
+        if (mailtoEl) mailtoEl.textContent = "Send via Email App →";
+      }
+
+      contactForm.reset();
+      contactSuccess.hidden = false;
+      contactSuccess.focus();
+    });
+  }
 }
 
 /* ==========================================================================
@@ -1057,6 +1267,14 @@ function bindEvents() {
       return;
     }
 
+    const joinTabBtn = e.target.closest("[data-join-tab]");
+    if (joinTabBtn) {
+      const tab = joinTabBtn.getAttribute("data-join-tab");
+      setJoinTab(tab, true);
+      announceFilterStatus(tab === "contact" ? "Switched to General Contact form." : "Switched to Join the Collective membership form.");
+      return;
+    }
+
     const catRow = e.target.closest("[data-select-category]");
     if (catRow) {
       const chosen = catRow.getAttribute("data-select-category");
@@ -1072,6 +1290,27 @@ function bindEvents() {
         panel.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "nearest" });
       }
       const nameInput = document.getElementById("member-name");
+      if (nameInput && !nameInput.value) {
+        nameInput.focus({ preventScroll: true });
+      }
+      return;
+    }
+
+    const topicRow = e.target.closest("[data-select-topic]");
+    if (topicRow) {
+      const chosen = topicRow.getAttribute("data-select-topic");
+      const sel = document.getElementById("contact-topic");
+      if (sel) {
+        sel.value = chosen;
+        sel.dispatchEvent(new Event("change", { bubbles: true }));
+      }
+      syncContactTopicSelection(chosen);
+      const panel = document.getElementById("contact-form-panel");
+      if (panel) {
+        const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        panel.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "nearest" });
+      }
+      const nameInput = document.getElementById("contact-name");
       if (nameInput && !nameInput.value) {
         nameInput.focus({ preventScroll: true });
       }
