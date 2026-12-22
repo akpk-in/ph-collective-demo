@@ -307,7 +307,7 @@ export const TEAM_MEMBERS = [
     statusTag: "Founding Leadership",
     domains: ["Community Medicine", "Public Health Research", "Student Mentorship"],
     bio: "Co-founder of PH-Collective and Resident Doctor in the Department of Community Medicine at Government Medical College, Thiruvananthapuram. Focuses on bridging academic medical training with real-world public health research and student-led community engagement.",
-    photoUrl: null,
+    photoUrl: "./photos/karthika.jpg",
     avatar: {
       bg: "#E0F2FE",
       ring: "#0369A1",
