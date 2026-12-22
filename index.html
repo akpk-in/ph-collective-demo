@@ -33,6 +33,7 @@
       "description": "A youth-led, multidisciplinary public health collective in Kerala bringing together health-science students, researchers, professionals, and communities for public health education, field learning, research, and collective action.",
       "url": "https://akpk-in.github.io/ph-collective-demo/",
       "logo": "https://akpk-in.github.io/ph-collective-demo/og-card.png",
+      "email": "mailto:drkarthikak29@gmail.com",
       "areaServed": {
         "@type": "AdministrativeArea",
         "name": "Kerala, India"
@@ -42,13 +43,14 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap"
     rel="stylesheet"
   >
-  <link rel="stylesheet" href="./styles.css?v=nk6">
+  <link rel="stylesheet" href="./styles.css?v=nk7">
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
+  <div id="filter-announcer" class="visually-hidden" role="status" aria-live="polite" aria-atomic="true"></div>
 
   <!-- 3-Zone Minimalist Architectural Header (/ph · UPPERCASE NAV · JOIN US) -->
   <header class="site-header" id="site-header">
@@ -82,7 +84,7 @@
           <li><a href="#programmes" data-route="programmes">Programmes</a></li>
           <li><a href="#themes" data-route="themes">Themes</a></li>
           <li><a href="#team" data-route="team">Team</a></li>
-          <li><a href="#governance" data-route="governance">Roadmap</a></li>
+          <li><a href="#governance" data-route="governance">Governance</a></li>
           <li><a href="#join" data-route="join" class="nav-cta">Join Us</a></li>
         </ul>
       </nav>
@@ -267,7 +269,7 @@
                 </a>
               </li>
               <li class="proof-metric">
-                <a class="proof-metric-link" href="#programmes" data-route="programmes">
+                <a class="proof-metric-link" href="#programmes" data-route="programmes" data-wing="All" data-scroll="programme-portfolio">
                   <span class="proof-metric-num">06 <span class="proof-metric-arrow" aria-hidden="true">&rarr;</span></span>
                   <span class="proof-metric-label">Programme Pillars</span>
                 </a>
@@ -323,7 +325,7 @@
           </h2>
           <div class="btn-group" style="margin-block-start: 0.5rem;">
             <a class="action-underline" href="#vision" data-route="vision">Read full mandate &amp; principles &rarr;</a>
-            <a class="action-underline" href="#governance" data-route="governance">View roadmap &amp; M&amp;E &rarr;</a>
+            <a class="action-underline" href="#governance" data-route="governance">View governance &amp; M&amp;E &rarr;</a>
           </div>
         </div>
       </div>
@@ -416,7 +418,7 @@
         </div>
       </div>
 
-      <div class="section section-tint">
+      <div class="section section-tint" id="programme-portfolio">
         <div class="container">
           <div class="section-header">
             <span class="eyebrow">Programme Portfolio</span>
@@ -425,6 +427,11 @@
           </div>
           <div class="filter-bar" id="programme-filters" role="group" aria-label="Filter programmes by wing"></div>
           <div class="grid-2" id="programmes-grid"></div>
+
+          <div class="closing-strip">
+            <p>Interested in co-leading a campus programme, workshop, or research cohort?</p>
+            <a class="action-underline" href="#join" data-route="join">Register your interest &rarr;</a>
+          </div>
         </div>
       </div>
     </section>
@@ -449,6 +456,11 @@
         <div class="container">
           <div class="filter-bar" id="theme-filters" role="group" aria-label="Filter thematic areas by cluster"></div>
           <div class="editorial-grid editorial-grid-3" id="themes-grid"></div>
+
+          <div class="closing-strip">
+            <p>Working or studying in one of these public health domains across Kerala?</p>
+            <a class="action-underline" href="#join" data-route="join">Connect with our team &rarr;</a>
+          </div>
         </div>
       </div>
     </section>
@@ -481,10 +493,10 @@
             <div class="grid-3" id="team-founding"></div>
           </div>
 
-          <!-- Regional & Student Coordination -->
+          <!-- Regional Coordination -->
           <div class="team-group" data-team-section="coordination">
             <div class="team-group-header">
-              <h2>Regional &amp; Student Coordination</h2>
+              <h2>Regional Coordination</h2>
               <span class="team-group-note">Expanding institutional &amp; campus networks across Kerala</span>
             </div>
             <div class="grid-2 team-grid-adaptive" id="team-coordination"></div>
@@ -494,7 +506,7 @@
           <div class="team-group" data-team-section="patrons">
             <div class="team-group-header">
               <h2>Patrons (Proposed)</h2>
-              <span class="team-group-note">Proposed advisory patronage under confirmation in Phase 1 (0–3 months)</span>
+              <span class="team-group-note">Proposed advisory patronage under confirmation</span>
             </div>
             <div class="grid-3" id="team-patrons"></div>
           </div>
@@ -527,39 +539,17 @@
     </section>
 
     <!-- ===================================================================
-         VIEW 6: ROADMAP, M&E & GOVERNANCE
+         VIEW 6: GOVERNANCE, M&E & FUNDING TRANSPARENCY
          =================================================================== -->
     <section class="view-panel" id="view-governance" data-view="governance" aria-labelledby="governance-heading" hidden>
       <div class="page-banner">
         <div class="container">
-          <span class="eyebrow">Execution &amp; Accountability</span>
-          <h1 id="governance-heading">Implementation Roadmap, Monitoring &amp; Funding Transparency<span class="hero-nk-dot" aria-hidden="true">.</span></h1>
+          <span class="eyebrow">Accountability &amp; Stewardship</span>
+          <h1 id="governance-heading">Monitoring, Evaluation &amp; Funding Transparency<span class="hero-nk-dot" aria-hidden="true">.</span></h1>
           <p class="lead">
-            Institutional trust is earned through phased milestones, verifiable monitoring indicators, regulatory
-            compliance, and open financial accounting.
+            Institutional trust is earned through verifiable monitoring indicators, statutory regulatory compliance,
+            and open financial accounting.
           </p>
-        </div>
-      </div>
-
-      <div class="section">
-        <div class="container">
-          <div class="section-header" style="margin-block-end: 1.25rem;">
-            <h2 class="eyebrow" style="margin-block-end: 0;">Phased Implementation</h2>
-          </div>
-          <div class="table-wrap" tabindex="0" role="region" aria-labelledby="roadmap-table-caption">
-            <table class="roadmap-table">
-              <caption id="roadmap-table-caption" class="visually-hidden">PH-Collective phased implementation roadmap</caption>
-              <thead>
-                <tr>
-                  <th scope="col">Phase</th>
-                  <th scope="col">Timeline</th>
-                  <th scope="col">Status</th>
-                  <th scope="col">Key Milestones</th>
-                </tr>
-              </thead>
-              <tbody id="roadmap-body"></tbody>
-            </table>
-          </div>
         </div>
       </div>
 
@@ -590,6 +580,15 @@
                 statutory and regulatory frameworks, backed by transparent accounting and public reporting.
               </div>
             </div>
+          </div>
+        </div>
+
+        <div class="container">
+          <div class="closing-strip">
+            <p>Representing a medical college, school, NGO, or research group exploring collaboration?</p>
+            <a class="action-underline" href="#join" data-route="join" data-preselect="Institutional Collaborators">
+              Partner with PH-Collective &rarr;
+            </a>
           </div>
         </div>
       </div>
@@ -625,7 +624,8 @@
             <span class="eyebrow">Expression of Interest</span>
             <h2 style="margin-block-end: 0.5rem;">Register your interest</h2>
             <p class="member-meta" style="margin-block-end: 1.35rem;">
-              Share your affiliation and focus area below to connect with our Founding Team.
+              Share your affiliation and focus area below, or write directly to
+              <a href="mailto:drkarthikak29@gmail.com">drkarthikak29@gmail.com</a>.
             </p>
 
             <form id="join-form" novalidate>
@@ -706,7 +706,7 @@
                     <label for="member-wing">Preferred Functional Wing</label>
                     <span id="wing-hint" class="field-hint">Optional — helps us route your onboarding.</span>
                     <select id="member-wing" name="wing" aria-describedby="wing-hint">
-                      <option value="Open to any wing">Any functional wing (open)</option>
+                      <option value="Any functional wing">Any functional wing</option>
                       <option value="Public Health Education & Community Engagement">Public Health Education &amp; Community Engagement</option>
                       <option value="Research & Academic Collaboration">Research &amp; Academic Collaboration</option>
                       <option value="Digital Public Health & Communication">Digital Public Health &amp; Communication</option>
@@ -736,18 +736,20 @@
                 </div>
 
                 <p class="form-privacy">
-                  <strong>Review &amp; Privacy:</strong> Expressions of interest are coordinated by the Founding Team across Kerala and used solely for onboarding and programme communication.
+                  <strong>Review &amp; Privacy:</strong> Expressions of interest are routed to
+                  <a href="mailto:drkarthikak29@gmail.com">drkarthikak29@gmail.com</a>
+                  for Founding Team review and used solely for onboarding and programme communication.
                 </p>
               </div>
             </form>
 
             <div id="join-success" class="form-success" hidden tabindex="-1" style="margin-block-start: 1.25rem;">
               <span class="success-ref" id="join-success-ref"></span>
-              <h3 style="margin-block-end: 0.4rem;">Expression of Interest Prepared</h3>
+              <h3 style="margin-block-end: 0.4rem;">Expression of Interest Ready to Send</h3>
               <p id="join-success-detail" class="member-meta"></p>
               <div class="success-actions">
+                <a class="btn-ghost-sm" id="mailto-submission-link" href="mailto:drkarthikak29@gmail.com">Send via Email App &rarr;</a>
                 <button type="button" class="btn-ghost-sm" id="copy-submission-btn">Copy Summary</button>
-                <a class="btn-ghost-sm" id="mailto-submission-link" href="#">Open in Email App &rarr;</a>
               </div>
             </div>
           </div>
@@ -786,7 +788,7 @@
           <div class="footer-meta-note">
             <span>Thiruvananthapuram &amp; Kochi · Kerala, India</span>
             <span>·</span>
-            <span>Phase 1 Founding Charter</span>
+            <a href="mailto:drkarthikak29@gmail.com">drkarthikak29@gmail.com</a>
           </div>
         </div>
 
@@ -804,15 +806,15 @@
           <h3 class="footer-heading">People &amp; Governance</h3>
           <ul class="footer-links">
             <li><a href="#team" data-route="team">The Team</a></li>
-            <li><a href="#governance" data-route="governance">Implementation Roadmap &amp; M&amp;E</a></li>
+            <li><a href="#governance" data-route="governance">Governance, M&amp;E &amp; Funding</a></li>
             <li><a href="#join" data-route="join">Membership &amp; Expression of Interest</a></li>
           </ul>
         </div>
       </div>
 
       <div class="footer-bottom">
-        <span><strong data-brand-name>PH-Collective</strong> (working name) · Youth-Led Public Health Initiative, Kerala.</span>
-        <button type="button" class="btn-ghost-sm" id="print-brief-btn" aria-label="Print or save current view as PDF">
+        <span><strong data-brand-name>PH-Collective</strong> · Youth-Led Public Health Collective, Kerala.</span>
+        <button type="button" class="btn-ghost-sm" id="print-brief-btn" aria-label="Print or save Mandate, Team and Governance brief as PDF">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <polyline points="6 9 6 2 18 2 18 9"></polyline>
             <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
@@ -824,6 +826,6 @@
     </div>
   </footer>
 
-  <script type="module" src="./app.js?v=nk6"></script>
+  <script type="module" src="./app.js?v=nk7"></script>
 </body>
 </html>

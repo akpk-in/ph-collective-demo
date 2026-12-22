@@ -10,12 +10,13 @@
 
 export const SITE_CONFIG = {
   name: "PH-Collective",
-  nameNote: "Working name · Kerala",
+  nameNote: "Kerala, India",
   descriptor: "A Youth-Led Public Health Collective",
   tagline: "All for Health: Building Perspectives. Mobilising People. Creating Healthier Societies.",
   region: "Kerala, India",
-  stage: "Founding Phase · 0–3 Months",
-  contactNote: "Expressions of interest are currently coordinated by the Founding Team across Kerala."
+  stage: "Founding Phase",
+  contactEmail: "drkarthikak29@gmail.com",
+  contactNote: "Expressions of interest are coordinated by the Founding Team across Kerala."
 };
 
 export const PERSONA_PATHWAYS = [
@@ -25,7 +26,9 @@ export const PERSONA_PATHWAYS = [
     goal: "Gain field exposure, epidemiology workshops, and guided research mentorship beyond classroom curricula.",
     cta: "Explore Research & Mentorship",
     targetView: "programmes",
-    targetCategory: "Student Member"
+    targetWing: "Research & Academic Collaboration",
+    targetScroll: "programme-portfolio",
+    targetCategory: "Student Members"
   },
   {
     id: "youth",
@@ -33,23 +36,26 @@ export const PERSONA_PATHWAYS = [
     goal: "Lead peer health literacy, school health clubs, and evidence-based community awareness campaigns.",
     cta: "See Youth Mobilisation",
     targetView: "programmes",
-    targetCategory: "Youth Volunteer"
+    targetWing: "Public Health Education & Community Engagement",
+    targetScroll: "programme-portfolio",
+    targetCategory: "Youth Volunteers"
   },
   {
     id: "researchers",
     audience: "Faculty & Researchers",
     goal: "Co-develop interdisciplinary studies, mentor student investigators, and contribute to monthly dialogues.",
-    cta: "View Academic Collaboration",
-    targetView: "team",
-    targetCategory: "Research Collaborator"
+    cta: "Collaborate on Research",
+    targetView: "join",
+    targetPreselect: "Research Collaborators",
+    targetCategory: "Research Collaborators"
   },
   {
     id: "partners",
     audience: "Institutions & Policy Partners",
-    goal: "Review our governance framework, phased Kerala roadmap, M&E indicators, and transparent resource model.",
-    cta: "Inspect Roadmap & Governance",
+    goal: "Review our governance framework, monitoring & evaluation indicators, and transparent resource model.",
+    cta: "Inspect Governance & M&E",
     targetView: "governance",
-    targetCategory: "Institutional Collaborator"
+    targetCategory: "Institutional Collaborators"
   }
 ];
 
@@ -485,33 +491,6 @@ export const VOLUNTEER_DISCIPLINES = [
   "Public Health (MPH)",
   "Social Sciences",
   "Environmental Sciences"
-];
-
-export const ROADMAP = [
-  {
-    phase: "Phase 1",
-    timeline: "0–3 Months",
-    status: "Current Phase",
-    milestones: "Establish the core team, advisory board, institutional identity, and membership framework; design and run the collective's first public health campaign."
-  },
-  {
-    phase: "Phase 2",
-    timeline: "3–6 Months",
-    status: "Upcoming",
-    milestones: "Launch school and community outreach programmes, initiate foundational methodology workshops, and formalize early campus collaborations."
-  },
-  {
-    phase: "Phase 3",
-    timeline: "6–12 Months",
-    status: "Planned",
-    milestones: "Expand the student and regional coordinator network across Kerala; launch the Student Public Health Research Collaborative and structured mentorship; build institutional partnerships."
-  },
-  {
-    phase: "Phase 4",
-    timeline: "Beyond 12 Months",
-    status: "Long-Term",
-    milestones: "Strengthen the Kerala-wide public health ecosystem, operationalise structured field internships, and convene an annual Public Health Forum."
-  }
 ];
 
 export const ME_INDICATORS = [

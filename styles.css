@@ -1176,8 +1176,10 @@ li {
     scrollbar-width: none;
     padding-block: 0.15rem 0.45rem;
     margin-inline: -0.25rem;
-    padding-inline: 0.25rem;
+    padding-inline: 0.25rem 2.25rem;
     scroll-snap-type: x proximity;
+    -webkit-mask-image: linear-gradient(to right, #000 0%, #000 88%, transparent 100%);
+    mask-image: linear-gradient(to right, #000 0%, #000 88%, transparent 100%);
   }
 
   .filter-bar::-webkit-scrollbar {
@@ -1483,6 +1485,12 @@ li {
   font-weight: 600;
   color: var(--ink-primary);
   cursor: pointer;
+  border-radius: var(--radius-md);
+  transition: background-color 0.15s ease;
+}
+
+.accordion summary:hover {
+  background: var(--bg-tint);
 }
 
 .accordion summary::-webkit-details-marker {
@@ -2088,6 +2096,23 @@ dialog::backdrop {
   }
 }
 
+/* Contextual Sub-Page Closing Action Strip */
+.closing-strip {
+  margin-block-start: clamp(2rem, 4vw, 3rem);
+  padding-block-start: 1.5rem;
+  border-block-start: 1px solid var(--border-subtle);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+}
+
+.closing-strip p {
+  font-size: 0.94rem;
+  color: var(--ink-secondary);
+}
+
 /* ==========================================================================
    Print / Save-as-PDF Mandate Brief Stylesheet
    ========================================================================== */
@@ -2099,6 +2124,7 @@ dialog::backdrop {
   .btn-group,
   .hero-nk-art,
   .btn-ghost-sm,
+  .closing-strip,
   dialog {
     display: none !important;
   }
@@ -2115,6 +2141,24 @@ dialog::backdrop {
 
   .view-panel[hidden] {
     display: none !important;
+  }
+
+  body.is-printing-brief #view-vision,
+  body.is-printing-brief #view-team,
+  body.is-printing-brief #view-governance {
+    display: block !important;
+  }
+
+  body.is-printing-brief #view-home,
+  body.is-printing-brief #view-programmes,
+  body.is-printing-brief #view-themes,
+  body.is-printing-brief #view-join {
+    display: none !important;
+  }
+
+  body.is-printing-brief #view-team,
+  body.is-printing-brief #view-governance {
+    break-before: page;
   }
 
   .section,

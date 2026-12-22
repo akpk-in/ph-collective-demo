@@ -9,12 +9,20 @@ import {
   THEMATIC_AREAS,
   TEAM_MEMBERS,
   VOLUNTEER_DISCIPLINES,
-  ROADMAP,
   ME_INDICATORS,
   FUNDING_STREAMS,
   MEMBERSHIP_CATEGORIES,
   LONG_TERM_ASPIRATIONS
-} from "./data.js?v=nk6";
+} from "./data.js?v=nk7";
+
+function announceFilterStatus(message) {
+  const el = document.getElementById("filter-announcer");
+  if (!el) return;
+  el.textContent = "";
+  requestAnimationFrame(() => {
+    el.textContent = message;
+  });
+}
 
 /* ==========================================================================
    0. Uniform 1.5px Stroke Architectural Public Health Icon Set
@@ -213,7 +221,14 @@ function renderHome() {
         <span class="tag">${escapeHtml(p.targetCategory)}</span>
         <h3>${escapeHtml(p.audience)}</h3>
         <p class="member-meta">${escapeHtml(p.goal)}</p>
-        <a class="btn btn-subtle" href="#${p.targetView}" data-route="${p.targetView}">
+        <a
+          class="btn btn-subtle"
+          href="#${p.targetView}"
+          data-route="${p.targetView}"
+          ${p.targetWing ? `data-wing="${escapeHtml(p.targetWing)}"` : ""}
+          ${p.targetScroll ? `data-scroll="${escapeHtml(p.targetScroll)}"` : ""}
+          ${p.targetPreselect ? `data-preselect="${escapeHtml(p.targetPreselect)}"` : ""}
+        >
           ${escapeHtml(p.cta)} →
         </a>
       </article>
@@ -430,7 +445,7 @@ function renderTeamPage() {
   const filters = [
     { key: "all", label: "All Teams & Wings" },
     { key: "founding", label: `Founding Team (${foundingCount})` },
-    { key: "coordination", label: `Regional & Student Leads (${coordinationCount})` },
+    { key: "coordination", label: `Regional Leads (${coordinationCount})` },
     { key: "patrons", label: `Proposed Patrons (${patronsCount})` },
     { key: "network", label: "Wings & Volunteers" }
   ];
@@ -520,20 +535,9 @@ function openMemberDialog(memberId) {
 }
 
 /* ==========================================================================
-   4. Governance, Roadmap, M&E & Membership
+   4. Governance, M&E & Membership
    ========================================================================== */
 function renderGovernancePage() {
-  document.getElementById("roadmap-body").innerHTML = ROADMAP.map(
-    (r) => `
-      <tr>
-        <th scope="row" class="roadmap-phase">${escapeHtml(r.phase)}</th>
-        <td data-label="Timeline" class="roadmap-timeline" style="font-weight: 600;">${escapeHtml(r.timeline)}</td>
-        <td data-label="Status"><span class="tag ${r.status === "Current Phase" ? "tag-accent" : "tag-neutral"}">${escapeHtml(r.status)}</span></td>
-        <td data-label="Key Milestones" style="color: var(--ink-secondary);">${escapeHtml(r.milestones)}</td>
-      </tr>
-    `
-  ).join("");
-
   document.getElementById("me-accordion").innerHTML = ME_INDICATORS.map(
     (item, idx) => `
       <details ${idx === 0 ? "open" : ""}>
@@ -602,7 +606,7 @@ const ROUTE_TITLES = {
   programmes: `Programmes & Flagships — ${SITE_CONFIG.name}`,
   themes: `Thematic Areas — ${SITE_CONFIG.name}`,
   team: `The Team — ${SITE_CONFIG.name}`,
-  governance: `Implementation Roadmap & M&E — ${SITE_CONFIG.name}`,
+  governance: `Governance, M&E & Funding — ${SITE_CONFIG.name}`,
   join: `Join ${SITE_CONFIG.name} — Open Membership`
 };
 
@@ -997,13 +1001,14 @@ function initAccessibleForm() {
     const refEl = document.getElementById("join-success-ref");
     if (refEl) refEl.textContent = `Reference · ${refCode}`;
 
-    successDetail.textContent = `Thank you, ${name}. Your expression of interest under the ${category} pathway (${wing}) is ready. Use "Open in Email App" or "Copy Summary" below to forward it directly to the Founding Team.`;
+    const recipient = SITE_CONFIG.contactEmail || "";
+    successDetail.textContent = `Thank you, ${name}. Your expression of interest under the ${category} pathway (${wing}) is ready to send to ${recipient}. Click "Send via Email App" below or copy the formatted summary.`;
 
     const mailtoEl = document.getElementById("mailto-submission-link");
     if (mailtoEl) {
       const subject = encodeURIComponent(`${SITE_CONFIG.name} Expression of Interest — ${category} (${refCode})`);
       const body = encodeURIComponent(lastSummaryText);
-      mailtoEl.href = `mailto:?subject=${subject}&body=${body}`;
+      mailtoEl.href = `mailto:${recipient}?subject=${subject}&body=${body}`;
     }
 
     form.reset();
@@ -1022,13 +1027,32 @@ function bindEvents() {
       e.preventDefault();
       const target = routeLink.getAttribute("data-route");
       const preselect = routeLink.getAttribute("data-preselect");
-      navigateTo(target, { updateHash: true, focusMain: true });
+      const wing = routeLink.getAttribute("data-wing");
+      const scrollId = routeLink.getAttribute("data-scroll");
+
+      if (wing) {
+        activeProgrammeWing = wing;
+        renderProgrammesPage();
+      }
+
+      navigateTo(target, { updateHash: true, focusMain: !scrollId });
+
       if (preselect) {
         const sel = document.getElementById("member-category");
         if (sel) {
           sel.value = preselect;
           syncMembershipSelection(preselect);
         }
+      }
+
+      if (scrollId) {
+        requestAnimationFrame(() => {
+          const anchor = document.getElementById(scrollId);
+          if (anchor) {
+            const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+            anchor.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
+          }
+        });
       }
       return;
     }
@@ -1064,6 +1088,10 @@ function bindEvents() {
     if (wingBtn) {
       activeProgrammeWing = wingBtn.getAttribute("data-wing-filter");
       renderProgrammesPage();
+      const count = activeProgrammeWing === "All"
+        ? PROGRAMMES.length
+        : PROGRAMMES.filter((p) => p.wing === activeProgrammeWing).length;
+      announceFilterStatus(`Showing ${count} ${count === 1 ? "programme" : "programmes"} for ${activeProgrammeWing}.`);
       return;
     }
 
@@ -1071,6 +1099,10 @@ function bindEvents() {
     if (themeBtn) {
       activeThemeCluster = themeBtn.getAttribute("data-theme-filter");
       renderThemesPage();
+      const count = activeThemeCluster === "All"
+        ? THEMATIC_AREAS.length
+        : THEMATIC_AREAS.filter((t) => t.category === activeThemeCluster).length;
+      announceFilterStatus(`Showing ${count} thematic ${count === 1 ? "area" : "areas"} in ${activeThemeCluster}.`);
       return;
     }
 
@@ -1078,11 +1110,19 @@ function bindEvents() {
     if (teamBtn) {
       activeTeamFilter = teamBtn.getAttribute("data-team-filter");
       renderTeamPage();
+      announceFilterStatus(`Filtered team directory to ${teamBtn.textContent.trim()}.`);
       return;
     }
 
     if (e.target.closest("#print-brief-btn")) {
+      document.body.classList.add("is-printing-brief");
+      const cleanup = () => {
+        document.body.classList.remove("is-printing-brief");
+        window.removeEventListener("afterprint", cleanup);
+      };
+      window.addEventListener("afterprint", cleanup);
       window.print();
+      setTimeout(cleanup, 1500);
     }
   });
 
