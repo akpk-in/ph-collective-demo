@@ -14,7 +14,7 @@ import {
   FUNDING_STREAMS,
   MEMBERSHIP_CATEGORIES,
   LONG_TERM_ASPIRATIONS
-} from "./data.js?v=nk1";
+} from "./data.js?v=nk2";
 
 /* ==========================================================================
    1. Custom Editorial SVG Avatar Renderer (with automatic photoUrl upgrade)
@@ -911,8 +911,8 @@ function bindEvents() {
 
 function initHeroMotion() {
   const stage = document.getElementById("hero-stage");
-  const slash = document.getElementById("hero-slash");
-  if (!stage || !slash) return;
+  const motif = document.getElementById("hero-health-motif");
+  if (!stage || !motif) return;
   if (
     window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
     !window.matchMedia("(hover: hover)").matches
@@ -924,11 +924,11 @@ function initHeroMotion() {
     const rect = stage.getBoundingClientRect();
     const rx = (e.clientX - rect.left) / rect.width - 0.5;
     const ry = (e.clientY - rect.top) / rect.height - 0.5;
-    slash.style.transform = `translate(calc(-48% + ${rx * 18}px), calc(-48% + ${ry * 12}px)) rotate(${rx * 2.5}deg)`;
+    motif.style.transform = `translate(calc(-50% + ${rx * 14}px), calc(-50% + ${ry * 10}px))`;
   });
 
   stage.addEventListener("pointerleave", () => {
-    slash.style.transform = "translate(-48%, -48%)";
+    motif.style.transform = "translate(-50%, -50%)";
   });
 }
 

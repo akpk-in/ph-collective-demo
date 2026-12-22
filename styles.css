@@ -650,13 +650,13 @@ li {
 }
 
 /* ==========================================================================
-   Monumental Reference Hero ("All for health." + Architectural Slash Graphic)
+   Monumental Reference Hero ("All for health." + Architectural Health Emblem)
    ========================================================================== */
 .hero-nk {
   position: relative;
   overflow: hidden;
   background: var(--bg-canvas);
-  padding-block: clamp(2.75rem, 7vw, 5.5rem) clamp(2rem, 4vw, 3.25rem);
+  padding-block: clamp(1.85rem, 4.2vw, 3.25rem) clamp(1.5rem, 3vw, 2.25rem);
   border-block-end: 1px solid var(--border-subtle);
 }
 
@@ -666,14 +666,14 @@ li {
   flex-direction: column;
   align-items: center;
   text-align: center;
-  padding-block: clamp(1rem, 3vw, 2.25rem) clamp(2.25rem, 5vw, 4rem);
+  padding-block: clamp(0.75rem, 2vw, 1.5rem) clamp(1.25rem, 3vw, 2rem);
 }
 
-/* Bespoke Subtle Sky-Blue Perspective Horizon + Diagonal Wireframe Slash SVG */
+/* Bespoke Subtle Sky-Blue Perspective Horizon SVG */
 .hero-nk-art {
   position: absolute;
   inset: 50% auto auto 50%;
-  transform: translate(-50%, -52%);
+  transform: translate(-50%, -48%);
   inline-size: min(108vw, 66rem);
   block-size: auto;
   pointer-events: none;
@@ -683,12 +683,17 @@ li {
 .hero-nk-headline-wrap {
   position: relative;
   z-index: 1;
-  margin-block-end: clamp(1.35rem, 3vw, 2.25rem);
+  display: grid;
+  place-items: center;
+  padding-block: clamp(0.75rem, 2vw, 1.5rem);
+  margin-block-end: clamp(1rem, 2.2vw, 1.65rem);
 }
 
 .hero-nk-title {
+  position: relative;
+  z-index: 2;
   font-family: var(--font-display);
-  font-size: clamp(3.15rem, 10.5vw, 7.25rem);
+  font-size: clamp(3.15rem, 10vw, 7rem);
   font-weight: 600;
   line-height: 0.96;
   letter-spacing: -0.045em;
@@ -700,33 +705,52 @@ li {
   color: var(--brand-sky);
 }
 
-/* Interlaced Front Wireframe Slash Accent (mirrors the iconic reference slash) */
-.hero-nk-slash-svg {
+/* Bespoke Architectural Public Health Cross + Sinus ECG Pulse Wave (Sky-Blue) */
+.hero-nk-health-svg {
   position: absolute;
   inset: 50% auto auto 50%;
-  transform: translate(-48%, -48%);
-  inline-size: clamp(7rem, 18vw, 13.5rem);
+  transform: translate(-50%, -50%);
+  inline-size: clamp(19rem, 62vw, 42rem);
   block-size: auto;
   pointer-events: none;
-  z-index: 2;
-  opacity: 0.92;
+  z-index: 1;
   transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+.ecg-pulse-line {
+  stroke-dasharray: 920;
+  stroke-dashoffset: 0;
+  animation: ecg-vital-draw 2.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes ecg-vital-draw {
+  from {
+    stroke-dashoffset: 920;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .hero-nk-slash-svg {
+  .hero-nk-health-svg {
     transition: none;
+  }
+
+  .ecg-pulse-line {
+    animation: none;
+    stroke-dasharray: none;
   }
 }
 
 .hero-nk-lead {
   position: relative;
   z-index: 2;
-  font-size: clamp(0.96rem, 1.5vw, 1.08rem);
-  line-height: 1.65;
+  font-size: clamp(0.96rem, 1.45vw, 1.06rem);
+  line-height: 1.62;
   color: var(--ink-secondary);
   max-inline-size: 52ch;
-  margin-block-end: 1.75rem;
+  margin-block-end: 1.5rem;
 }
 
 .hero-nk-actions {
@@ -743,11 +767,11 @@ li {
 .hero-proof-bar {
   position: relative;
   z-index: 2;
-  margin-block-start: clamp(2.5rem, 6vw, 4.5rem);
-  padding-block-start: 1.75rem;
+  margin-block-start: clamp(1.5rem, 3.2vw, 2.35rem);
+  padding-block-start: 1.5rem;
   border-block-start: 1px solid var(--border-subtle);
   display: grid;
-  gap: 1.5rem;
+  gap: 1.25rem;
   align-items: center;
 }
 
