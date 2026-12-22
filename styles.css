@@ -15,7 +15,7 @@
 
   --ink-primary: #071620;         /* Razor-sharp ink (17.5:1 on white) */
   --ink-secondary: #3b5060;       /* Calm slate body text (8.1:1 on white) */
-  --ink-muted: #5e7282;           /* Secondary metadata (4.9:1 on white) */
+  --ink-muted: #516474;           /* Secondary metadata (6.0:1 on white, 5.2:1+ on tinted sky) */
   --ink-on-dark: #f7fbff;
   --ink-on-dark-muted: #a9c7de;
 
@@ -118,6 +118,10 @@ summary {
   border-radius: 2px;
 }
 
+main[tabindex="-1"]:focus:not(:focus-visible) {
+  outline: none;
+}
+
 /* Accessibility Utility */
 .visually-hidden:where(:not(:focus-within, :active)) {
   position: absolute !important;
@@ -168,7 +172,7 @@ summary {
   position: sticky;
   inset-block-start: 0;
   z-index: 40;
-  background: rgba(255, 255, 255, 0.92);
+  background: rgba(255, 255, 255, 0.94);
   -webkit-backdrop-filter: blur(12px);
   backdrop-filter: blur(12px);
   border-block-end: 1px solid var(--border-subtle);
@@ -202,12 +206,11 @@ summary {
 /* Iconic Slash Wordmark: /ph collective */
 .site-brand {
   display: inline-flex;
-  align-items: baseline;
+  align-items: center;
   gap: 0.18rem;
   text-decoration: none;
   color: var(--ink-primary);
   min-block-size: var(--target-size);
-  align-items: center;
 }
 
 .brand-slash {
@@ -267,11 +270,17 @@ summary {
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-sm);
   cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
 }
 
 .menu-button:hover {
   background: var(--bg-tint);
   border-color: var(--brand-sky);
+}
+
+.menu-button:active {
+  transform: translateY(1px);
+  background: var(--bg-tint-strong);
 }
 
 .site-menu {
@@ -321,11 +330,16 @@ summary {
   text-transform: uppercase;
   color: var(--ink-secondary);
   position: relative;
+  transition: color 0.15s ease, background-color 0.15s ease;
 }
 
 .site-menu a:hover {
   color: var(--ink-primary);
   background: var(--bg-tint);
+}
+
+.site-menu a:active {
+  background: var(--bg-tint-strong);
 }
 
 .site-menu a[aria-current="page"] {
@@ -360,9 +374,13 @@ summary {
   display: none;
 }
 
-/* Wide Inline Layout — Matching NK Studio Reference (Centered Uppercase Nav + Underlined CTA) */
+/* Wide Inline Layout — Matching NK Studio Reference (Optically Centered Uppercase Nav + Underlined CTA) */
 .site-header.is-wide .menu-button {
   display: none;
+}
+
+.site-header.is-wide .site-brand {
+  min-inline-size: 9.25rem;
 }
 
 .site-header.is-wide .site-nav {
@@ -393,12 +411,15 @@ summary {
   display: none;
 }
 
-.site-header.is-wide .site-menu li:last-child {
+.site-header.is-wide .site-menu li:first-child {
   margin-inline-start: auto;
 }
 
-.site-header.is-wide .site-menu li:first-child {
+.site-header.is-wide .site-menu li:last-child {
   margin-inline-start: auto;
+  min-inline-size: 9.25rem;
+  display: flex;
+  justify-content: flex-end;
 }
 
 .site-header.is-wide .site-menu a {
@@ -572,6 +593,10 @@ li {
   transform: scaleX(1.04);
 }
 
+.action-underline:active {
+  transform: translateY(1px);
+}
+
 /* Standard Buttons (Forms & Secondary Controls) */
 .btn-group {
   display: flex;
@@ -592,13 +617,22 @@ li {
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  line-height: 1.2;
+  line-height: 1.25;
   text-decoration: none;
   text-align: center;
   border-radius: var(--radius-sm);
   border: 1.5px solid transparent;
   cursor: pointer;
-  transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+  transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease, transform 0.12s ease;
+}
+
+.btn:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
 }
 
 @media (max-width: 26rem) {
@@ -613,9 +647,13 @@ li {
   color: var(--ink-on-dark);
 }
 
-.btn-primary:hover {
+.btn-primary:hover:not(:disabled) {
   background: var(--brand-primary);
   color: var(--ink-on-dark);
+}
+
+.btn-primary:active:not(:disabled) {
+  background: var(--brand-primary-hover);
 }
 
 .btn-secondary {
@@ -624,10 +662,14 @@ li {
   border-color: var(--border-strong);
 }
 
-.btn-secondary:hover {
+.btn-secondary:hover:not(:disabled) {
   background: var(--bg-tint);
   border-color: var(--brand-sky);
   color: var(--brand-primary);
+}
+
+.btn-secondary:active:not(:disabled) {
+  background: var(--bg-tint-strong);
 }
 
 .btn-subtle {
@@ -635,7 +677,7 @@ li {
   padding: 0.35rem 0.1rem;
   font-size: 0.78rem;
   font-weight: 800;
-  letter-spacing: 0.09em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   background: transparent;
   color: var(--ink-primary);
@@ -644,7 +686,7 @@ li {
   border-block-end: 2px solid var(--brand-sky);
 }
 
-.btn-subtle:hover {
+.btn-subtle:hover:not(:disabled) {
   color: var(--brand-primary);
   border-block-end-color: var(--brand-primary);
 }
@@ -877,19 +919,21 @@ li {
 /* ==========================================================================
    Clean Architectural Hairline Grids & Minimalist Cards
    ========================================================================== */
-.grid-2 {
-  display: grid;
-  gap: 1.25rem;
-}
-
-.grid-3 {
+.grid-2,
+.grid-3,
+.grid-4,
+.join-layout {
   display: grid;
   gap: 1.25rem;
 }
 
 .grid-4 {
-  display: grid;
   gap: 1.15rem;
+}
+
+.join-layout {
+  align-items: start;
+  gap: 2rem;
 }
 
 @media (min-width: 40rem) {
@@ -908,6 +952,10 @@ li {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 1.4rem;
   }
+  .join-layout {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    gap: 2rem;
+  }
 }
 
 @media (min-width: 70rem) {
@@ -915,6 +963,12 @@ li {
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 1.25rem;
   }
+}
+
+/* Prevent awkward 50% empty column when a section or filter has a single card */
+.grid-2:has(> :only-child),
+.team-grid-adaptive:has(> :only-child) {
+  grid-template-columns: minmax(0, 38rem);
 }
 
 .card {
@@ -939,6 +993,9 @@ li {
 .pathway-card .btn-subtle {
   margin-block-start: auto;
   align-self: flex-start;
+  justify-content: flex-start;
+  text-align: start;
+  line-height: 1.35;
 }
 
 .vision-card {
@@ -1000,7 +1057,7 @@ li {
   font-family: var(--font-display);
   font-size: 1.25rem;
   font-weight: 700;
-  color: var(--brand-sky);
+  color: var(--brand-primary);
   line-height: 1;
 }
 
@@ -1018,6 +1075,7 @@ li {
   color: var(--brand-primary);
   width: fit-content;
   max-inline-size: 100%;
+  line-height: 1.35;
 }
 
 .tag-accent {
@@ -1078,12 +1136,17 @@ li {
   border-radius: var(--radius-sm);
   cursor: pointer;
   white-space: nowrap;
-  transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+  transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease, transform 0.12s ease;
 }
 
 .filter-btn:hover {
   border-color: var(--brand-sky);
   color: var(--ink-primary);
+  background: var(--bg-tint);
+}
+
+.filter-btn:active {
+  transform: translateY(1px);
 }
 
 .filter-btn[aria-pressed="true"] {
@@ -1210,7 +1273,7 @@ li {
 }
 
 /* ==========================================================================
-   Responsive Roadmap Table (Container-Query Stacked Cards on Mobile)
+   Responsive Roadmap Table (Container-Query Stacked Cards on Tablet & Mobile)
    ========================================================================== */
 .table-wrap {
   overflow-x: auto;
@@ -1256,7 +1319,12 @@ li {
   text-align: start;
 }
 
-@container (width < 38.75rem) {
+.roadmap-timeline,
+.roadmap-table .tag {
+  white-space: nowrap;
+}
+
+@container (width < 46rem) {
   .table-wrap {
     background: transparent;
     border: 0;
@@ -1278,7 +1346,7 @@ li {
 
   .roadmap-table tbody {
     display: grid;
-    gap: 0.85rem;
+    gap: 0.9rem;
   }
 
   .roadmap-table tr {
@@ -1299,12 +1367,12 @@ li {
     padding: 0.65rem 1rem;
     border-block-end: 1px solid var(--border-subtle);
     display: grid;
-    gap: 0.2rem;
+    gap: 0.25rem;
   }
 
   .roadmap-table td:last-child {
     border-block-end: 0;
-    padding-block-end: 0.9rem;
+    padding-block-end: 0.95rem;
   }
 
   .roadmap-table td::before {
@@ -1329,6 +1397,15 @@ li {
   background: var(--bg-surface);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
+  transition: border-color 0.16s ease, background-color 0.16s ease;
+}
+
+.accordion details:hover {
+  border-color: var(--border-strong);
+}
+
+.accordion details[open] {
+  border-color: var(--border-strong);
 }
 
 .accordion summary {
@@ -1407,10 +1484,10 @@ li {
   gap: 1.15rem;
 }
 
-@container (inline-size >= 32rem) {
+@container (inline-size >= 34rem) {
   .form-grid-2 {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    align-items: end;
+    align-items: start;
   }
 }
 
@@ -1446,6 +1523,31 @@ li {
   min-block-size: max(2.85rem, var(--target-size));
   inline-size: 100%;
   max-inline-size: 100%;
+  transition: border-color 0.16s ease, background-color 0.16s ease;
+}
+
+.field select {
+  text-overflow: ellipsis;
+}
+
+.field input:hover:not(:disabled),
+.field select:hover:not(:disabled),
+.field textarea:hover:not(:disabled) {
+  border-color: var(--brand-sky);
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  background-color: var(--bg-surface);
+  border-color: var(--brand-primary);
+}
+
+.field input:disabled,
+.field select:disabled,
+.field textarea:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
 }
 
 .field textarea {
@@ -1539,11 +1641,17 @@ dialog::backdrop {
   line-height: 1;
   cursor: pointer;
   flex-shrink: 0;
+  transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease, transform 0.12s ease;
 }
 
 .dialog-close:hover {
   border-color: var(--brand-sky);
   color: var(--brand-primary);
+  background: var(--bg-tint-strong);
+}
+
+.dialog-close:active {
+  transform: translateY(1px);
 }
 
 .dialog-body {
@@ -1607,6 +1715,14 @@ dialog::backdrop {
   }
 }
 
+.footer-heading {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--ink-primary);
+}
+
 .footer-links {
   list-style: none;
   margin: 0.55rem 0 0;
@@ -1622,11 +1738,17 @@ dialog::backdrop {
   text-decoration: none;
   color: var(--ink-secondary);
   font-size: 0.88rem;
+  transition: color 0.15s ease;
 }
 
 .footer-links a:hover {
   color: var(--brand-primary);
   text-decoration: underline;
+}
+
+.footer-links a[aria-current="page"] {
+  color: var(--brand-primary);
+  font-weight: 600;
 }
 
 .footer-bottom {

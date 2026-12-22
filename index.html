@@ -17,7 +17,7 @@
     href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
     rel="stylesheet"
   >
-  <link rel="stylesheet" href="./styles.css?v=nk3">
+  <link rel="stylesheet" href="./styles.css?v=nk5">
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -111,7 +111,7 @@
             <!-- Monumental Display Typography + Architectural Public Health Cross & Sinus ECG Pulse -->
             <div class="hero-nk-headline-wrap">
               <h1 class="hero-nk-title" id="home-heading">
-                All for<br>health<span class="hero-nk-dot">.</span>
+                All for<br>health<span class="hero-nk-dot" aria-hidden="true">.</span>
               </h1>
 
               <!-- Bespoke Sky-Blue Architectural Public Health Emblem (Medical Cross + Community Rings + Sinus ECG Pulse) -->
@@ -272,7 +272,7 @@
           <span class="eyebrow">Our Mission</span>
           <h2>
             To mobilise youth, students, professionals, and communities towards a comprehensive public health perspective
-            through education, exposure, research, collaboration, and collective action<span class="hero-nk-dot">.</span>
+            through education, exposure, research, collaboration, and collective action<span class="hero-nk-dot" aria-hidden="true">.</span>
           </h2>
           <div class="btn-group" style="margin-block-start: 0.5rem;">
             <a class="action-underline" href="#vision" data-route="vision">Read full mandate &amp; principles &rarr;</a>
@@ -289,7 +289,7 @@
       <div class="page-banner">
         <div class="container">
           <span class="eyebrow">About &amp; Mandate</span>
-          <h1 id="vision-heading">Why population-level public health demands collective stewardship<span class="hero-nk-dot">.</span></h1>
+          <h1 id="vision-heading">Why population-level public health demands collective stewardship<span class="hero-nk-dot" aria-hidden="true">.</span></h1>
           <p class="lead">
             Health is everyone's concern, and ensuring a healthy society is everyone's responsibility. Emerging
             infections, non-communicable diseases, mental health challenges, climate change, and health inequalities
@@ -349,7 +349,7 @@
       <div class="page-banner">
         <div class="container">
           <span class="eyebrow">Programmes &amp; Activities</span>
-          <h1 id="programmes-heading">Six programme pillars powered by three functional wings<span class="hero-nk-dot">.</span></h1>
+          <h1 id="programmes-heading">Six programme pillars powered by three functional wings<span class="hero-nk-dot" aria-hidden="true">.</span></h1>
           <p class="lead">
             From school health clubs and grassroots campaigns to epidemiology training and student research cohorts,
             every programme pairs scientific rigor with community participation.
@@ -387,7 +387,7 @@
       <div class="page-banner">
         <div class="container">
           <span class="eyebrow">Thematic Priorities</span>
-          <h1 id="themes-heading">Nine priority public health domains<span class="hero-nk-dot">.</span></h1>
+          <h1 id="themes-heading">Nine priority public health domains<span class="hero-nk-dot" aria-hidden="true">.</span></h1>
           <p class="lead">
             Our thematic scope reflects the evolving epidemiological profile of Kerala and India—addressing emerging
             infections, chronic disease, mental health, social determinants, and digital health systems. Priorities
@@ -411,7 +411,7 @@
       <div class="page-banner">
         <div class="container">
           <span class="eyebrow">People &amp; Stewardship</span>
-          <h1 id="team-heading">The Team behind PH-Collective<span class="hero-nk-dot">.</span></h1>
+          <h1 id="team-heading">The Team behind PH-Collective<span class="hero-nk-dot" aria-hidden="true">.</span></h1>
           <p class="lead">
             Uniting Community Medicine resident doctors, public health activists, regional leads, and undergraduate
             coordinators across Kerala. Illustrated avatars are shown where official portraits are still being compiled.
@@ -438,7 +438,7 @@
               <h2>Regional &amp; Student Coordination</h2>
               <span class="team-group-note">Expanding institutional &amp; campus networks across Kerala</span>
             </div>
-            <div class="grid-2" id="team-coordination"></div>
+            <div class="grid-2 team-grid-adaptive" id="team-coordination"></div>
           </div>
 
           <!-- Proposed Patrons -->
@@ -484,7 +484,7 @@
       <div class="page-banner">
         <div class="container">
           <span class="eyebrow">Execution &amp; Accountability</span>
-          <h1 id="governance-heading">Implementation Roadmap, Monitoring &amp; Funding Transparency<span class="hero-nk-dot">.</span></h1>
+          <h1 id="governance-heading">Implementation Roadmap, Monitoring &amp; Funding Transparency<span class="hero-nk-dot" aria-hidden="true">.</span></h1>
           <p class="lead">
             Institutional trust is earned through phased milestones, verifiable monitoring indicators, regulatory
             compliance, and open financial accounting.
@@ -553,7 +553,7 @@
       <div class="page-banner">
         <div class="container">
           <span class="eyebrow">Open Membership</span>
-          <h1 id="join-heading">Join PH-Collective<span class="hero-nk-dot">.</span></h1>
+          <h1 id="join-heading">Join PH-Collective<span class="hero-nk-dot" aria-hidden="true">.</span></h1>
           <p class="lead">
             Membership is open to every individual and institution committed to public health across seven distinct
             categories. Submit an expression of interest below to connect with our Founding Team.
@@ -562,7 +562,7 @@
       </div>
 
       <div class="section">
-        <div class="container grid-2" style="align-items: start;">
+        <div class="container join-layout">
           <div>
             <h2 style="margin-block-end: 1rem;">Seven Membership Categories</h2>
             <div style="display: grid; gap: 0.85rem;" id="membership-list"></div>
@@ -653,7 +653,7 @@
                     <label for="member-wing">Preferred Functional Wing</label>
                     <span id="wing-hint" class="field-hint">Optional — helps us route your onboarding.</span>
                     <select id="member-wing" name="wing" aria-describedby="wing-hint">
-                      <option value="Open to any wing">Open to any functional wing</option>
+                      <option value="Open to any wing">Any functional wing (open)</option>
                       <option value="Public Health Education & Community Engagement">Public Health Education &amp; Community Engagement</option>
                       <option value="Research & Academic Collaboration">Research &amp; Academic Collaboration</option>
                       <option value="Digital Public Health & Communication">Digital Public Health &amp; Communication</option>
@@ -699,7 +699,7 @@
     <div class="dialog-header">
       <div>
         <span class="tag" id="member-dialog-group"></span>
-        <h1 class="dialog-title" id="member-dialog-title" style="margin-block-start: 0.45rem;"></h1>
+        <h2 class="dialog-title" id="member-dialog-title" style="margin-block-start: 0.45rem;"></h2>
       </div>
       <form method="dialog">
         <button class="dialog-close" value="close" aria-label="Close profile dialog" autofocus>&times;</button>
@@ -724,7 +724,7 @@
         </div>
 
         <div>
-          <h3 style="font-size: 0.82rem; letter-spacing: 0.09em; text-transform: uppercase;">Navigate</h3>
+          <h3 class="footer-heading">Navigate</h3>
           <ul class="footer-links">
             <li><a href="#home" data-route="home">Overview</a></li>
             <li><a href="#vision" data-route="vision">Vision &amp; Mandate</a></li>
@@ -734,7 +734,7 @@
         </div>
 
         <div>
-          <h3 style="font-size: 0.82rem; letter-spacing: 0.09em; text-transform: uppercase;">People &amp; Governance</h3>
+          <h3 class="footer-heading">People &amp; Governance</h3>
           <ul class="footer-links">
             <li><a href="#team" data-route="team">The Team</a></li>
             <li><a href="#governance" data-route="governance">Implementation Roadmap &amp; M&amp;E</a></li>
@@ -750,6 +750,6 @@
     </div>
   </footer>
 
-  <script type="module" src="./app.js?v=nk4"></script>
+  <script type="module" src="./app.js?v=nk5"></script>
 </body>
 </html>

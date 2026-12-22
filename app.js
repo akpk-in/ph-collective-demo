@@ -14,7 +14,7 @@ import {
   FUNDING_STREAMS,
   MEMBERSHIP_CATEGORIES,
   LONG_TERM_ASPIRATIONS
-} from "./data.js?v=nk4";
+} from "./data.js?v=nk5";
 
 /* ==========================================================================
    1. Custom Editorial SVG Avatar Renderer (with automatic photoUrl upgrade)
@@ -86,7 +86,7 @@ function renderAvatarMarkup(member, large = false) {
   if (member.photoUrl) {
     return `
       <div class="${frameClass}">
-        <img src="${escapeHtml(member.photoUrl)}" alt="Portrait of ${escapeHtml(member.name)}" loading="lazy" />
+        <img src="${escapeHtml(member.photoUrl)}" alt="Portrait of ${escapeHtml(member.name)}" width="120" height="120" loading="lazy" decoding="async" />
       </div>
     `;
   }
@@ -272,6 +272,13 @@ function renderProgrammesPage() {
     `
   ).join("");
 
+  const wingFilterLabels = {
+    "All": `All Programmes (${PROGRAMMES.length})`,
+    "Public Health Education & Community Engagement": `Education & Community (${PROGRAMMES.filter((p) => p.wing === "Public Health Education & Community Engagement").length})`,
+    "Research & Academic Collaboration": `Research & Academic (${PROGRAMMES.filter((p) => p.wing === "Research & Academic Collaboration").length})`,
+    "Digital Public Health & Communication": `Digital & Communication (${PROGRAMMES.filter((p) => p.wing === "Digital Public Health & Communication").length})`
+  };
+
   const wings = ["All", ...FUNCTIONAL_WINGS.map((w) => w.name)];
   const filterBar = document.getElementById("programme-filters");
   filterBar.innerHTML = wings
@@ -283,7 +290,7 @@ function renderProgrammesPage() {
         data-wing-filter="${escapeHtml(wing)}"
         aria-pressed="${wing === activeProgrammeWing ? "true" : "false"}"
       >
-        ${escapeHtml(wing === "All" ? "All Programmes (6)" : wing)}
+        ${escapeHtml(wingFilterLabels[wing] || wing)}
       </button>
     `
     )
@@ -326,7 +333,7 @@ function renderThemesPage() {
         data-theme-filter="${escapeHtml(c)}"
         aria-pressed="${c === activeThemeCluster ? "true" : "false"}"
       >
-        ${escapeHtml(c === "All" ? "All 9 Thematic Areas" : c)}
+        ${escapeHtml(c === "All" ? `All ${THEMATIC_AREAS.length} Thematic Areas` : c)}
       </button>
     `
     )
@@ -486,7 +493,7 @@ function renderGovernancePage() {
     (r) => `
       <tr>
         <th scope="row" class="roadmap-phase">${escapeHtml(r.phase)}</th>
-        <td data-label="Timeline" style="font-weight: 600;">${escapeHtml(r.timeline)}</td>
+        <td data-label="Timeline" class="roadmap-timeline" style="font-weight: 600;">${escapeHtml(r.timeline)}</td>
         <td data-label="Status"><span class="tag ${r.status === "Current Phase" ? "tag-accent" : "tag-neutral"}">${escapeHtml(r.status)}</span></td>
         <td data-label="Key Milestones" style="color: var(--ink-secondary);">${escapeHtml(r.milestones)}</td>
       </tr>
@@ -521,21 +528,33 @@ function renderJoinPage() {
   ).join("");
 
   const select = document.getElementById("member-category");
-  MEMBERSHIP_CATEGORIES.forEach((cat) => {
-    const opt = document.createElement("option");
-    opt.value = cat.name;
-    opt.textContent = cat.name;
-    select.appendChild(opt);
-  });
+  if (select.options.length <= 1) {
+    MEMBERSHIP_CATEGORIES.forEach((cat) => {
+      const opt = document.createElement("option");
+      opt.value = cat.name;
+      opt.textContent = cat.name;
+      select.appendChild(opt);
+    });
+  }
 }
 
 /* ==========================================================================
-   5. Client-Side View Router (Single Active H1, Cross-Browser Safe Scroll)
+   5. Client-Side View Router (Single Active H1, Dynamic Title, Safe Scroll)
    ========================================================================== */
 const VALID_ROUTES = ["home", "vision", "programmes", "themes", "team", "governance", "join"];
+const ROUTE_TITLES = {
+  home: `${SITE_CONFIG.name} — A Youth-Led Public Health Collective | Kerala`,
+  vision: `Vision & Mandate — ${SITE_CONFIG.name}`,
+  programmes: `Programmes & Flagships — ${SITE_CONFIG.name}`,
+  themes: `Thematic Areas — ${SITE_CONFIG.name}`,
+  team: `The Team — ${SITE_CONFIG.name}`,
+  governance: `Implementation Roadmap & M&E — ${SITE_CONFIG.name}`,
+  join: `Join ${SITE_CONFIG.name} — Open Membership`
+};
 
 function navigateTo(route, options = { updateHash: true, focusMain: false }) {
   const target = VALID_ROUTES.includes(route) ? route : "home";
+  document.title = ROUTE_TITLES[target] || ROUTE_TITLES.home;
 
   document.querySelectorAll(".view-panel").forEach((panel) => {
     const isMatch = panel.getAttribute("data-view") === target;
@@ -543,7 +562,7 @@ function navigateTo(route, options = { updateHash: true, focusMain: false }) {
     panel.classList.toggle("is-active", isMatch);
   });
 
-  document.querySelectorAll("#site-menu a[data-route]").forEach((link) => {
+  document.querySelectorAll("#site-menu a[data-route], .footer-links a[data-route]").forEach((link) => {
     if (link.getAttribute("data-route") === target) {
       link.setAttribute("aria-current", "page");
     } else {
@@ -751,8 +770,11 @@ function initAccessibleForm() {
 
   const syncAria = (el, announce = false) => {
     if (!el.matches?.("input, select, textarea")) return;
+    if (el.validity.valid) {
+      el.classList.remove("user-invalid-fallback");
+    }
     const invalid = supportsUserInvalid
-      ? el.matches(":user-invalid")
+      ? el.matches(":user-invalid") || (el.classList.contains("user-invalid-fallback") && !el.validity.valid)
       : el.classList.contains("user-invalid-fallback");
 
     if (invalid) {
@@ -819,9 +841,8 @@ function initAccessibleForm() {
   form.addEventListener(
     "invalid",
     (e) => {
-      if (!supportsUserInvalid) {
-        e.target.classList.add("user-invalid-fallback");
-      }
+      e.preventDefault();
+      e.target.classList.add("user-invalid-fallback");
       announced.add(e.target);
       syncAria(e.target);
     },
@@ -842,11 +863,20 @@ function initAccessibleForm() {
   form.addEventListener("submit", (e) => {
     e.preventDefault();
     if (!form.checkValidity()) {
-      const firstInvalid = form.querySelector(":invalid");
+      const invalidFields = [...form.querySelectorAll("input, select, textarea")].filter(
+        (el) => !el.validity.valid
+      );
+      invalidFields.forEach((el) => {
+        el.classList.add("user-invalid-fallback");
+        el.setAttribute("aria-invalid", "true");
+        linkError(el, true);
+        flagged.add(el);
+      });
+      const firstInvalid = invalidFields[0];
       if (firstInvalid) {
+        announceError(firstInvalid);
         firstInvalid.focus();
       }
-      form.reportValidity();
       return;
     }
 
@@ -855,7 +885,7 @@ function initAccessibleForm() {
     const category = fd.get("category");
     const wing = fd.get("wing");
 
-    successDetail.textContent = `Thank you, ${name}. Your expression of interest as a ${category} (${wing}) has been validated locally. Connect a backend form endpoint or Google Cloud Firestore when ready to accept live submissions.`;
+    successDetail.textContent = `Thank you, ${name}. Your expression of interest under the ${category} pathway (${wing}) has been validated locally. Connect a backend form endpoint or Google Cloud Firestore when ready to accept live submissions.`;
     form.reset();
     successBox.hidden = false;
     successBox.focus();
@@ -907,10 +937,12 @@ function bindEvents() {
     }
   });
 
-  window.addEventListener("hashchange", () => {
+  const syncRouteFromHash = () => {
     const route = window.location.hash.replace("#", "") || "home";
     navigateTo(route, { updateHash: false, focusMain: false });
-  });
+  };
+  window.addEventListener("hashchange", syncRouteFromHash);
+  window.addEventListener("popstate", syncRouteFromHash);
 }
 
 function initHeroMotion() {
