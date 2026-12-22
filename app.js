@@ -19,22 +19,42 @@ import {
 /* ==========================================================================
    1. Custom Editorial SVG Avatar Renderer (with automatic photoUrl upgrade)
    ========================================================================== */
-function renderHairPath(style, color) {
+function renderBackHair(style, color) {
   switch (style) {
     case "bun":
       return `
-        <circle cx="60" cy="21" r="10" fill="${color}" />
-        <path d="M36 48c0-15 10-25 24-25s24 10 24 25c-4-9-12-14-24-14s-20 5-24 14z" fill="${color}" />
-        <path d="M37 46c-2 8-1 14 2 18l3-7c-1-4-1-8 0-11zM83 46c2 8 1 14-2 18l-3-7c1-4 1-8 0-11z" fill="${color}" />
+        <circle cx="60" cy="20" r="10" fill="${color}" />
+        <path d="M34 48c0-16 11-26 26-26s26 10 26 26c1 10-1 20-5 26H39c-4-6-6-16-5-26z" fill="${color}" />
       `;
     case "low-bun":
       return `
-        <ellipse cx="60" cy="68" rx="19" ry="10" fill="${color}" />
-        <path d="M36 48c0-15 10-24 24-24s24 9 24 24c-5-8-14-12-24-12s-19 4-24 12z" fill="${color}" />
+        <ellipse cx="60" cy="76" rx="23" ry="12" fill="${color}" />
+        <path d="M31 50c0-18 12-28 29-28s29 10 29 28c1 14-2 27-7 34H38c-5-7-8-20-7-34z" fill="${color}" />
       `;
     case "shoulder":
       return `
-        <path d="M34 50c0-17 11-27 26-27s26 10 26 27c0 12-3 22-7 27H41c-4-5-7-15-7-27z" fill="${color}" />
+        <path d="M30 50c0-18 12-28 30-28s30 10 30 28c2 17-2 31-8 39H38c-6-8-10-22-8-39z" fill="${color}" />
+      `;
+    default:
+      return "";
+  }
+}
+
+function renderFrontHair(style, color) {
+  switch (style) {
+    case "bun":
+      return `
+        <path d="M38 48c0-14 9-23 22-23s22 9 22 23c-5-9-13-13-22-13s-17 4-22 13z" fill="${color}" />
+      `;
+    case "low-bun":
+      return `
+        <path d="M37 49c0-15 10-24 23-24s23 9 23 24c-3-8-9-13-18-15-9 3-17 6-28 15z" fill="${color}" />
+        <path d="M38 47c-1 6 0 11 2 15l2.5-6c-.5-3-.5-6 0-9zM82 47c1 6 0 11-2 15l-2.5-6c.5-3 .5-6 0-9z" fill="${color}" />
+      `;
+    case "shoulder":
+      return `
+        <path d="M36 49c0-15 10-24 24-24s24 9 24 24c-5-9-13-14-24-14s-19 5-24 14z" fill="${color}" />
+        <path d="M37 46c-1 8 0 15 3 21l2.5-8c-.5-4-.5-8 0-13zM83 46c1 8 0 15-3 21l-2.5-8c.5-4 .5-8 0-13z" fill="${color}" />
       `;
     case "short-wave":
       return `
@@ -72,6 +92,7 @@ function renderAvatarMarkup(member, large = false) {
   }
 
   const a = member.avatar;
+  const isFemale = a.hairStyle === "bun" || a.hairStyle === "low-bun" || a.hairStyle === "shoulder";
   const collarMarkup =
     a.collar === "coat"
       ? `
@@ -98,39 +119,44 @@ function renderAvatarMarkup(member, large = false) {
 
   const glassesMarkup = a.glasses
     ? `
-      <g stroke="#243030" stroke-width="1.8" fill="none">
-        <rect x="44" y="48" width="13" height="9" rx="3.5" />
-        <rect x="63" y="48" width="13" height="9" rx="3.5" />
+      <g stroke="#243030" stroke-width="1.7" fill="none">
+        <rect x="44" y="48" width="13" height="9" rx="${isFemale ? "4.5" : "3.5"}" />
+        <rect x="63" y="48" width="13" height="9" rx="${isFemale ? "4.5" : "3.5"}" />
         <line x1="57" y1="52" x2="63" y2="52" />
       </g>
     `
     : "";
 
-  const shoulderBackHair =
-    a.hairStyle === "shoulder"
-      ? `<path d="M35 52c-2 14-1 26 4 33h42c5-7 6-19 4-33z" fill="${a.hair}" />`
-      : "";
+  const femaleDetails = isFemale
+    ? `
+      <!-- Subtle stud earrings & bindi -->
+      <circle cx="40" cy="58.5" r="2.1" fill="#E6B85C" />
+      <circle cx="80" cy="58.5" r="2.1" fill="#E6B85C" />
+      <circle cx="60" cy="44" r="1.4" fill="#8E2424" />
+    `
+    : "";
 
   return `
     <div class="${frameClass}" style="border-color: ${a.ring}33;">
       <svg viewBox="0 0 120 120" role="img" aria-label="Illustrated avatar for ${escapeHtml(member.name)} (photograph to be added)">
         <rect width="120" height="120" fill="${a.bg}" />
         <circle cx="60" cy="60" r="54" fill="none" stroke="${a.ring}" stroke-opacity="0.16" stroke-width="2" />
-        ${shoulderBackHair}
+        ${renderBackHair(a.hairStyle, a.hair)}
         ${collarMarkup}
         <!-- Neck -->
-        <rect x="52" y="70" width="16" height="16" rx="7" fill="${a.skin}" />
+        <rect x="52.5" y="70" width="15" height="16" rx="7" fill="${a.skin}" />
         <!-- Face -->
-        <ellipse cx="60" cy="53" rx="20" ry="23" fill="${a.skin}" />
+        <ellipse cx="60" cy="53" rx="${isFemale ? "19" : "20"}" ry="${isFemale ? "22" : "23"}" fill="${a.skin}" />
         <!-- Ears -->
-        <circle cx="40" cy="54" r="4" fill="${a.skin}" />
-        <circle cx="80" cy="54" r="4" fill="${a.skin}" />
-        <!-- Hair -->
-        ${renderHairPath(a.hairStyle, a.hair)}
+        <circle cx="40.5" cy="54" r="3.8" fill="${a.skin}" />
+        <circle cx="79.5" cy="54" r="3.8" fill="${a.skin}" />
+        ${femaleDetails}
+        <!-- Front Hair -->
+        ${renderFrontHair(a.hairStyle, a.hair)}
         <!-- Eyes & Warm Expression -->
-        <circle cx="51" cy="52.5" r="2.1" fill="#1F2424" />
-        <circle cx="69" cy="52.5" r="2.1" fill="#1F2424" />
-        <path d="M53 63.5c4 3.2 10 3.2 14 0" fill="none" stroke="#5A3727" stroke-width="2" stroke-linecap="round" />
+        <circle cx="51.5" cy="52.5" r="2.1" fill="#1F2424" />
+        <circle cx="68.5" cy="52.5" r="2.1" fill="#1F2424" />
+        <path d="M53.5 63.5c3.5 3 9.5 3 13 0" fill="none" stroke="${isFemale ? "#7A3A3A" : "#5A3727"}" stroke-width="2" stroke-linecap="round" />
         ${glassesMarkup}
         ${stethoscopeMarkup}
       </svg>
