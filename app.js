@@ -14,7 +14,7 @@ import {
   FUNDING_STREAMS,
   MEMBERSHIP_CATEGORIES,
   LONG_TERM_ASPIRATIONS
-} from "./data.js?v=team3";
+} from "./data.js?v=nk1";
 
 /* ==========================================================================
    1. Custom Editorial SVG Avatar Renderer (with automatic photoUrl upgrade)
@@ -909,6 +909,29 @@ function bindEvents() {
   });
 }
 
+function initHeroMotion() {
+  const stage = document.getElementById("hero-stage");
+  const slash = document.getElementById("hero-slash");
+  if (!stage || !slash) return;
+  if (
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+    !window.matchMedia("(hover: hover)").matches
+  ) {
+    return;
+  }
+
+  stage.addEventListener("pointermove", (e) => {
+    const rect = stage.getBoundingClientRect();
+    const rx = (e.clientX - rect.left) / rect.width - 0.5;
+    const ry = (e.clientY - rect.top) / rect.height - 0.5;
+    slash.style.transform = `translate(calc(-48% + ${rx * 18}px), calc(-48% + ${ry * 12}px)) rotate(${rx * 2.5}deg)`;
+  });
+
+  stage.addEventListener("pointerleave", () => {
+    slash.style.transform = "translate(-48%, -48%)";
+  });
+}
+
 function init() {
   hydrateBrandName();
   renderHome();
@@ -921,6 +944,7 @@ function init() {
   initResponsiveNavbar();
   initDialogs();
   initAccessibleForm();
+  initHeroMotion();
   bindEvents();
 
   const initialRoute = window.location.hash.replace("#", "") || "home";
