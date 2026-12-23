@@ -13,7 +13,7 @@ import {
   FUNDING_STREAMS,
   MEMBERSHIP_CATEGORIES,
   LONG_TERM_ASPIRATIONS
-} from "./data.js?v=nk8";
+} from "./data.js?v=nk10";
 
 function announceFilterStatus(message) {
   const el = document.getElementById("filter-announcer");
@@ -1077,7 +1077,7 @@ function initAccessibleForm() {
       const wing = String(fd.get("wing") || "").trim();
       const note = String(fd.get("note") || "").trim();
       const recipient = SITE_CONFIG.contactEmail || "";
-      const refCode = `PHC-${new Date().getFullYear()}-${String(Math.floor(1000 + Math.random() * 9000))}`;
+      const refCode = `KPHC-${new Date().getFullYear()}-${String(Math.floor(1000 + Math.random() * 9000))}`;
 
       lastJoinSummary = [
         `${SITE_CONFIG.name} — Expression of Interest (${refCode})`,
@@ -1162,7 +1162,7 @@ function initAccessibleForm() {
       const topic = String(fd.get("topic") || "").trim();
       const message = String(fd.get("message") || "").trim();
       const recipient = SITE_CONFIG.contactEmail || "";
-      const refCode = `PHC-MSG-${String(Math.floor(1000 + Math.random() * 9000))}`;
+      const refCode = `KPHC-MSG-${String(Math.floor(1000 + Math.random() * 9000))}`;
 
       lastContactSummary = [
         `${SITE_CONFIG.name} — General Inquiry (${refCode})`,
@@ -1200,7 +1200,7 @@ function initAccessibleForm() {
       const refEl = document.getElementById("contact-success-ref");
       if (result.ok) {
         if (refEl) refEl.textContent = `Sent · ${refCode}`;
-        if (contactTitle) contactTitle.textContent = "Message Sent to PH-Collective";
+        if (contactTitle) contactTitle.textContent = `Message Sent to ${SITE_CONFIG.name}`;
         contactDetail.textContent = `Thank you, ${name}. Your "${topic}" inquiry has been delivered to our Founding Team. We typically respond within 2–5 working days.`;
       } else {
         if (refEl) refEl.textContent = `Reference · ${refCode}`;

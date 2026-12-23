@@ -1,5 +1,5 @@
 /**
- * PH-Collective — Centralized Content & Team Configuration
+ * Kerala Public Health Collective — Centralized Content & Team Configuration
  *
  * Designed for Lean UX iteration:
  * 1. Change SITE_CONFIG.name once here to rebrand the entire site later.
@@ -9,7 +9,7 @@
  */
 
 export const SITE_CONFIG = {
-  name: "PH-Collective",
+  name: "Kerala Public Health Collective",
   nameNote: "Kerala, India",
   descriptor: "A Youth-Led Public Health Collective",
   tagline: "All for Health: Building Perspectives. Mobilising People. Creating Healthier Societies.",
@@ -312,7 +312,7 @@ export const TEAM_MEMBERS = [
     affiliation: "Government Medical College, Thiruvananthapuram",
     statusTag: "Founding Leadership",
     domains: ["Community Medicine", "Public Health Research", "Student Mentorship"],
-    bio: "Co-founder of PH-Collective and Resident Doctor in the Department of Community Medicine at Government Medical College, Thiruvananthapuram. Focuses on bridging academic medical training with real-world public health research and student-led community engagement.",
+    bio: "Co-founder of Kerala Public Health Collective and Resident Doctor in the Department of Community Medicine at Government Medical College, Thiruvananthapuram. Focuses on bridging academic medical training with real-world public health research and student-led community engagement.",
     photoUrl: "./photos/karthika.jpg",
     avatar: {
       bg: "#E0F2FE",
@@ -337,7 +337,7 @@ export const TEAM_MEMBERS = [
     affiliation: "K. Karunakaran Memorial Government Medical College, Thiruvananthapuram",
     statusTag: "Founding Leadership",
     domains: ["Community Medicine", "Epidemiology", "Academic Research"],
-    bio: "Co-founder of PH-Collective holding an MBBS and MD, currently serving as Senior Resident at K. Karunakaran Memorial Government Medical College, Thiruvananthapuram. Brings postgraduate public health research rigor to student mentoring, workshops, and epidemiological collaborations.",
+    bio: "Co-founder of Kerala Public Health Collective holding an MBBS and MD, currently serving as Senior Resident at K. Karunakaran Memorial Government Medical College, Thiruvananthapuram. Brings postgraduate public health research rigor to student mentoring, workshops, and epidemiological collaborations.",
     photoUrl: null,
     avatar: {
       bg: "#DBEAFE",
@@ -362,7 +362,7 @@ export const TEAM_MEMBERS = [
     affiliation: "Kerala Public Health Network",
     statusTag: "Founding Leadership",
     domains: ["Public Health Advocacy", "Community Mobilisation", "Health Literacy"],
-    bio: "Co-founder of PH-Collective, MBBS graduate, and Public Health Activist committed to community participation, preventive health literacy, and grassroots youth mobilisation across Kerala.",
+    bio: "Co-founder of Kerala Public Health Collective, MBBS graduate, and Public Health Activist committed to community participation, preventive health literacy, and grassroots youth mobilisation across Kerala.",
     photoUrl: null,
     avatar: {
       bg: "#E0F2FE",
@@ -416,7 +416,7 @@ export const TEAM_MEMBERS = [
     affiliation: "Patronage confirmation in progress · Phase 1",
     statusTag: "Proposed Patron",
     domains: ["Public Health Stewardship", "Advisory Guidance"],
-    bio: "Proposed Patron of PH-Collective. Listed transparently as proposed during our Phase 1 (0–3 months) governance and advisory board establishment.",
+    bio: "Proposed Patron of Kerala Public Health Collective. Listed transparently as proposed during our Phase 1 (0–3 months) governance and advisory board establishment.",
     photoUrl: null,
     avatar: {
       bg: "#EBF2F9",
@@ -441,7 +441,7 @@ export const TEAM_MEMBERS = [
     affiliation: "Patronage confirmation in progress · Phase 1",
     statusTag: "Proposed Patron",
     domains: ["Community Medicine", "Institutional Mentorship"],
-    bio: "Proposed Patron of PH-Collective. Listed transparently as proposed during our Phase 1 (0–3 months) governance and advisory board establishment.",
+    bio: "Proposed Patron of Kerala Public Health Collective. Listed transparently as proposed during our Phase 1 (0–3 months) governance and advisory board establishment.",
     photoUrl: null,
     avatar: {
       bg: "#E8F1F8",
@@ -466,7 +466,7 @@ export const TEAM_MEMBERS = [
     affiliation: "Patronage confirmation in progress · Phase 1",
     statusTag: "Proposed Patron",
     domains: ["Health Systems", "Epidemiology & Mentorship"],
-    bio: "Proposed Patron of PH-Collective. Listed transparently as proposed during our Phase 1 (0–3 months) governance and advisory board establishment.",
+    bio: "Proposed Patron of Kerala Public Health Collective. Listed transparently as proposed during our Phase 1 (0–3 months) governance and advisory board establishment.",
     photoUrl: null,
     avatar: {
       bg: "#ECF3FA",

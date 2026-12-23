@@ -1,6 +1,6 @@
-# PH-Collective Website
+# Kerala Public Health Collective Website
 
-A clean, accessible, deploy-ready Vanilla HTML/CSS/JS website for **PH-Collective** (working name), built from `ph_collective_refined.docx`.
+A clean, accessible, deploy-ready Vanilla HTML/CSS/JS website for **Kerala Public Health Collective**, built from `ph_collective_refined.docx`.
 
 ## Easy Customisation (Lean UX Architecture)
 

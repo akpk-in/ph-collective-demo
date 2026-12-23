@@ -1,5 +1,5 @@
 /* ==========================================================================
-   PH-Collective — Minimalist Architectural Public Health Design System
+   Kerala Public Health Collective — Minimalist Architectural Public Health Design System
    Inspired by gallery-white editorial minimalism with crisp Light Blue accents
    Mobile (Android / iOS), Tablet (iPad / Android), & Cross-Browser Fine-Tuned
    Vanilla CSS · WCAG AA+ · Modern Web Guidance Compliant
@@ -207,11 +207,11 @@ main[tabindex="-1"]:focus:not(:focus-visible) {
   transition: none !important;
 }
 
-/* Iconic Slash Wordmark: /ph collective */
+/* Iconic Slash Wordmark: / Kerala Public Health Collective */
 .site-brand {
   display: inline-flex;
   align-items: center;
-  gap: 0.18rem;
+  gap: 0.25rem;
   text-decoration: none;
   color: var(--ink-primary);
   min-block-size: var(--target-size);
@@ -220,33 +220,50 @@ main[tabindex="-1"]:focus:not(:focus-visible) {
 .brand-slash {
   font-family: var(--font-display);
   font-weight: 800;
-  font-size: 1.55rem;
+  font-size: 1.4rem;
   color: var(--brand-sky);
   line-height: 1;
   margin-inline-end: 0.05rem;
 }
 
+.brand-text {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.3rem;
+}
+
 .brand-word {
   font-family: var(--font-display);
   font-weight: 800;
-  font-size: 1.45rem;
-  letter-spacing: -0.04em;
+  font-size: 1.12rem;
+  letter-spacing: -0.03em;
   color: var(--ink-primary);
-  line-height: 1;
+  line-height: 1.05;
 }
 
 .brand-suffix {
   font-family: var(--font-display);
-  font-weight: 500;
-  font-size: 1.02rem;
-  letter-spacing: -0.02em;
+  font-weight: 600;
+  font-size: 0.92rem;
+  letter-spacing: -0.015em;
   color: var(--ink-muted);
-  margin-inline-start: 0.25rem;
+  line-height: 1.1;
 }
 
-@media (max-width: 24rem) {
+@media (max-width: 32rem) {
+  .brand-text {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.05rem;
+  }
+
+  .brand-word {
+    font-size: 1.02rem;
+  }
+
   .brand-suffix {
-    display: none;
+    font-size: 0.72rem;
+    letter-spacing: 0.01em;
   }
 }
 
@@ -384,7 +401,7 @@ main[tabindex="-1"]:focus:not(:focus-visible) {
 }
 
 .site-header.is-wide .site-brand {
-  min-inline-size: 9.25rem;
+  min-inline-size: auto;
 }
 
 .site-header.is-wide .site-nav {
@@ -398,7 +415,7 @@ main[tabindex="-1"]:focus:not(:focus-visible) {
   align-items: center;
   justify-content: center;
   flex: 1 0 auto;
-  gap: 0.35rem;
+  gap: 0.3rem;
   inline-size: auto;
   max-inline-size: none;
   block-size: auto;
@@ -421,7 +438,7 @@ main[tabindex="-1"]:focus:not(:focus-visible) {
 
 .site-header.is-wide .site-menu li:last-child {
   margin-inline-start: auto;
-  min-inline-size: 9.25rem;
+  min-inline-size: 5.5rem;
   display: flex;
   justify-content: flex-end;
 }
