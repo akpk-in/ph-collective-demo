@@ -390,7 +390,7 @@ export const TEAM_MEMBERS = [
     statusTag: "Central Zone",
     domains: ["Regional Coordination", "Community Medicine", "Campus Outreach"],
     bio: "Regional Coordinator for the Central Zone of Kerala and Resident Doctor in the Department of Community Medicine at Amrita Institute of Medical Sciences, Kochi. Coordinates institutional outreach, student networks, and regional field initiatives across Central Kerala.",
-    photoUrl: null,
+    photoUrl: "./photos/meera.jpg",
     avatar: {
       bg: "#DDF3FD",
       ring: "#0369A1",
