@@ -363,7 +363,7 @@ export const TEAM_MEMBERS = [
     statusTag: "Founding Leadership",
     domains: ["Public Health Advocacy", "Community Mobilisation", "Health Literacy"],
     bio: "Co-founder of Kerala Public Health Collective, MBBS graduate, General Practitioner, and Public Health Activist committed to community participation, preventive health literacy, and grassroots youth mobilisation across Kerala.",
-    photoUrl: null,
+    photoUrl: "./photos/avani.jpg",
     avatar: {
       bg: "#E0F2FE",
       ring: "#0284C7",
