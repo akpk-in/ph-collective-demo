@@ -13,7 +13,7 @@ import {
   FUNDING_STREAMS,
   MEMBERSHIP_CATEGORIES,
   LONG_TERM_ASPIRATIONS
-} from "./data.js?v=nk10";
+} from "./data.js?v=nk12";
 
 function announceFilterStatus(message) {
   const el = document.getElementById("filter-announcer");

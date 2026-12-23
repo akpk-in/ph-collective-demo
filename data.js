@@ -334,10 +334,10 @@ export const TEAM_MEMBERS = [
     groupLabel: "Founding Team",
     role: "Co-founder | Public Health Researcher",
     credentials: "MBBS, MD · Senior Resident",
-    affiliation: "K. Karunakaran Memorial Government Medical College, Thiruvananthapuram",
+    affiliation: "Government Medical College, Thiruvananthapuram",
     statusTag: "Founding Leadership",
     domains: ["Community Medicine", "Epidemiology", "Academic Research"],
-    bio: "Co-founder of Kerala Public Health Collective holding an MBBS and MD, currently serving as Senior Resident at K. Karunakaran Memorial Government Medical College, Thiruvananthapuram. Brings postgraduate public health research rigor to student mentoring, workshops, and epidemiological collaborations.",
+    bio: "Co-founder of Kerala Public Health Collective holding an MBBS and MD, currently serving as Senior Resident at Government Medical College, Thiruvananthapuram. Brings postgraduate public health research rigor to student mentoring, workshops, and epidemiological collaborations.",
     photoUrl: null,
     avatar: {
       bg: "#DBEAFE",
