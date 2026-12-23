@@ -5,7 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#0EA5E9">
   <meta name="color-scheme" content="light">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23071620'/%3E%3Ctext x='17' y='44' font-family='system-ui,sans-serif' font-weight='800' font-size='32' fill='%230EA5E9'%3E/%3C/text%3E%3Ctext x='29' y='44' font-family='system-ui,sans-serif' font-weight='800' font-size='30' fill='%23FFFFFF'%3EK%3C/text%3E%3C/svg%3E">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23071620'/%3E%3Ctext x='17' y='44' font-family='system-ui,sans-serif' font-weight='800' font-size='32' fill='%230381E0'%3E/%3C/text%3E%3Ctext x='29' y='44' font-family='system-ui,sans-serif' font-weight='800' font-size='30' fill='%23FFFFFF'%3EK%3C/text%3E%3C/svg%3E">
+  <link rel="apple-touch-icon" href="./logo.png">
   <title>Kerala Public Health Collective — All for Health | Kerala</title>
   <meta
     name="description"
@@ -32,7 +33,7 @@
       "name": "Kerala Public Health Collective",
       "description": "A youth-led, multidisciplinary public health collective in Kerala bringing together health-science students, researchers, professionals, and communities for public health education, field learning, research, and collective action.",
       "url": "https://akpk-in.github.io/ph-collective-demo/",
-      "logo": "https://akpk-in.github.io/ph-collective-demo/og-card.png",
+      "logo": "https://akpk-in.github.io/ph-collective-demo/logo.png",
       "areaServed": {
         "@type": "AdministrativeArea",
         "name": "Kerala, India"
@@ -45,21 +46,25 @@
     href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap"
     rel="stylesheet"
   >
-  <link rel="stylesheet" href="./styles.css?v=nk10">
+  <link rel="stylesheet" href="./styles.css?v=nk11">
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
   <div id="filter-announcer" class="visually-hidden" role="status" aria-live="polite" aria-atomic="true"></div>
 
-  <!-- 3-Zone Minimalist Architectural Header (/ Kerala Public Health Collective · UPPERCASE NAV · JOIN US) -->
+  <!-- 3-Zone Minimalist Architectural Header (Official Logo · UPPERCASE NAV · JOIN US) -->
   <header class="site-header" id="site-header">
     <div class="container header-inner" id="header-inner">
       <a class="site-brand" href="#home" data-route="home" aria-label="Kerala Public Health Collective Home">
-        <span class="brand-slash" aria-hidden="true">/</span>
-        <span class="brand-text">
-          <span class="brand-word">Kerala</span>
-          <span class="brand-suffix">Public Health Collective</span>
-        </span>
+        <img
+          class="site-logo"
+          src="./logo.png"
+          alt="Kerala Public Health Collective"
+          width="640"
+          height="331"
+          decoding="async"
+          fetchpriority="high"
+        >
       </a>
 
       <nav class="site-nav" aria-label="Primary">
@@ -957,13 +962,17 @@
     <div class="container">
       <div class="footer-grid">
         <div>
-          <div class="site-brand" style="margin-block-end: 0.85rem;">
-            <span class="brand-slash" aria-hidden="true">/</span>
-            <span class="brand-text">
-              <span class="brand-word">Kerala</span>
-              <span class="brand-suffix">Public Health Collective</span>
-            </span>
-          </div>
+          <a class="site-brand" href="#home" data-route="home" aria-label="Kerala Public Health Collective Home" style="margin-block-end: 0.9rem;">
+            <img
+              class="site-logo site-logo-footer"
+              src="./logo.png"
+              alt="Kerala Public Health Collective"
+              width="640"
+              height="331"
+              loading="lazy"
+              decoding="async"
+            >
+          </a>
           <p style="max-inline-size: 40ch;">
             All for Health: Building Perspectives. Mobilising People. Creating Healthier Societies.
             Rooted in Kerala and open to multidisciplinary collaboration.
@@ -1010,6 +1019,6 @@
     </div>
   </footer>
 
-  <script type="module" src="./app.js?v=nk10"></script>
+  <script type="module" src="./app.js?v=nk11"></script>
 </body>
 </html>
