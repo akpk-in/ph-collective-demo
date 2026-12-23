@@ -300,10 +300,11 @@ function renderHome() {
   const ecgEl = document.getElementById("home-ecg-portraits");
   if (ecgEl) {
     ecgEl.innerHTML = ecgPillars
-      .map((item) => `
+      .map((item, idx) => `
           <a
             href="#${item.route}"
             class="ecg-node ecg-node-${item.slot} ecg-node-pillar"
+            style="--pillar-idx: ${idx};"
             data-route="${item.route}"
             ${item.wing ? `data-wing="${escapeHtml(item.wing)}"` : ""}
             ${item.scroll ? `data-scroll="${escapeHtml(item.scroll)}"` : ""}
@@ -314,9 +315,23 @@ function renderHome() {
               <span class="ecg-node-name">${escapeHtml(item.title)}</span>
               <span class="ecg-node-role">${escapeHtml(item.subtitle)}</span>
             </span>
+            <span class="ecg-node-chevron" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+            </span>
           </a>
         `)
       .join("");
+  }
+
+  const motionToggle = document.getElementById("ecg-motion-toggle");
+  const homeView = document.getElementById("view-home");
+  if (motionToggle && homeView && !motionToggle.dataset.bound) {
+    motionToggle.dataset.bound = "true";
+    const labelEl = motionToggle.querySelector(".ecg-motion-label");
+    motionToggle.addEventListener("click", () => {
+      const paused = homeView.classList.toggle("is-motion-paused");
+      if (labelEl) labelEl.textContent = paused ? "Play pulse" : "Pause pulse";
+    });
   }
 
   const miniOrder = [
@@ -574,11 +589,6 @@ function renderTeamPage() {
     .map(renderMemberCard)
     .join("");
 
-  const patronsEl = document.getElementById("team-patrons");
-  if (patronsEl) {
-    patronsEl.innerHTML = patrons.map(renderMemberCard).join("");
-  }
-
   document.getElementById("team-wings").innerHTML = FUNCTIONAL_WINGS.map(
     (w, idx) => `
       <article class="card">
@@ -717,15 +727,21 @@ function setJoinTab(tab, updateHash = false) {
   const panelJoin = document.getElementById("panel-join");
   const panelContact = document.getElementById("panel-contact");
 
-  if (tabJoin) tabJoin.setAttribute("aria-selected", String(!isContact));
-  if (tabContact) tabContact.setAttribute("aria-selected", String(isContact));
+  if (tabJoin) {
+    tabJoin.setAttribute("aria-selected", String(!isContact));
+    tabJoin.setAttribute("tabindex", !isContact ? "0" : "-1");
+  }
+  if (tabContact) {
+    tabContact.setAttribute("aria-selected", String(isContact));
+    tabContact.setAttribute("tabindex", isContact ? "0" : "-1");
+  }
   if (panelJoin) panelJoin.hidden = isContact;
   if (panelContact) panelContact.hidden = !isContact;
 
   const activeRoute = isContact ? "contact" : "join";
   document.title = ROUTE_TITLES[activeRoute] || ROUTE_TITLES.join;
 
-  document.querySelectorAll(".footer-links a[data-route]").forEach((link) => {
+  document.querySelectorAll("#site-menu a[data-route], .footer-links a[data-route]").forEach((link) => {
     const r = link.getAttribute("data-route");
     if (r === activeRoute) link.setAttribute("aria-current", "page");
     else if (r === "join" || r === "contact") link.removeAttribute("aria-current");
@@ -741,10 +757,10 @@ function setJoinTab(tab, updateHash = false) {
    ========================================================================== */
 const VALID_ROUTES = ["home", "vision", "programmes", "themes", "team", "governance", "join", "contact"];
 const ROUTE_TITLES = {
-  home: `${SITE_CONFIG.name} — A Youth-Led Public Health Collective | Kerala`,
-  vision: `Vision & Mandate — ${SITE_CONFIG.name}`,
-  programmes: `Programmes & Flagships — ${SITE_CONFIG.name}`,
-  themes: `Thematic Areas — ${SITE_CONFIG.name}`,
+  home: `${SITE_CONFIG.name} — All for Health | Kerala`,
+  vision: `About & Vision — ${SITE_CONFIG.name}`,
+  programmes: `Programmes & Activities — ${SITE_CONFIG.name}`,
+  themes: `Health Themes — ${SITE_CONFIG.name}`,
   team: `The Team — ${SITE_CONFIG.name}`,
   governance: `Governance, M&E & Funding — ${SITE_CONFIG.name}`,
   join: `Join ${SITE_CONFIG.name} — Open Membership`,
@@ -1626,6 +1642,92 @@ function bindEvents() {
   };
   window.addEventListener("hashchange", syncRouteFromHash);
   window.addEventListener("popstate", syncRouteFromHash);
+
+  // WAI-ARIA Tablist Left/Right/Home/End keyboard navigation (#tab-join / #tab-contact)
+  const tablist = document.querySelector(".mode-tabs[role='tablist']");
+  if (tablist) {
+    const tabs = [...tablist.querySelectorAll("[role='tab']")];
+    tablist.addEventListener("keydown", (e) => {
+      const idx = tabs.indexOf(document.activeElement);
+      if (idx === -1) return;
+      let nextIdx = -1;
+      if (e.key === "ArrowRight") nextIdx = (idx + 1) % tabs.length;
+      else if (e.key === "ArrowLeft") nextIdx = (idx - 1 + tabs.length) % tabs.length;
+      else if (e.key === "Home") nextIdx = 0;
+      else if (e.key === "End") nextIdx = tabs.length - 1;
+      if (nextIdx !== -1) {
+        e.preventDefault();
+        const nextTab = tabs[nextIdx];
+        const tabKey = nextTab.getAttribute("data-join-tab");
+        if (tabKey) setJoinTab(tabKey, true);
+        nextTab.focus();
+      }
+    });
+  }
+}
+
+function initScrollChrome() {
+  const header = document.getElementById("site-header");
+  if (!header) return;
+  let ticking = false;
+  const syncHeader = () => {
+    header.classList.toggle("is-scrolled", window.scrollY > 12);
+    ticking = false;
+  };
+  window.addEventListener(
+    "scroll",
+    () => {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(syncHeader);
+      }
+    },
+    { passive: true }
+  );
+  syncHeader();
+}
+
+function initScrollReveals() {
+  if (
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+    typeof IntersectionObserver === "undefined"
+  ) {
+    return;
+  }
+
+  const targets = document.querySelectorAll(
+    "#view-home .role-card, #view-home .home-why-col, #view-home .home-prog-row, #view-home .home-theme-col, #view-home .home-team-mini-card, #view-home .home-gov-list li, #view-home .home-steps-list li, #view-home .home-form-card"
+  );
+  if (!targets.length) return;
+
+  targets.forEach((el) => {
+    const parent = el.parentElement;
+    const idx = parent ? [...parent.children].indexOf(el) : 0;
+    const delayMs = Math.min(idx, 5) * 55;
+    el.dataset.revealDelay = String(delayMs);
+    el.style.setProperty("--reveal-delay", `${delayMs}ms`);
+    el.classList.add("reveal-ready");
+  });
+
+  const io = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          const el = entry.target;
+          el.classList.add("is-revealing");
+          io.unobserve(el);
+          const delayMs = Number(el.dataset.revealDelay || 0);
+          setTimeout(() => {
+            el.classList.remove("reveal-ready", "is-revealing");
+            el.style.removeProperty("--reveal-delay");
+          }, 560 + delayMs);
+        }
+      });
+    },
+    { rootMargin: "0px 0px -4% 0px", threshold: 0.01 }
+  );
+
+  targets.forEach((el) => io.observe(el));
 }
 
 function init() {
@@ -1640,6 +1742,7 @@ function init() {
   initResponsiveNavbar();
   initDialogs();
   initAccessibleForm();
+  initScrollChrome();
   bindEvents();
 
   const initialRoute = window.location.hash.replace("#", "") || "home";
@@ -1649,6 +1752,8 @@ function init() {
   } else {
     navigateTo(initialRoute, { updateHash: false, focusMain: false });
   }
+
+  requestAnimationFrame(initScrollReveals);
 }
 
 init();

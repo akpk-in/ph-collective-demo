@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#0EA5E9">
   <meta name="color-scheme" content="light">
+  <meta name="apple-mobile-web-app-title" content="KPHC">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23071620'/%3E%3Ctext x='17' y='44' font-family='system-ui,sans-serif' font-weight='800' font-size='32' fill='%230381E0'%3E/%3C/text%3E%3Ctext x='29' y='44' font-family='system-ui,sans-serif' font-weight='800' font-size='30' fill='%23FFFFFF'%3EK%3C/text%3E%3C/svg%3E">
   <link rel="apple-touch-icon" href="./logo.png">
   <title>Kerala Public Health Collective — All for Health | Kerala</title>
@@ -46,7 +47,7 @@
     href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
     rel="stylesheet"
   >
-  <link rel="stylesheet" href="./styles.css?v=nk20">
+  <link rel="stylesheet" href="./styles.css?v=nk25">
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -54,6 +55,7 @@
 
   <!-- Minimalist Architectural Header (Logo · Nav · Join us) -->
   <header class="site-header" id="site-header">
+    <div class="scroll-progress-bar" aria-hidden="true"></div>
     <div class="container header-inner" id="header-inner">
       <a class="site-brand" href="#home" data-route="home" aria-label="Kerala Public Health Collective Home">
         <img
@@ -124,42 +126,109 @@
               </div>
             </div>
 
-            <!-- Desktop Full ECG Heartbeat SVG connecting all 4 portraits -->
-            <svg
-              class="home-hero-ecg-svg"
-              viewBox="0 0 1280 350"
-              fill="none"
-              aria-hidden="true"
-            >
-              <path
-                d="M 0 226 H 548 C 566 226 584 188 614 188 C 644 188 662 226 680 226 H 712 L 748 264 L 832 74 L 926 296 L 966 226 H 1018 C 1044 226 1064 170 1094 170 C 1124 170 1144 226 1170 226 H 1280"
-                stroke="#0EA5E9"
-                stroke-width="3.6"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              />
-            </svg>
+            <!-- Desktop, Tablet & Mobile Connected Heartbeat Stage -->
+            <div class="home-ecg-stage-wrap">
+              <!-- Desktop (>= 1024px) Full ECG Heartbeat SVG connecting all 4 medallions -->
+              <svg
+                class="home-hero-ecg-svg"
+                viewBox="0 0 1280 350"
+                fill="none"
+                aria-hidden="true"
+              >
+                <path
+                  class="ecg-base-path"
+                  d="M 0 226 H 548 C 566 226 584 188 614 188 C 644 188 662 226 680 226 H 712 L 748 264 L 832 74 L 926 296 L 966 226 H 1018 C 1044 226 1064 170 1094 170 C 1124 170 1144 226 1170 226 H 1280"
+                  stroke="#0EA5E9"
+                  stroke-width="3.6"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+                <path
+                  class="ecg-pulse-path"
+                  pathLength="100"
+                  d="M 0 226 H 548 C 566 226 584 188 614 188 C 644 188 662 226 680 226 H 712 L 748 264 L 832 74 L 926 296 L 966 226 H 1018 C 1044 226 1064 170 1094 170 C 1124 170 1144 226 1170 226 H 1280"
+                  stroke="#0284C7"
+                  stroke-width="4.2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
 
-            <!-- Mobile / Tablet Simplified ECG Divider (keeps faces & names cleanly separated) -->
-            <svg
-              class="home-hero-ecg-mobile"
-              viewBox="0 0 600 54"
-              fill="none"
-              preserveAspectRatio="none"
-              aria-hidden="true"
-            >
-              <path
-                d="M 0 29 H 244 L 258 37 L 284 7 L 310 47 L 328 29 H 600"
-                stroke="#0EA5E9"
-                stroke-width="3"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              />
-            </svg>
+              <!-- Tablet / iPad (768px - 1023px) Connected Horizontal Heartbeat SVG -->
+              <svg
+                class="home-hero-ecg-tablet"
+                viewBox="0 0 800 80"
+                fill="none"
+                preserveAspectRatio="none"
+                aria-hidden="true"
+              >
+                <path
+                  class="ecg-base-path"
+                  d="M 0 40 H 352 L 366 50 L 392 8 L 414 72 L 432 40 H 800"
+                  stroke="#0EA5E9"
+                  stroke-width="3.2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  vector-effect="non-scaling-stroke"
+                />
+                <path
+                  class="ecg-pulse-path"
+                  pathLength="100"
+                  d="M 0 40 H 352 L 366 50 L 392 8 L 414 72 L 432 40 H 800"
+                  stroke="#0284C7"
+                  stroke-width="3.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  vector-effect="non-scaling-stroke"
+                />
+              </svg>
 
-            <!-- 4 Team Portraits Positioned Along the Desktop Heartbeat (and Clean Grid on Phone) -->
-            <div class="home-ecg-portraits" id="home-ecg-portraits"></div>
+              <!-- Mobile (< 768px) Simplified Animated ECG Wave Header -->
+              <svg
+                class="home-hero-ecg-mobile"
+                viewBox="0 0 600 54"
+                fill="none"
+                preserveAspectRatio="none"
+                aria-hidden="true"
+              >
+                <path
+                  class="ecg-base-path"
+                  d="M 0 29 H 244 L 258 37 L 284 7 L 310 47 L 328 29 H 600"
+                  stroke="#0EA5E9"
+                  stroke-width="3"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  vector-effect="non-scaling-stroke"
+                />
+                <path
+                  class="ecg-pulse-path"
+                  pathLength="100"
+                  d="M 0 29 H 244 L 258 37 L 284 7 L 310 47 L 328 29 H 600"
+                  stroke="#0284C7"
+                  stroke-width="3.6"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  vector-effect="non-scaling-stroke"
+                />
+              </svg>
+
+              <!-- 4 Mission Pillar Medallions (Vertical Pulse Track on Mobile, Horizontal Wave on Tablet & Desktop) -->
+              <div class="home-ecg-portraits" id="home-ecg-portraits"></div>
+            </div>
           </div>
+        </div>
+
+        <div class="container ecg-controls-bar">
+          <button type="button" class="ecg-motion-toggle" id="ecg-motion-toggle">
+            <svg class="ecg-icon-pause" width="13" height="13" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+              <rect x="3" y="2.5" width="3.5" height="11" rx="1"></rect>
+              <rect x="9.5" y="2.5" width="3.5" height="11" rx="1"></rect>
+            </svg>
+            <svg class="ecg-icon-play" width="13" height="13" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+              <path d="M4.2 2.7a.8.8 0 0 1 1.2-.7l8.2 5.3a.8.8 0 0 1 0 1.4l-8.2 5.3a.8.8 0 0 1-1.2-.7V2.7Z"></path>
+            </svg>
+            <span class="ecg-motion-label">Pause pulse</span>
+          </button>
         </div>
       </div>
 
@@ -225,9 +294,20 @@
         <div class="why-ecg-divider" aria-hidden="true">
           <svg viewBox="0 0 1440 88" fill="none" preserveAspectRatio="none">
             <path
+              class="ecg-base-path"
               d="M 0 44 H 612 L 630 56 L 672 10 L 728 78 L 762 44 H 1440"
               stroke="#0EA5E9"
               stroke-width="3.2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              vector-effect="non-scaling-stroke"
+            />
+            <path
+              class="ecg-pulse-path ecg-pulse-path-slow"
+              pathLength="100"
+              d="M 0 44 H 612 L 630 56 L 672 10 L 728 78 L 762 44 H 1440"
+              stroke="#0284C7"
+              stroke-width="3.8"
               stroke-linecap="round"
               stroke-linejoin="round"
               vector-effect="non-scaling-stroke"
@@ -602,6 +682,14 @@
             <h2>Building an enduring Kerala-wide public health network</h2>
           </div>
           <ul class="check-list" id="aspirations-list" style="max-inline-size: 64ch;"></ul>
+
+          <div class="closing-strip">
+            <p>Ready to turn public health science into collective action across Kerala?</p>
+            <div class="btn-group">
+              <a class="action-underline" href="#home-join-form" data-home-join="true">Join the collective &rarr;</a>
+              <a class="action-underline" href="#programmes" data-route="programmes">Explore programmes &rarr;</a>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -1181,6 +1269,6 @@
     </div>
   </footer>
 
-  <script type="module" src="./app.js?v=nk21"></script>
+  <script type="module" src="./app.js?v=nk24"></script>
 </body>
 </html>
