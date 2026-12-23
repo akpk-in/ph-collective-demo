@@ -13,7 +13,7 @@ import {
   FUNDING_STREAMS,
   MEMBERSHIP_CATEGORIES,
   LONG_TERM_ASPIRATIONS
-} from "./data.js?v=nk15";
+} from "./data.js?v=nk16";
 
 function announceFilterStatus(message) {
   const el = document.getElementById("filter-announcer");
@@ -440,13 +440,13 @@ function renderMemberCard(member) {
 function renderTeamPage() {
   const foundingCount = TEAM_MEMBERS.filter((m) => m.group === "founding").length;
   const coordinationCount = TEAM_MEMBERS.filter((m) => m.group === "coordination").length;
-  const patronsCount = TEAM_MEMBERS.filter((m) => m.group === "patrons").length;
+  const patrons = TEAM_MEMBERS.filter((m) => m.group === "patrons");
 
   const filters = [
     { key: "all", label: "All Teams & Wings" },
     { key: "founding", label: `Founding Team (${foundingCount})` },
     { key: "coordination", label: `Regional Leads (${coordinationCount})` },
-    { key: "patrons", label: `Proposed Patrons (${patronsCount})` },
+    ...(patrons.length > 0 ? [{ key: "patrons", label: `Patrons (${patrons.length})` }] : []),
     { key: "network", label: "Wings & Volunteers" }
   ];
 
@@ -473,9 +473,10 @@ function renderTeamPage() {
     .map(renderMemberCard)
     .join("");
 
-  document.getElementById("team-patrons").innerHTML = TEAM_MEMBERS.filter((m) => m.group === "patrons")
-    .map(renderMemberCard)
-    .join("");
+  const patronsEl = document.getElementById("team-patrons");
+  if (patronsEl) {
+    patronsEl.innerHTML = patrons.map(renderMemberCard).join("");
+  }
 
   document.getElementById("team-wings").innerHTML = FUNCTIONAL_WINGS.map(
     (w, idx) => `
