@@ -13,7 +13,7 @@ import {
   FUNDING_STREAMS,
   MEMBERSHIP_CATEGORIES,
   LONG_TERM_ASPIRATIONS
-} from "./data.js?v=nk16";
+} from "./data.js?v=nk21";
 
 function announceFilterStatus(message) {
   const el = document.getElementById("filter-announcer");
@@ -115,9 +115,20 @@ function renderFrontHair(style, color) {
 function renderAvatarMarkup(member, large = false) {
   const frameClass = large ? "avatar-frame avatar-frame-lg" : "avatar-frame";
   if (member.photoUrl) {
+    const thumbUrl =
+      !large && /\.jpg$/i.test(member.photoUrl)
+        ? member.photoUrl.replace(/\.jpg$/i, "-thumb.jpg")
+        : member.photoUrl;
     return `
       <div class="${frameClass}">
-        <img src="${escapeHtml(member.photoUrl)}" alt="Portrait of ${escapeHtml(member.name)}" width="120" height="120" loading="lazy" decoding="async" />
+        <img
+          src="${escapeHtml(thumbUrl)}"
+          alt="Portrait of ${escapeHtml(member.name)}"
+          width="${large ? "240" : "120"}"
+          height="${large ? "300" : "150"}"
+          loading="lazy"
+          decoding="async"
+        />
       </div>
     `;
   }
@@ -214,41 +225,131 @@ function hydrateBrandName() {
 }
 
 function renderHome() {
-  const pathwaysEl = document.getElementById("home-pathways");
-  pathwaysEl.innerHTML = PERSONA_PATHWAYS.map(
-    (p) => `
-      <article class="card card-interactive pathway-card">
-        <span class="tag">${escapeHtml(p.targetCategory)}</span>
-        <h3>${escapeHtml(p.audience)}</h3>
-        <p class="member-meta">${escapeHtml(p.goal)}</p>
-        <a
-          class="btn btn-subtle"
-          href="#${p.targetView}"
-          data-route="${p.targetView}"
-          ${p.targetWing ? `data-wing="${escapeHtml(p.targetWing)}"` : ""}
-          ${p.targetScroll ? `data-scroll="${escapeHtml(p.targetScroll)}"` : ""}
-          ${p.targetPreselect ? `data-preselect="${escapeHtml(p.targetPreselect)}"` : ""}
-        >
-          ${escapeHtml(p.cta)} →
-        </a>
-      </article>
-    `
-  ).join("");
+  const byId = new Map(TEAM_MEMBERS.map((m) => [m.id, m]));
 
-  const homeVisionsEl = document.getElementById("home-visions");
-  homeVisionsEl.innerHTML = VISIONS.map(
-    (v) => `
-      <article class="card vision-card">
-        <span class="vision-num">Vision ${v.number}</span>
-        <h3>${escapeHtml(v.title)}</h3>
-        <p class="member-meta">${escapeHtml(v.summary)}</p>
-        <div class="outcome-box">
-          <strong>Expected Outcome</strong>
-          ${escapeHtml(v.outcome)}
-        </div>
-      </article>
-    `
-  ).join("");
+  const ecgPillars = [
+    {
+      slot: "meera",
+      title: "Education",
+      subtitle: "Health literacy",
+      route: "programmes",
+      wing: "All",
+      scroll: "prog-ph-education",
+      icon: `
+        <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
+          <path d="M9 14.5C13.5 12.5 19.5 12.5 24 15.5C28.5 12.5 34.5 12.5 39 14.5V34.5C34.5 32.5 28.5 32.5 24 35.5C19.5 32.5 13.5 32.5 9 34.5V14.5Z" stroke="#0369A1" stroke-width="2.4" stroke-linejoin="round"/>
+          <path d="M24 15.5V35.5" stroke="#0EA5E9" stroke-width="2.4" stroke-linecap="round"/>
+          <path d="M14 20.5H19.5M14 25.5H19.5M28.5 20.5H34M28.5 25.5H34" stroke="#0369A1" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      `
+    },
+    {
+      slot: "karthika",
+      title: "Community",
+      subtitle: "Collective action",
+      route: "programmes",
+      wing: "All",
+      scroll: "prog-community-engagement",
+      icon: `
+        <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
+          <circle cx="24" cy="15.5" r="4.8" stroke="#0369A1" stroke-width="2.4"/>
+          <path d="M15.5 34C15.5 29.2 19.3 25.5 24 25.5C28.7 25.5 32.5 29.2 32.5 34" stroke="#0369A1" stroke-width="2.4" stroke-linecap="round"/>
+          <circle cx="12.5" cy="19.5" r="3.4" stroke="#0EA5E9" stroke-width="2.2"/>
+          <path d="M7.5 33.5C7.5 30 9.7 27.3 12.8 27.3" stroke="#0EA5E9" stroke-width="2.2" stroke-linecap="round"/>
+          <circle cx="35.5" cy="19.5" r="3.4" stroke="#0EA5E9" stroke-width="2.2"/>
+          <path d="M40.5 33.5C40.5 30 38.3 27.3 35.2 27.3" stroke="#0EA5E9" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M24 31V37M21 34H27" stroke="#0EA5E9" stroke-width="2.4" stroke-linecap="round"/>
+        </svg>
+      `
+    },
+    {
+      slot: "zajil",
+      title: "Research",
+      subtitle: "Field evidence",
+      route: "programmes",
+      wing: "All",
+      scroll: "prog-research-collab",
+      icon: `
+        <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
+          <path d="M21 10H27V21.5C27 22.6 26.1 23.5 25 23.5H23C21.9 23.5 21 22.6 21 21.5V10Z" stroke="#0369A1" stroke-width="2.4" stroke-linejoin="round"/>
+          <path d="M18 10H30" stroke="#0369A1" stroke-width="2.4" stroke-linecap="round"/>
+          <path d="M27 16.5C32.2 17.6 36 22.1 36 27.5C36 33.3 31.3 38 25.5 38H14" stroke="#0369A1" stroke-width="2.4" stroke-linecap="round"/>
+          <path d="M15 29H27" stroke="#0EA5E9" stroke-width="2.4" stroke-linecap="round"/>
+          <path d="M11 38H37" stroke="#0369A1" stroke-width="2.4" stroke-linecap="round"/>
+        </svg>
+      `
+    },
+    {
+      slot: "avani",
+      title: "One Health",
+      subtitle: "People & planet",
+      route: "themes",
+      wing: "",
+      scroll: "",
+      icon: `
+        <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
+          <circle cx="24" cy="24" r="14" stroke="#0369A1" stroke-width="2.4"/>
+          <ellipse cx="24" cy="24" rx="6.5" ry="14" stroke="#0EA5E9" stroke-width="2"/>
+          <path d="M11 24H37" stroke="#0EA5E9" stroke-width="2"/>
+          <path d="M13.5 16.5H34.5M13.5 31.5H34.5" stroke="#0369A1" stroke-width="1.8" stroke-opacity="0.7"/>
+        </svg>
+      `
+    }
+  ];
+
+  const ecgEl = document.getElementById("home-ecg-portraits");
+  if (ecgEl) {
+    ecgEl.innerHTML = ecgPillars
+      .map((item) => `
+          <a
+            href="#${item.route}"
+            class="ecg-node ecg-node-${item.slot} ecg-node-pillar"
+            data-route="${item.route}"
+            ${item.wing ? `data-wing="${escapeHtml(item.wing)}"` : ""}
+            ${item.scroll ? `data-scroll="${escapeHtml(item.scroll)}"` : ""}
+            aria-label="${escapeHtml(item.title)} — ${escapeHtml(item.subtitle)}"
+          >
+            <span class="ecg-node-avatar ecg-node-icon">${item.icon}</span>
+            <span class="ecg-node-caption">
+              <span class="ecg-node-name">${escapeHtml(item.title)}</span>
+              <span class="ecg-node-role">${escapeHtml(item.subtitle)}</span>
+            </span>
+          </a>
+        `)
+      .join("");
+  }
+
+  const miniOrder = [
+    { id: "dr-karthika-k", shortRole: "Co-founder", shortAffil: "GMC, Thiruvananthapuram" },
+    { id: "dr-zajil-nizar", shortRole: "Co-founder", shortAffil: "GMC, Thiruvananthapuram" },
+    { id: "dr-avani-unni", shortRole: "Co-founder", shortAffil: "General practitioner" },
+    { id: "dr-meera-raman", shortRole: "Coordinator", shortAffil: "Amrita Institute, Kochi" }
+  ];
+
+  const miniEl = document.getElementById("home-team-mini");
+  if (miniEl) {
+    miniEl.innerHTML = miniOrder
+      .map((item) => {
+        const m = byId.get(item.id);
+        if (!m) return "";
+        return `
+          <button
+            type="button"
+            class="home-team-mini-card"
+            data-member-id="${escapeHtml(m.id)}"
+            aria-label="View profile of ${escapeHtml(m.name)}"
+          >
+            <span class="home-team-mini-avatar">${renderAvatarMarkup(m)}</span>
+            <span class="home-team-mini-info">
+              <span class="home-team-mini-name">${escapeHtml(m.name)}</span>
+              <span class="home-team-mini-role">${escapeHtml(item.shortRole)}</span>
+              <span class="home-team-mini-affil">${escapeHtml(item.shortAffil)}</span>
+            </span>
+          </button>
+        `;
+      })
+      .join("");
+  }
 }
 
 function renderVisionPage() {
@@ -346,7 +447,7 @@ function renderProgrammesPage() {
   document.getElementById("programmes-grid").innerHTML = filtered
     .map(
       (p) => `
-      <article class="card">
+      <article class="card" id="prog-${escapeHtml(p.id)}">
         <div class="tag-row">
           <span class="tag">${escapeHtml(p.wing)}</span>
           ${p.flagship ? `<span class="tag tag-accent">${escapeHtml(p.flagship)}</span>` : ""}
@@ -669,9 +770,15 @@ function navigateTo(route, options = { updateHash: true, focusMain: false }) {
       setJoinTab(target === "contact" ? "contact" : "join", false);
     }
 
+    const brandLink = document.querySelector(".site-brand[data-route='home']");
+    if (brandLink) {
+      if (target === "home") brandLink.setAttribute("aria-current", "page");
+      else brandLink.removeAttribute("aria-current");
+    }
+
     document.querySelectorAll("#site-menu a[data-route]").forEach((link) => {
       const r = link.getAttribute("data-route");
-      if (r === panelTarget) {
+      if (r === target) {
         link.setAttribute("aria-current", "page");
       } else {
         link.removeAttribute("aria-current");
@@ -847,7 +954,7 @@ function initDialogs() {
    8. Modern Web Guidance: Post-Interaction Form Validation + Live Delivery
    ========================================================================== */
 async function deliverViaFormSubmit(recipient, payload) {
-  if (!recipient) return { ok: false };
+  if (!recipient) return { ok: false, message: "" };
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), 8000);
   try {
@@ -861,10 +968,17 @@ async function deliverViaFormSubmit(recipient, payload) {
       signal: controller.signal
     });
     clearTimeout(timer);
-    return { ok: res.ok };
+    let body = {};
+    try {
+      body = await res.json();
+    } catch {
+      body = {};
+    }
+    const accepted = res.ok && String(body.success ?? "true").toLowerCase() !== "false";
+    return { ok: accepted, message: typeof body.message === "string" ? body.message : "" };
   } catch {
     clearTimeout(timer);
-    return { ok: false };
+    return { ok: false, message: "" };
   }
 }
 
@@ -1000,6 +1114,8 @@ function initAccessibleForm() {
 
     form.addEventListener("reset", () => {
       successBox.hidden = true;
+      successBox.classList.remove("is-error");
+      successBox.setAttribute("role", "status");
       setTimeout(() => {
         [...form.elements].forEach((el) => {
           dirtyState.delete(el);
@@ -1045,6 +1161,13 @@ function initAccessibleForm() {
         btn.textContent = "Select & Copy Above";
       }
     });
+  };
+
+  const buildFallbackMessage = (serverMsg, copyLabel) => {
+    if (serverMsg && /activat/i.test(serverMsg)) {
+      return `Form delivery is awaiting email activation by our coordination desk. Your answers are still saved in the form above — please try sending again shortly, or use "${copyLabel}" below to keep a copy.`;
+    }
+    return `We could not reach the delivery service right now. Your answers are still saved in the form above — please check your connection and try sending again, or use "${copyLabel}" below.`;
   };
 
   /* --- A. Membership Expression of Interest Form (#join-form) --- */
@@ -1118,17 +1241,20 @@ function initAccessibleForm() {
       }
 
       const refEl = document.getElementById("join-success-ref");
+      joinSuccess.classList.toggle("is-error", !result.ok);
+      joinSuccess.setAttribute("role", result.ok ? "status" : "alert");
+
       if (result.ok) {
         if (refEl) refEl.textContent = `Sent · ${refCode}`;
         if (joinTitle) joinTitle.textContent = "Expression of Interest Sent";
-        joinDetail.textContent = `Thank you, ${name}. Your expression of interest under the ${category} pathway (${wing}) has been delivered to our Founding Team. You can also save a copy for your records below.`;
+        joinDetail.textContent = `Thank you, ${name}. Your expression of interest under the ${category} pathway (${wing}) has been delivered to our Founding Team. We typically reply within 2–5 working days.`;
+        joinForm.reset();
       } else {
-        if (refEl) refEl.textContent = `Reference · ${refCode}`;
-        if (joinTitle) joinTitle.textContent = "Submission Saved Locally — Please Retry";
-        joinDetail.textContent = `Thank you, ${name}. We could not reach the delivery service right now (check your connection and try again, or copy your formatted summary below).`;
+        if (refEl) refEl.textContent = `Not Sent · ${refCode}`;
+        if (joinTitle) joinTitle.textContent = "Could not send right now — your answers are still saved above";
+        joinDetail.textContent = buildFallbackMessage(result.message, "Copy Summary");
       }
 
-      joinForm.reset();
       joinSuccess.hidden = false;
       joinSuccess.focus();
     });
@@ -1199,19 +1325,104 @@ function initAccessibleForm() {
       }
 
       const refEl = document.getElementById("contact-success-ref");
+      contactSuccess.classList.toggle("is-error", !result.ok);
+      contactSuccess.setAttribute("role", result.ok ? "status" : "alert");
+
       if (result.ok) {
         if (refEl) refEl.textContent = `Sent · ${refCode}`;
         if (contactTitle) contactTitle.textContent = `Message Sent to ${SITE_CONFIG.name}`;
         contactDetail.textContent = `Thank you, ${name}. Your "${topic}" inquiry has been delivered to our Founding Team. We typically respond within 2–5 working days.`;
+        contactForm.reset();
       } else {
-        if (refEl) refEl.textContent = `Reference · ${refCode}`;
-        if (contactTitle) contactTitle.textContent = "Message Saved Locally — Please Retry";
-        contactDetail.textContent = `Thank you, ${name}. We could not reach the delivery service right now (check your connection and try again, or copy your formatted message below).`;
+        if (refEl) refEl.textContent = `Not Sent · ${refCode}`;
+        if (contactTitle) contactTitle.textContent = "Could not send right now — your message is still saved above";
+        contactDetail.textContent = buildFallbackMessage(result.message, "Copy Message");
       }
 
-      contactForm.reset();
       contactSuccess.hidden = false;
       contactSuccess.focus();
+    });
+  }
+
+  /* --- C. Homepage Join Form (#home-join-form) --- */
+  const homeForm = document.getElementById("home-join-form");
+  const homeSuccess = document.getElementById("home-join-success");
+  const homeTitle = document.getElementById("home-join-success-title");
+  const homeDetail = document.getElementById("home-join-success-detail");
+  const homeSubmitBtn = document.getElementById("home-submit-btn");
+
+  if (homeForm && homeSuccess) {
+    const validateHome = attachValidation(homeForm, homeSuccess);
+    let lastHomeSummary = "";
+    wireCopyButton(document.getElementById("home-copy-btn"), () => lastHomeSummary, "Copy Summary");
+
+    homeForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!validateHome()) return;
+
+      const fd = new FormData(homeForm);
+      if (String(fd.get("_honey") || "").trim()) return;
+
+      const name = String(fd.get("fullName") || "").trim();
+      const email = String(fd.get("email") || "").trim();
+      const role = String(fd.get("role") || "").trim();
+      const district = String(fd.get("district") || "").trim();
+      const college = String(fd.get("college") || "").trim() || "Not specified";
+      const recipient = SITE_CONFIG.contactEmail || "";
+      const refCode = `KPHC-${new Date().getFullYear()}-${String(Math.floor(1000 + Math.random() * 9000))}`;
+
+      lastHomeSummary = [
+        `${SITE_CONFIG.name} — Join Request (${refCode})`,
+        `Full name: ${name}`,
+        `Email: ${email}`,
+        `Role: ${role}`,
+        `District: ${district}`,
+        `College or organisation: ${college}`
+      ].join("\n");
+
+      const subjectStr = `${SITE_CONFIG.name} — New ${role} (${district}) [${refCode}]`;
+
+      if (homeSubmitBtn) {
+        homeSubmitBtn.disabled = true;
+        homeSubmitBtn.setAttribute("aria-busy", "true");
+        homeSubmitBtn.textContent = "Sending...";
+      }
+
+      const result = await deliverViaFormSubmit(recipient, {
+        _subject: subjectStr,
+        _template: "table",
+        _captcha: "false",
+        Reference: refCode,
+        "Full Name": name,
+        Email: email,
+        Role: role,
+        District: district,
+        "College / Organisation": college
+      });
+
+      if (homeSubmitBtn) {
+        homeSubmitBtn.disabled = false;
+        homeSubmitBtn.removeAttribute("aria-busy");
+        homeSubmitBtn.textContent = "Send my details";
+      }
+
+      const refEl = document.getElementById("home-join-ref");
+      homeSuccess.classList.toggle("is-error", !result.ok);
+      homeSuccess.setAttribute("role", result.ok ? "status" : "alert");
+
+      if (result.ok) {
+        if (refEl) refEl.textContent = `Sent · ${refCode}`;
+        if (homeTitle) homeTitle.textContent = "Thank you — your details have been sent";
+        homeDetail.textContent = `Thank you, ${name}. Our founding team has received your ${role} registration for ${district} and typically replies within 2–5 working days.`;
+        homeForm.reset();
+      } else {
+        if (refEl) refEl.textContent = `Not Sent · ${refCode}`;
+        if (homeTitle) homeTitle.textContent = "Could not send right now — your answers are still saved above";
+        homeDetail.textContent = buildFallbackMessage(result.message, "Copy Summary");
+      }
+
+      homeSuccess.hidden = false;
+      homeSuccess.focus();
     });
   }
 }
@@ -1219,8 +1430,65 @@ function initAccessibleForm() {
 /* ==========================================================================
    9. Global Event Wiring & Initialization
    ========================================================================== */
+function scrollToHomeJoinForm(preselectRole = "") {
+  const currentActive = document.querySelector(".view-panel.is-active")?.getAttribute("data-view");
+  if (currentActive !== "home") {
+    navigateTo("home", { updateHash: true, focusMain: false });
+  } else {
+    // Close mobile popover menu if open
+    const menu = document.getElementById("site-menu");
+    const toggleBtn = document.getElementById("menu-toggle");
+    if (menu && menu.hasAttribute("popover")) {
+      if (typeof menu.hidePopover === "function" && menu.matches(":popover-open")) {
+        try {
+          menu.hidePopover();
+        } catch {
+          // ignore
+        }
+      }
+      menu.classList.remove(":popover-open");
+      if (toggleBtn) toggleBtn.setAttribute("aria-expanded", "false");
+    }
+  }
+
+  requestAnimationFrame(() => {
+    if (preselectRole) {
+      const roleSel = document.getElementById("home-role");
+      if (roleSel) {
+        roleSel.value = preselectRole;
+        roleSel.dispatchEvent(new Event("change", { bubbles: true }));
+      }
+    }
+
+    const section = document.getElementById("home-join-section") || document.getElementById("home-join-form");
+    if (section) {
+      const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      section.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
+    }
+
+    const nameInput = document.getElementById("home-full-name");
+    if (nameInput) {
+      setTimeout(() => nameInput.focus({ preventScroll: true }), 220);
+    }
+  });
+}
+
 function bindEvents() {
   document.addEventListener("click", (e) => {
+    const homeRoleLink = e.target.closest("[data-home-role]");
+    if (homeRoleLink) {
+      e.preventDefault();
+      scrollToHomeJoinForm(homeRoleLink.getAttribute("data-home-role") || "");
+      return;
+    }
+
+    const homeJoinLink = e.target.closest("[data-home-join]");
+    if (homeJoinLink) {
+      e.preventDefault();
+      scrollToHomeJoinForm("");
+      return;
+    }
+
     const routeLink = e.target.closest("[data-route]");
     if (routeLink) {
       e.preventDefault();
@@ -1246,10 +1514,14 @@ function bindEvents() {
 
       if (scrollId) {
         requestAnimationFrame(() => {
+          document.querySelectorAll(".card.is-target-highlight").forEach((c) => c.classList.remove("is-target-highlight"));
           const anchor = document.getElementById(scrollId);
           if (anchor) {
             const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-            anchor.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
+            anchor.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "center" });
+            if (anchor.classList.contains("card")) {
+              anchor.classList.add("is-target-highlight");
+            }
           }
         });
       }
@@ -1314,6 +1586,7 @@ function bindEvents() {
 
     const wingBtn = e.target.closest("[data-wing-filter]");
     if (wingBtn) {
+      document.querySelectorAll(".card.is-target-highlight").forEach((c) => c.classList.remove("is-target-highlight"));
       activeProgrammeWing = wingBtn.getAttribute("data-wing-filter");
       renderProgrammesPage();
       const count = activeProgrammeWing === "All"
@@ -1341,48 +1614,18 @@ function bindEvents() {
       announceFilterStatus(`Filtered team directory to ${teamBtn.textContent.trim()}.`);
       return;
     }
-
-    if (e.target.closest("#print-brief-btn")) {
-      document.body.classList.add("is-printing-brief");
-      const cleanup = () => {
-        document.body.classList.remove("is-printing-brief");
-        window.removeEventListener("afterprint", cleanup);
-      };
-      window.addEventListener("afterprint", cleanup);
-      window.print();
-      setTimeout(cleanup, 1500);
-    }
   });
 
   const syncRouteFromHash = () => {
-    const route = window.location.hash.replace("#", "") || "home";
-    navigateTo(route, { updateHash: false, focusMain: false });
+    const raw = window.location.hash.replace("#", "") || "home";
+    if (raw === "home-join-form" || raw === "home-join-section") {
+      scrollToHomeJoinForm("");
+      return;
+    }
+    navigateTo(raw, { updateHash: false, focusMain: false });
   };
   window.addEventListener("hashchange", syncRouteFromHash);
   window.addEventListener("popstate", syncRouteFromHash);
-}
-
-function initHeroMotion() {
-  const stage = document.getElementById("hero-stage");
-  const motif = document.getElementById("hero-health-motif");
-  if (!stage || !motif) return;
-  if (
-    window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
-    !window.matchMedia("(hover: hover)").matches
-  ) {
-    return;
-  }
-
-  stage.addEventListener("pointermove", (e) => {
-    const rect = stage.getBoundingClientRect();
-    const rx = (e.clientX - rect.left) / rect.width - 0.5;
-    const ry = (e.clientY - rect.top) / rect.height - 0.5;
-    motif.style.transform = `translate(calc(-50% + ${rx * 14}px), calc(-50% + ${ry * 10}px))`;
-  });
-
-  stage.addEventListener("pointerleave", () => {
-    motif.style.transform = "translate(-50%, -50%)";
-  });
 }
 
 function init() {
@@ -1397,11 +1640,15 @@ function init() {
   initResponsiveNavbar();
   initDialogs();
   initAccessibleForm();
-  initHeroMotion();
   bindEvents();
 
   const initialRoute = window.location.hash.replace("#", "") || "home";
-  navigateTo(initialRoute, { updateHash: false, focusMain: false });
+  if (initialRoute === "home-join-form" || initialRoute === "home-join-section") {
+    navigateTo("home", { updateHash: false, focusMain: false });
+    scrollToHomeJoinForm("");
+  } else {
+    navigateTo(initialRoute, { updateHash: false, focusMain: false });
+  }
 }
 
 init();

@@ -43,16 +43,16 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
     rel="stylesheet"
   >
-  <link rel="stylesheet" href="./styles.css?v=nk11">
+  <link rel="stylesheet" href="./styles.css?v=nk20">
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
   <div id="filter-announcer" class="visually-hidden" role="status" aria-live="polite" aria-atomic="true"></div>
 
-  <!-- 3-Zone Minimalist Architectural Header (Official Logo · UPPERCASE NAV · JOIN US) -->
+  <!-- Minimalist Architectural Header (Logo · Nav · Join us) -->
   <header class="site-header" id="site-header">
     <div class="container header-inner" id="header-inner">
       <a class="site-brand" href="#home" data-route="home" aria-label="Kerala Public Health Collective Home">
@@ -85,13 +85,14 @@
         </button>
 
         <ul id="site-menu" class="site-menu" popover="auto">
-          <li><a href="#home" data-route="home" aria-current="page">Overview</a></li>
-          <li><a href="#vision" data-route="vision">Vision</a></li>
+          <li class="nav-home-mobile"><a href="#home" data-route="home">Home</a></li>
+          <li class="nav-first-desktop"><a href="#vision" data-route="vision">About</a></li>
           <li><a href="#programmes" data-route="programmes">Programmes</a></li>
-          <li><a href="#themes" data-route="themes">Themes</a></li>
+          <li><a href="#themes" data-route="themes">Health themes</a></li>
           <li><a href="#team" data-route="team">Team</a></li>
           <li><a href="#governance" data-route="governance">Governance</a></li>
-          <li><a href="#join" data-route="join" class="nav-cta">Join Us</a></li>
+          <li><a href="#contact" data-route="contact">Contact</a></li>
+          <li><a href="#home-join-form" data-home-join="true" class="nav-cta">Join us</a></li>
         </ul>
       </nav>
     </div>
@@ -99,239 +100,445 @@
 
   <main id="main-content" tabindex="-1">
     <!-- ===================================================================
-         VIEW 1: HOME / OVERVIEW (Reference-Inspired Monumental Minimalist Hero)
+         VIEW 1: HOME (Redesigned Editorial Homepage)
          =================================================================== -->
     <section class="view-panel is-active" id="view-home" data-view="home" aria-labelledby="home-heading">
-      <div class="hero-nk" id="hero-stage">
+      <!-- 1. Hero with Heartbeat SVG & Team Portraits -->
+      <div class="home-hero">
         <div class="container">
-          <div class="hero-nk-stage">
-            <!-- Whisper-Light Sky-Blue Perspective Horizon Contour SVG -->
-            <svg class="hero-nk-art" viewBox="0 0 1100 520" fill="none" aria-hidden="true">
-              <defs>
-                <radialGradient id="skyGlow" cx="50%" cy="48%" r="42%">
-                  <stop offset="0%" stop-color="#BAE6FD" stop-opacity="0.34" />
-                  <stop offset="60%" stop-color="#E0F2FE" stop-opacity="0.14" />
-                  <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
-                </radialGradient>
-                <radialGradient id="meshFade" cx="50%" cy="68%" r="48%">
-                  <stop offset="0%" stop-color="#FFFFFF" stop-opacity="1" />
-                  <stop offset="72%" stop-color="#FFFFFF" stop-opacity="0.55" />
-                  <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
-                </radialGradient>
-                <mask id="horizonMask">
-                  <rect width="1100" height="520" fill="url(#meshFade)" />
-                </mask>
-              </defs>
-              <ellipse cx="550" cy="240" rx="430" ry="215" fill="url(#skyGlow)" />
-              <g mask="url(#horizonMask)" stroke="#7DD3FC" stroke-width="0.9" opacity="0.52">
-                <!-- Gentle curved topographic horizon grid -->
-                <path d="M90 350 Q550 285 1010 350" />
-                <path d="M60 370 Q550 305 1040 370" />
-                <path d="M40 392 Q550 328 1060 392" />
-                <path d="M30 416 Q550 354 1070 416" />
-                <path d="M30 442 Q550 382 1070 442" />
-                <path d="M45 470 Q550 412 1055 470" />
-                <!-- Perspective meridians -->
-                <path d="M550 280 L550 490" />
-                <path d="M475 284 L415 488" />
-                <path d="M625 284 L685 488" />
-                <path d="M400 292 L285 482" />
-                <path d="M700 292 L815 482" />
-                <path d="M325 305 L165 470" />
-                <path d="M775 305 L935 470" />
-                <path d="M250 322 L75 452" />
-                <path d="M850 322 L1025 452" />
-              </g>
+          <h1 class="home-hero-title" id="home-heading">
+            All for <br class="hero-mobile-break">health<span class="hero-dot" aria-hidden="true">.</span>
+          </h1>
+        </div>
+
+        <div class="home-hero-ecg-band">
+          <div class="container home-hero-stage">
+            <!-- Left Lead Copy & Actions -->
+            <div class="home-hero-copy">
+              <p class="home-hero-lead">
+                Kerala's youth-led public health collective. Learn in the field, run a health club or join a research team.
+              </p>
+              <div class="home-hero-actions">
+                <a class="home-btn-dark" href="#home-join-form" data-home-join="true">Join the collective</a>
+                <a class="home-link-underline" href="#programmes" data-route="programmes">See our programmes</a>
+              </div>
+            </div>
+
+            <!-- Desktop Full ECG Heartbeat SVG connecting all 4 portraits -->
+            <svg
+              class="home-hero-ecg-svg"
+              viewBox="0 0 1280 350"
+              fill="none"
+              aria-hidden="true"
+            >
+              <path
+                d="M 0 226 H 548 C 566 226 584 188 614 188 C 644 188 662 226 680 226 H 712 L 748 264 L 832 74 L 926 296 L 966 226 H 1018 C 1044 226 1064 170 1094 170 C 1124 170 1144 226 1170 226 H 1280"
+                stroke="#0EA5E9"
+                stroke-width="3.6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
             </svg>
 
-            <!-- Monumental Display Typography + Architectural Public Health Cross & Sinus ECG Pulse -->
-            <div class="hero-nk-headline-wrap">
-              <h1 class="hero-nk-title" id="home-heading">
-                All for<br>health<span class="hero-nk-dot" aria-hidden="true">.</span>
-              </h1>
+            <!-- Mobile / Tablet Simplified ECG Divider (keeps faces & names cleanly separated) -->
+            <svg
+              class="home-hero-ecg-mobile"
+              viewBox="0 0 600 54"
+              fill="none"
+              preserveAspectRatio="none"
+              aria-hidden="true"
+            >
+              <path
+                d="M 0 29 H 244 L 258 37 L 284 7 L 310 47 L 328 29 H 600"
+                stroke="#0EA5E9"
+                stroke-width="3"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
 
-              <!-- Bespoke Sky-Blue Architectural Public Health Emblem (Medical Cross + Community Rings + Sinus ECG Pulse) -->
-              <svg class="hero-nk-health-svg" id="hero-health-motif" viewBox="0 0 680 300" fill="none" aria-hidden="true">
-                <defs>
-                  <linearGradient id="ecgStroke" x1="12" y1="150" x2="668" y2="150" gradientUnits="userSpaceOnUse">
-                    <stop offset="0%" stop-color="#0EA5E9" stop-opacity="0" />
-                    <stop offset="16%" stop-color="#38BDF8" stop-opacity="0.58" />
-                    <stop offset="46%" stop-color="#0EA5E9" stop-opacity="0.95" />
-                    <stop offset="56%" stop-color="#0284C7" stop-opacity="0.95" />
-                    <stop offset="84%" stop-color="#38BDF8" stop-opacity="0.58" />
-                    <stop offset="100%" stop-color="#0EA5E9" stop-opacity="0" />
-                  </linearGradient>
-                  <linearGradient id="ecgGlow" x1="12" y1="150" x2="668" y2="150" gradientUnits="userSpaceOnUse">
-                    <stop offset="0%" stop-color="#BAE6FD" stop-opacity="0" />
-                    <stop offset="28%" stop-color="#7DD3FC" stop-opacity="0.32" />
-                    <stop offset="50%" stop-color="#38BDF8" stop-opacity="0.45" />
-                    <stop offset="72%" stop-color="#7DD3FC" stop-opacity="0.32" />
-                    <stop offset="100%" stop-color="#BAE6FD" stop-opacity="0" />
-                  </linearGradient>
-                  <radialGradient id="crossAura" cx="50%" cy="50%" r="50%">
-                    <stop offset="0%" stop-color="#E0F2FE" stop-opacity="0.65" />
-                    <stop offset="70%" stop-color="#F0F9FF" stop-opacity="0.2" />
-                    <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
-                  </radialGradient>
-                  <!-- Subtle center softening behind headline letterforms for art-directed legibility -->
-                  <radialGradient id="titleHaloGrad" cx="50%" cy="50%" r="36%">
-                    <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.36" />
-                    <stop offset="68%" stop-color="#FFFFFF" stop-opacity="0.78" />
-                    <stop offset="100%" stop-color="#FFFFFF" stop-opacity="1" />
-                  </radialGradient>
-                  <mask id="titleHaloMask">
-                    <rect width="680" height="300" fill="#FFFFFF" />
-                    <ellipse cx="340" cy="150" rx="160" ry="88" fill="url(#titleHaloGrad)" />
-                  </mask>
-                </defs>
-
-                <!-- Soft atmospheric sky-blue aura -->
-                <circle cx="340" cy="150" r="138" fill="url(#crossAura)" />
-
-                <g mask="url(#titleHaloMask)">
-                  <!-- Concentric population-health orbit rings -->
-                  <circle cx="340" cy="150" r="126" stroke="#7DD3FC" stroke-width="0.95" stroke-dasharray="4 6" opacity="0.62" />
-                  <circle cx="340" cy="150" r="94" stroke="#BAE6FD" stroke-width="0.9" opacity="0.65" />
-
-                  <!-- Multidisciplinary community nodes on outer orbit -->
-                  <g fill="#0EA5E9" opacity="0.78">
-                    <circle cx="429" cy="61" r="2.8" />
-                    <circle cx="429" cy="239" r="2.8" />
-                    <circle cx="251" cy="239" r="2.8" />
-                    <circle cx="251" cy="61" r="2.8" />
-                  </g>
-
-                  <!-- Architectural Swiss Wireframe Public Health Cross (+) -->
-                  <path
-                    d="M306 44 H374 V116 H446 V184 H374 V256 H306 V184 H234 V116 H306 Z"
-                    fill="rgba(14, 165, 233, 0.045)"
-                    stroke="#0EA5E9"
-                    stroke-width="1.6"
-                    stroke-opacity="0.52"
-                    stroke-linejoin="round"
-                  />
-                  <path
-                    d="M315 53 H365 V125 H437 V175 H365 V247 H315 V175 H243 V125 H315 Z"
-                    stroke="#38BDF8"
-                    stroke-width="0.85"
-                    stroke-opacity="0.48"
-                    stroke-linejoin="round"
-                  />
-
-                  <!-- Subtle clinical registration hairline -->
-                  <line x1="340" y1="22" x2="340" y2="278" stroke="#7DD3FC" stroke-width="0.7" opacity="0.34" />
-
-                  <!-- Medically Accurate Sinus Rhythm ECG Heartbeat Pulse (P-QRS-T) -->
-                  <path
-                    d="M12 150 L216 150 C226 150 232 135 244 135 C256 135 262 150 272 150 L290 150 L299 165 L320 62 L339 224 L354 150 L378 150 C392 150 401 122 418 122 C435 122 444 150 458 150 L668 150"
-                    stroke="url(#ecgGlow)"
-                    stroke-width="6.5"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  />
-                  <path
-                    class="ecg-pulse-line"
-                    d="M12 150 L216 150 C226 150 232 135 244 135 C256 135 262 150 272 150 L290 150 L299 165 L320 62 L339 224 L354 150 L378 150 C392 150 401 122 418 122 C435 122 444 150 458 150 L668 150"
-                    stroke="url(#ecgStroke)"
-                    stroke-width="2.3"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  />
-                  <!-- Vital peak indicator at R-wave -->
-                  <circle cx="320" cy="62" r="3.4" fill="#0EA5E9" />
-                  <circle cx="320" cy="62" r="7.5" stroke="#38BDF8" stroke-width="1" opacity="0.48" />
-                </g>
-              </svg>
-            </div>
-
-            <p class="hero-nk-lead">
-              A youth-led, multidisciplinary public health collective in Kerala bringing together health-science
-              students, researchers, professionals, and communities to build perspectives, mobilise people, and create
-              healthier societies.
-            </p>
-
-            <div class="hero-nk-actions">
-              <a class="hero-cta-primary" href="#join" data-route="join">Join the collective &rarr;</a>
-              <a class="action-underline" href="#vision" data-route="vision">See our mandate &rarr;</a>
-            </div>
-          </div>
-
-          <!-- Interactive Architectural Proof / Context Bar -->
-          <div class="hero-proof-bar" aria-label="Collective architecture at a glance">
-            <div class="hero-proof-intro">
-              <span class="slash">/</span>Building Kerala's youth-led public health movement.
-            </div>
-            <ul class="hero-proof-metrics">
-              <li class="proof-metric">
-                <a class="proof-metric-link" href="#vision" data-route="vision">
-                  <span class="proof-metric-num">02 <span class="proof-metric-arrow" aria-hidden="true">&rarr;</span></span>
-                  <span class="proof-metric-label">Foundational Visions</span>
-                </a>
-              </li>
-              <li class="proof-metric">
-                <a class="proof-metric-link" href="#programmes" data-route="programmes">
-                  <span class="proof-metric-num">03 <span class="proof-metric-arrow" aria-hidden="true">&rarr;</span></span>
-                  <span class="proof-metric-label">Functional Wings</span>
-                </a>
-              </li>
-              <li class="proof-metric">
-                <a class="proof-metric-link" href="#programmes" data-route="programmes" data-wing="All" data-scroll="programme-portfolio">
-                  <span class="proof-metric-num">06 <span class="proof-metric-arrow" aria-hidden="true">&rarr;</span></span>
-                  <span class="proof-metric-label">Programme Pillars</span>
-                </a>
-              </li>
-              <li class="proof-metric">
-                <a class="proof-metric-link" href="#join" data-route="join">
-                  <span class="proof-metric-num">07 <span class="proof-metric-arrow" aria-hidden="true">&rarr;</span></span>
-                  <span class="proof-metric-label">Membership Pathways</span>
-                </a>
-              </li>
-            </ul>
+            <!-- 4 Team Portraits Positioned Along the Desktop Heartbeat (and Clean Grid on Phone) -->
+            <div class="home-ecg-portraits" id="home-ecg-portraits"></div>
           </div>
         </div>
       </div>
 
-      <!-- Goal-Directed Persona Pathways -->
-      <div class="section">
+      <!-- 2. How You Can Take Part (5 Role Cards) -->
+      <div class="home-section">
         <div class="container">
-          <div class="section-header">
-            <span class="eyebrow">Start Where You Are</span>
-            <h2>Designed for every contributor to population health</h2>
-            <p class="lead">
-              Health is shaped beyond clinic walls—by social, economic, environmental, and behavioural determinants.
-              Choose the pathway that matches your role.
-            </p>
+          <h2 class="home-h2">How you can take part</h2>
+          <div class="role-cards-grid">
+            <article class="role-card">
+              <h3><span class="slash-accent" aria-hidden="true">/</span> Student</h3>
+              <p>Get fieldwork, workshops and a research mentor.</p>
+              <a class="role-card-link" href="#home-join-form" data-home-role="Student">
+                <span>Join as a student</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
+              </a>
+            </article>
+
+            <article class="role-card">
+              <h3><span class="slash-accent" aria-hidden="true">/</span> Volunteer</h3>
+              <p>Run school health clubs and local campaigns.</p>
+              <a class="role-card-link" href="#home-join-form" data-home-role="Volunteer">
+                <span>Join as a volunteer</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
+              </a>
+            </article>
+
+            <article class="role-card">
+              <h3><span class="slash-accent" aria-hidden="true">/</span> Professional</h3>
+              <p>Share your skills and mentor students.</p>
+              <a class="role-card-link" href="#home-join-form" data-home-role="Professional">
+                <span>Join as a professional</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
+              </a>
+            </article>
+
+            <article class="role-card">
+              <h3><span class="slash-accent" aria-hidden="true">/</span> Researcher</h3>
+              <p>Lead studies and guide student teams.</p>
+              <a class="role-card-link" href="#home-join-form" data-home-role="Researcher">
+                <span>Join as a researcher</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
+              </a>
+            </article>
+
+            <article class="role-card">
+              <h3><span class="slash-accent" aria-hidden="true">/</span> Institution</h3>
+              <p>Host programmes and field placements.</p>
+              <a class="role-card-link" href="#home-join-form" data-home-role="Institution">
+                <span>Partner with us</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
+              </a>
+            </article>
           </div>
-          <div class="grid-4" id="home-pathways"></div>
         </div>
       </div>
 
-      <!-- Dual Vision Snapshot -->
-      <div class="section section-tint">
+      <!-- 3. Why We Exist (Pale Blue Band + Full-Width Heartbeat Divider) -->
+      <div class="home-section home-band-pale home-why-band">
         <div class="container">
-          <div class="section-header">
-            <span class="eyebrow">Dual Vision</span>
-            <h2>Bridging academic training and community action</h2>
-            <p class="lead">
-              Conventional health-science education rarely provides structured field exposure to real-world public health
-              challenges, while communities need trustworthy, scientific health literacy. Our work closes both gaps together.
-            </p>
+          <h2 class="home-h2">Why we exist</h2>
+        </div>
+
+        <div class="why-ecg-divider" aria-hidden="true">
+          <svg viewBox="0 0 1440 88" fill="none" preserveAspectRatio="none">
+            <path
+              d="M 0 44 H 612 L 630 56 L 672 10 L 728 78 L 762 44 H 1440"
+              stroke="#0EA5E9"
+              stroke-width="3.2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              vector-effect="non-scaling-stroke"
+            />
+          </svg>
+        </div>
+
+        <div class="container">
+          <div class="home-two-col">
+            <div class="home-why-col">
+              <h3>Students rarely learn outside the clinic</h3>
+              <p>We give them field experience, research mentorship and a view of whole populations.</p>
+            </div>
+            <div class="home-why-col">
+              <h3>Communities need health information they can trust</h3>
+              <p>We work with schools, neighbourhoods and institutions to share the science clearly.</p>
+            </div>
           </div>
-          <div class="grid-2" id="home-visions"></div>
         </div>
       </div>
 
-      <!-- High-Contrast Minimalist Mission Statement Band -->
-      <div class="mission-band">
-        <div class="container" style="display: grid; gap: 1.25rem;">
-          <span class="eyebrow">Our Mission</span>
-          <h2>
-            To mobilise youth, students, professionals, and communities towards a comprehensive public health perspective
-            through education, exposure, research, collaboration, and collective action<span class="hero-nk-dot" aria-hidden="true">.</span>
-          </h2>
-          <div class="btn-group" style="margin-block-start: 0.5rem;">
-            <a class="action-underline" href="#vision" data-route="vision">Read full mandate &amp; principles &rarr;</a>
-            <a class="action-underline" href="#governance" data-route="governance">View governance &amp; M&amp;E &rarr;</a>
+      <!-- 4. What We Do (6 Programme Rows) -->
+      <div class="home-section">
+        <div class="container">
+          <h2 class="home-h2">What we do</h2>
+          <ul class="home-prog-list">
+            <li class="home-prog-row">
+              <span class="home-prog-title">School and youth clubs</span>
+              <div class="home-prog-desc">
+                <strong>Young Public Health Champions</strong>
+                <span>Health clubs, quizzes and peer teaching</span>
+              </div>
+              <a class="home-prog-link" href="#programmes" data-route="programmes" data-wing="All" data-scroll="prog-school-youth" aria-label="Details about School and youth clubs">
+                <span>Details</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
+              </a>
+            </li>
+
+            <li class="home-prog-row">
+              <span class="home-prog-title">Student research</span>
+              <div class="home-prog-desc">
+                <strong>Student Public Health Research Collaborative</strong>
+                <span>Research teams across campuses, with training and mentors</span>
+              </div>
+              <a class="home-prog-link" href="#programmes" data-route="programmes" data-wing="All" data-scroll="prog-research-collab" aria-label="Details about Student research">
+                <span>Details</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
+              </a>
+            </li>
+
+            <li class="home-prog-row">
+              <span class="home-prog-title">Workshops and talks</span>
+              <div class="home-prog-desc">
+                <strong>Public Health Conversations, every month</strong>
+                <span>Epidemiology, study design and scientific writing</span>
+              </div>
+              <a class="home-prog-link" href="#programmes" data-route="programmes" data-wing="All" data-scroll="prog-workshops-knowledge" aria-label="Details about Workshops and talks">
+                <span>Details</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
+              </a>
+            </li>
+
+            <li class="home-prog-row">
+              <span class="home-prog-title">Public education</span>
+              <div class="home-prog-desc">
+                <strong>Awareness campaigns through the year</strong>
+                <span>Plain-language toolkits for homes and campuses</span>
+              </div>
+              <a class="home-prog-link" href="#programmes" data-route="programmes" data-wing="All" data-scroll="prog-ph-education" aria-label="Details about Public education">
+                <span>Details</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
+              </a>
+            </li>
+
+            <li class="home-prog-row">
+              <span class="home-prog-title">Community health</span>
+              <div class="home-prog-desc">
+                <strong>Health camps and preventive screening</strong>
+                <span>Local projects near our campuses</span>
+              </div>
+              <a class="home-prog-link" href="#programmes" data-route="programmes" data-wing="All" data-scroll="prog-community-engagement" aria-label="Details about Community health">
+                <span>Details</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
+              </a>
+            </li>
+
+            <li class="home-prog-row">
+              <span class="home-prog-title">Internships</span>
+              <div class="home-prog-desc">
+                <strong>Guided placements</strong>
+                <span>Research, community and digital health, with a mentor</span>
+              </div>
+              <a class="home-prog-link" href="#programmes" data-route="programmes" data-wing="All" data-scroll="prog-internship-mentorship" aria-label="Details about Internships">
+                <span>Details</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 5. Health Themes We Work On (3 Columns) -->
+      <div class="home-section home-themes-section">
+        <div class="container">
+          <h2 class="home-h2">Health themes we work on</h2>
+          <div class="home-themes-grid">
+            <div class="home-theme-col">
+              <h3><span class="slash-accent" aria-hidden="true">/</span> Infection and environment</h3>
+              <ul>
+                <li>One Health: people, animals, environment</li>
+                <li>Infectious diseases and outbreaks</li>
+              </ul>
+            </div>
+
+            <div class="home-theme-col">
+              <h3><span class="slash-accent" aria-hidden="true">/</span> Health through life</h3>
+              <ul>
+                <li>Heart disease, diabetes and cancer</li>
+                <li>Mental and youth health</li>
+                <li>Women's and child health</li>
+              </ul>
+            </div>
+
+            <div class="home-theme-col">
+              <h3><span class="slash-accent" aria-hidden="true">/</span> Systems and fairness</h3>
+              <ul>
+                <li>Health at work</li>
+                <li>Digital public health</li>
+                <li>Housing, income and health equity</li>
+                <li>Health systems and policy</li>
+              </ul>
+            </div>
+          </div>
+          <div style="margin-block-start: 1.75rem;">
+            <a class="home-text-link-blue" href="#themes" data-route="themes">Explore all nine health themes</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 6. Who We Are & How We're Run (Pale Blue Band) -->
+      <div class="home-section home-band-pale">
+        <div class="container">
+          <div class="home-two-col home-people-gov">
+            <div>
+              <h2 class="home-h2">Who we are</h2>
+              <div class="home-team-mini-grid" id="home-team-mini"></div>
+              <a class="home-text-link-blue" href="#team" data-route="team">Meet the whole team</a>
+            </div>
+
+            <div>
+              <h2 class="home-h2">How we're run</h2>
+              <ul class="home-gov-list">
+                <li>
+                  <strong>Reviewed every quarter</strong>
+                  <span>Seven measures, from participation to funding</span>
+                </li>
+                <li>
+                  <strong>Reported every year</strong>
+                  <span>Our activities and accounts, open to read</span>
+                </li>
+                <li>
+                  <strong>Responsibly funded</strong>
+                  <span>Donations, partners and grants under Indian rules</span>
+                </li>
+              </ul>
+              <a class="home-text-link-blue" href="#governance" data-route="governance">Read about governance and funding</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 7. Take Your Part (Dark Band + Homepage Join Form) -->
+      <div class="home-take-part" id="home-join-section">
+        <div class="container">
+          <div class="home-take-part-grid">
+            <div class="home-steps-col">
+              <h2 class="home-h2 home-h2-light" id="take-your-part-heading">Take your part</h2>
+              <ol class="home-steps-list">
+                <li>
+                  <span class="home-step-num" aria-hidden="true">1</span>
+                  <div>
+                    <strong>Send your details</strong>
+                    <p>It takes five short answers.</p>
+                  </div>
+                </li>
+                <li>
+                  <span class="home-step-num" aria-hidden="true">2</span>
+                  <div>
+                    <strong>Hear from our founding team</strong>
+                    <p>They read your form and email you.</p>
+                  </div>
+                </li>
+                <li>
+                  <span class="home-step-num" aria-hidden="true">3</span>
+                  <div>
+                    <strong>Start with a programme</strong>
+                    <p>One that suits your interests and district.</p>
+                  </div>
+                </li>
+              </ol>
+            </div>
+
+            <div class="home-form-card">
+              <form id="home-join-form" method="POST" novalidate aria-labelledby="take-your-part-heading">
+                <input type="text" name="_honey" tabindex="-1" autocomplete="off" class="visually-hidden" aria-hidden="true">
+                <div class="home-form-fields">
+                  <div class="home-field">
+                    <label for="home-full-name">Full name</label>
+                    <input
+                      id="home-full-name"
+                      name="fullName"
+                      type="text"
+                      required
+                      minlength="2"
+                      autocomplete="name"
+                      enterkeyhint="next"
+                      data-error="home-name-error"
+                    >
+                    <div id="home-name-error" class="error-msg">
+                      <span role="img" aria-label="Error">!</span> Please enter your full name (at least 2 characters).
+                    </div>
+                  </div>
+
+                  <div class="home-field">
+                    <label for="home-email">Email</label>
+                    <input
+                      id="home-email"
+                      name="email"
+                      type="email"
+                      required
+                      autocomplete="email"
+                      autocorrect="off"
+                      autocapitalize="none"
+                      spellcheck="false"
+                      enterkeyhint="next"
+                      data-error="home-email-error"
+                    >
+                    <div id="home-email-error" class="error-msg">
+                      <span role="img" aria-label="Error">!</span> Please enter a valid email address (for example, name@example.com).
+                    </div>
+                  </div>
+
+                  <div class="home-field-row-2">
+                    <div class="home-field">
+                      <label for="home-role">I am a</label>
+                      <select id="home-role" name="role" required data-error="home-role-error">
+                        <option value="">Choose one</option>
+                        <option value="Student">Student</option>
+                        <option value="Volunteer">Volunteer</option>
+                        <option value="Professional">Professional</option>
+                        <option value="Researcher">Researcher</option>
+                        <option value="Institution">Institution</option>
+                      </select>
+                      <div id="home-role-error" class="error-msg">
+                        <span role="img" aria-label="Error">!</span> Please choose your role.
+                      </div>
+                    </div>
+
+                    <div class="home-field">
+                      <label for="home-district">District</label>
+                      <select id="home-district" name="district" required data-error="home-district-error">
+                        <option value="">Choose one</option>
+                        <option value="Alappuzha">Alappuzha</option>
+                        <option value="Ernakulam">Ernakulam</option>
+                        <option value="Idukki">Idukki</option>
+                        <option value="Kannur">Kannur</option>
+                        <option value="Kasaragod">Kasaragod</option>
+                        <option value="Kollam">Kollam</option>
+                        <option value="Kottayam">Kottayam</option>
+                        <option value="Kozhikode">Kozhikode</option>
+                        <option value="Malappuram">Malappuram</option>
+                        <option value="Palakkad">Palakkad</option>
+                        <option value="Pathanamthitta">Pathanamthitta</option>
+                        <option value="Thiruvananthapuram">Thiruvananthapuram</option>
+                        <option value="Thrissur">Thrissur</option>
+                        <option value="Wayanad">Wayanad</option>
+                      </select>
+                      <div id="home-district-error" class="error-msg">
+                        <span role="img" aria-label="Error">!</span> Please choose your Kerala district.
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="home-field">
+                    <label for="home-college">College or organisation (optional)</label>
+                    <input
+                      id="home-college"
+                      name="college"
+                      type="text"
+                      autocomplete="organization"
+                      enterkeyhint="done"
+                    >
+                  </div>
+
+                  <div class="home-form-submit-row">
+                    <button class="home-btn-sky" id="home-submit-btn" type="submit">Send my details</button>
+                    <p class="home-form-note">Used only for joining and programme updates.</p>
+                  </div>
+                </div>
+              </form>
+
+              <div id="home-join-success" class="home-form-success" role="status" hidden tabindex="-1">
+                <span class="success-ref" id="home-join-ref"></span>
+                <h3 id="home-join-success-title">Details sent</h3>
+                <p id="home-join-success-detail"></p>
+                <div class="success-actions">
+                  <button type="button" class="btn-ghost-sm" id="home-copy-btn">Copy Summary</button>
+                  <a class="btn-ghost-sm" href="#programmes" data-route="programmes">Explore programmes</a>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -436,7 +643,7 @@
 
           <div class="closing-strip">
             <p>Interested in co-leading a campus programme, workshop, or research cohort?</p>
-            <a class="action-underline" href="#join" data-route="join">Register your interest &rarr;</a>
+            <a class="action-underline" href="#home-join-form" data-home-join="true">Register your interest &rarr;</a>
           </div>
         </div>
       </div>
@@ -448,7 +655,7 @@
     <section class="view-panel" id="view-themes" data-view="themes" aria-labelledby="themes-heading" hidden>
       <div class="page-banner">
         <div class="container">
-          <span class="eyebrow">Thematic Priorities</span>
+          <span class="eyebrow">Health Themes</span>
           <h1 id="themes-heading">Nine priority public health domains<span class="hero-nk-dot" aria-hidden="true">.</span></h1>
           <p class="lead">
             Our thematic scope reflects the evolving epidemiological profile of Kerala and India—addressing emerging
@@ -465,7 +672,7 @@
 
           <div class="closing-strip">
             <p>Working or studying in one of these public health domains across Kerala?</p>
-            <a class="action-underline" href="#join" data-route="join">Connect with our team &rarr;</a>
+            <a class="action-underline" href="#home-join-form" data-home-join="true">Connect with our team &rarr;</a>
           </div>
         </div>
       </div>
@@ -525,7 +732,7 @@
               </p>
               <div class="discipline-grid" id="volunteer-disciplines"></div>
               <div style="margin-block-start: 0.75rem;">
-                <a class="action-underline" href="#join" data-route="join" data-preselect="Student Members">
+                <a class="action-underline" href="#home-join-form" data-home-role="Student">
                   Apply as a Student Member or Campus Coordinator &rarr;
                 </a>
               </div>
@@ -583,7 +790,7 @@
         <div class="container">
           <div class="closing-strip">
             <p>Representing a medical college, school, NGO, or research group exploring collaboration?</p>
-            <a class="action-underline" href="#join" data-route="join" data-preselect="Institutional Collaborators">
+            <a class="action-underline" href="#home-join-form" data-home-role="Institution">
               Partner with Kerala Public Health Collective &rarr;
             </a>
           </div>
@@ -764,7 +971,7 @@
               </div>
             </form>
 
-            <div id="join-success" class="form-success" hidden tabindex="-1" style="margin-block-start: 1.25rem;">
+            <div id="join-success" class="form-success" role="status" hidden tabindex="-1" style="margin-block-start: 1.25rem;">
               <span class="success-ref" id="join-success-ref"></span>
               <h3 id="join-success-title" style="margin-block-end: 0.4rem;">Expression of Interest Sent</h3>
               <p id="join-success-detail" class="member-meta"></p>
@@ -921,7 +1128,7 @@
               </div>
             </form>
 
-            <div id="contact-success" class="form-success" hidden tabindex="-1" style="margin-block-start: 1.25rem;">
+            <div id="contact-success" class="form-success" role="status" hidden tabindex="-1" style="margin-block-start: 1.25rem;">
               <span class="success-ref" id="contact-success-ref"></span>
               <h3 id="contact-success-title" style="margin-block-end: 0.4rem;">Message Sent</h3>
               <p id="contact-success-detail" class="member-meta"></p>
@@ -951,65 +1158,29 @@
 
   <footer class="site-footer">
     <div class="container">
-      <div class="footer-grid">
-        <div>
-          <a class="site-brand" href="#home" data-route="home" aria-label="Kerala Public Health Collective Home" style="margin-block-end: 0.9rem;">
-            <img
-              class="site-logo site-logo-footer"
-              src="./logo.png"
-              alt="Kerala Public Health Collective"
-              width="640"
-              height="331"
-              loading="lazy"
-              decoding="async"
-            >
+      <div class="footer-bar">
+        <div class="footer-brand-block">
+          <a class="footer-brand-title" href="#home" data-route="home">
+            <span class="slash-accent" aria-hidden="true">/</span>
+            <span data-brand-name>Kerala Public Health Collective</span>
           </a>
-          <p style="max-inline-size: 40ch;">
-            All for Health: Building Perspectives. Mobilising People. Creating Healthier Societies.
-            Rooted in Kerala and open to multidisciplinary collaboration.
-          </p>
-          <div class="footer-meta-note">
-            <span>Thiruvananthapuram &amp; Kochi · Kerala, India</span>
-            <span>·</span>
-            <a href="#contact" data-route="contact">Contact our Coordination Desk</a>
-          </div>
+          <p class="footer-location">Thiruvananthapuram and Kochi, Kerala, India</p>
         </div>
 
-        <div>
-          <h3 class="footer-heading">Navigate</h3>
+        <nav class="footer-nav" aria-label="Footer">
           <ul class="footer-links">
-            <li><a href="#home" data-route="home">Overview</a></li>
-            <li><a href="#vision" data-route="vision">Vision &amp; Mandate</a></li>
-            <li><a href="#programmes" data-route="programmes">Programmes &amp; Flagships</a></li>
-            <li><a href="#themes" data-route="themes">Thematic Areas</a></li>
+            <li><a href="#vision" data-route="vision">About</a></li>
+            <li><a href="#programmes" data-route="programmes">Programmes</a></li>
+            <li><a href="#themes" data-route="themes">Health themes</a></li>
+            <li><a href="#team" data-route="team">Team</a></li>
+            <li><a href="#governance" data-route="governance">Governance</a></li>
+            <li><a href="#contact" data-route="contact">Contact</a></li>
           </ul>
-        </div>
-
-        <div>
-          <h3 class="footer-heading">People &amp; Governance</h3>
-          <ul class="footer-links">
-            <li><a href="#team" data-route="team">The Team</a></li>
-            <li><a href="#governance" data-route="governance">Governance, M&amp;E &amp; Funding</a></li>
-            <li><a href="#join" data-route="join">Membership &amp; Expression of Interest</a></li>
-            <li><a href="#contact" data-route="contact">General Contact &amp; Inquiries</a></li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="footer-bottom">
-        <span><strong data-brand-name>Kerala Public Health Collective</strong> · Youth-Led Public Health Initiative, Kerala.</span>
-        <button type="button" class="btn-ghost-sm" id="print-brief-btn" aria-label="Print or save Mandate, Team and Governance brief as PDF">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <polyline points="6 9 6 2 18 2 18 9"></polyline>
-            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
-            <rect x="6" y="14" width="12" height="8"></rect>
-          </svg>
-          Print / Save Brief
-        </button>
+        </nav>
       </div>
     </div>
   </footer>
 
-  <script type="module" src="./app.js?v=nk16"></script>
+  <script type="module" src="./app.js?v=nk21"></script>
 </body>
 </html>

@@ -15,7 +15,7 @@ export const SITE_CONFIG = {
   tagline: "All for Health: Building Perspectives. Mobilising People. Creating Healthier Societies.",
   region: "Kerala, India",
   stage: "Founding Phase",
-  contactEmail: "drkarthikak29@gmail.com",
+  contactEmail: "kphc.org@gmail.com",
   contactNote: "Expressions of interest are coordinated by the Founding Team across Kerala."
 };
 
