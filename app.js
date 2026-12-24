@@ -1921,7 +1921,7 @@ function applyLanguage(lang) {
   }
 
   document.querySelectorAll("[data-lang-toggle]").forEach((btn) => {
-    btn.textContent = next === "ml" ? "EN" : "മല";
+    btn.textContent = next === "ml" ? "English" : "മലയാളം";
     btn.setAttribute(
       "aria-label",
       next === "ml" ? "Switch language to English" : "Switch language to Malayalam"
