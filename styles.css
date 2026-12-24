@@ -32,18 +32,23 @@
   --status-error-bg: #fef2f2;
   --status-valid: #15803d;
 
-  /* Modern Geometric Neo-Grotesk Typography */
-  --font-display: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --font-sans: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  /* Classic Editorial Serif + Geometric Neo-Grotesk + Malayalam Stack */
+  --font-serif: "Newsreader", Georgia, "Times New Roman", serif;
+  --font-display: "Plus Jakarta Sans", "Noto Sans Malayalam", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-sans: "Plus Jakarta Sans", "Noto Sans Malayalam", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 
   /* Adaptive Input Target Size (WCAG 2.5.8 / 2.5.5) */
   --target-size: 24px;
 
   --container-max: 80rem;         /* 1280px centred content width */
-  --radius-sm: 6px;
-  --radius-md: 10px;
-  --radius-lg: 14px;
+  --radius-sm: 5px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
   --shadow-lg: 0 24px 60px -20px rgba(7, 21, 31, 0.22);
+}
+
+html[lang="ml"] {
+  --font-serif: "Noto Sans Malayalam", "Plus Jakarta Sans", system-ui, sans-serif;
 }
 
 @media (pointer: coarse) {
@@ -289,6 +294,40 @@ main[tabindex="-1"]:focus:not(:focus-visible) {
 .site-nav {
   display: flex;
   align-items: center;
+  gap: 0.5rem;
+}
+
+.lang-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-block-size: 2.75rem;
+  min-inline-size: 2.75rem;
+  padding: 0.4rem 0.7rem;
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--ink-secondary);
+  background: transparent;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease, transform 0.12s ease;
+}
+
+.lang-toggle:hover {
+  color: var(--brand-primary);
+  border-color: var(--brand-sky);
+  background: var(--bg-tint);
+}
+
+.lang-toggle:active {
+  transform: translateY(1px);
+}
+
+.nav-lang-desktop {
+  display: none;
 }
 
 .menu-button {
@@ -445,8 +484,9 @@ main[tabindex="-1"]:focus:not(:focus-visible) {
   display: none;
 }
 
-/* Wide Inline Layout — Matching Mockup (Logo · Clean Sentence-Case Nav · Dark Join us Button) */
-.site-header.is-wide .menu-button {
+/* Wide Inline Layout — Logo · Clean Sentence-Case Nav · Minimalist Lang · Dark Join us Button */
+.site-header.is-wide .menu-button,
+.site-header.is-wide .lang-toggle-mobile {
   display: none;
 }
 
@@ -465,7 +505,7 @@ main[tabindex="-1"]:focus:not(:focus-visible) {
   align-items: center;
   justify-content: center;
   flex: 1 0 auto;
-  gap: 0.5rem;
+  gap: 0.4rem;
   inline-size: auto;
   max-inline-size: none;
   block-size: auto;
@@ -492,15 +532,20 @@ main[tabindex="-1"]:focus:not(:focus-visible) {
   margin-inline-start: auto;
 }
 
-.site-header.is-wide .site-menu li:last-child {
+.site-header.is-wide .site-menu .nav-lang-desktop {
+  display: flex;
+  align-items: center;
   margin-inline-start: auto;
-  min-inline-size: 6.5rem;
+}
+
+.site-header.is-wide .site-menu li:last-child {
+  margin-inline-start: 0.35rem;
   display: flex;
   justify-content: flex-end;
 }
 
 .site-header.is-wide .site-menu a {
-  padding: 0.5rem 0.8rem;
+  padding: 0.5rem 0.72rem;
   font-size: 0.94rem;
   font-weight: 500;
   color: var(--ink-primary);
@@ -520,7 +565,7 @@ main[tabindex="-1"]:focus:not(:focus-visible) {
 }
 
 .site-header.is-wide .site-menu a[aria-current="page"]::before {
-  inset-inline: 0.8rem;
+  inset-inline: 0.72rem;
   inset-block-start: auto;
   inset-block-end: 0.2rem;
   inline-size: auto;
@@ -532,12 +577,12 @@ main[tabindex="-1"]:focus:not(:focus-visible) {
 .site-header.is-wide .site-menu .nav-cta {
   margin-block-start: 0;
   min-block-size: 2.75rem;
-  padding: 0.6rem 1.45rem;
+  padding: 0.6rem 1.4rem;
   background: var(--ink-primary);
   color: var(--ink-on-dark);
   font-weight: 600;
   font-size: 0.94rem;
-  border-radius: 7px;
+  border-radius: 6px;
   border-block-end: 0;
 }
 
@@ -560,13 +605,15 @@ main[tabindex="-1"]:focus:not(:focus-visible) {
   .home-btn-dark,
   .home-btn-sky,
   .role-card,
-  .ecg-node {
+  .ecg-node,
+  .lang-toggle,
+  .district-chip {
     border: 1px solid ButtonText;
   }
 }
 
 /* ==========================================================================
-   Typography & Signature Underlined Action Links
+   Typography & Classic Editorial Monograph Hierarchy
    ========================================================================== */
 h1,
 h2,
@@ -576,7 +623,7 @@ h4 {
   color: var(--ink-primary);
   margin: 0;
   line-height: 1.12;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.025em;
 }
 
 h1,
@@ -586,14 +633,21 @@ h3 {
 }
 
 h1 {
-  font-size: clamp(2.15rem, 5.2vw, 3.65rem);
-  font-weight: 800;
-  letter-spacing: -0.035em;
+  font-family: var(--font-serif);
+  font-optical-sizing: auto;
+  font-size: clamp(2.25rem, 5vw, 3.8rem);
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
 }
 
 h2 {
-  font-size: clamp(1.55rem, 3.2vw, 2.35rem);
-  font-weight: 700;
+  font-family: var(--font-serif);
+  font-optical-sizing: auto;
+  font-size: clamp(1.7rem, 3.3vw, 2.55rem);
+  font-weight: 500;
+  line-height: 1.12;
+  letter-spacing: -0.025em;
 }
 
 h3 {
@@ -2014,14 +2068,62 @@ dialog[open]::backdrop {
   background: var(--bg-tint);
 }
 
-.home-h2 {
-  font-family: var(--font-display);
-  font-size: clamp(1.85rem, 3.4vw, 2.55rem);
+/* Classic Swiss Editorial Chapter Header (01 — PARTICIPATION) */
+.home-chapter {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin-block-end: 0.65rem;
+}
+
+.home-chapter-num {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--brand-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.home-chapter-rule {
+  display: inline-block;
+  inline-size: 1.5rem;
+  block-size: 1px;
+  background: var(--brand-sky);
+}
+
+.home-chapter-label {
+  font-size: 0.72rem;
   font-weight: 700;
-  line-height: 1.12;
-  letter-spacing: -0.03em;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.home-chapter-light .home-chapter-num {
+  color: var(--brand-sky);
+}
+
+.home-chapter-light .home-chapter-label {
+  color: var(--ink-on-dark-muted);
+}
+
+.home-h2 {
+  font-family: var(--font-serif);
+  font-optical-sizing: auto;
+  font-size: clamp(2rem, 3.6vw, 2.85rem);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
   color: var(--ink-primary);
   margin: 0 0 clamp(1.5rem, 3vw, 2.25rem);
+}
+
+html[lang="ml"] .home-h2 {
+  font-weight: 700;
+  font-size: clamp(1.65rem, 3vw, 2.35rem);
+  line-height: 1.24;
+  letter-spacing: -0.015em;
 }
 
 .home-h2-light {
@@ -2051,6 +2153,12 @@ dialog[open]::backdrop {
   text-wrap: normal;
 }
 
+html[lang="ml"] .home-hero-title {
+  font-size: clamp(2.3rem, 9.2vw, 3.5rem);
+  line-height: 1.16;
+  letter-spacing: -0.02em;
+}
+
 .hero-mobile-break {
   display: block;
 }
@@ -2064,6 +2172,11 @@ dialog[open]::backdrop {
   .home-hero-title {
     font-size: clamp(3.75rem, 9.8vw, 8.5rem);
     white-space: normal;
+  }
+
+  html[lang="ml"] .home-hero-title {
+    font-size: clamp(3rem, 6.8vw, 5.4rem);
+    line-height: 1.14;
   }
 
   .hero-mobile-break {
@@ -2776,47 +2889,47 @@ dialog[open]::backdrop {
     display: block;
     stroke-dasharray: 28 102;
     stroke-dashoffset: 100;
-    animation: ecgTraceSweep 4.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+    animation: ecgTraceSweep 4.8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
   }
 
   .ecg-pulse-path-slow {
-    animation-duration: 5s;
-    animation-delay: 0.9s;
+    animation-duration: 5.6s;
+    animation-delay: 1s;
   }
 
   .home-ecg-portraits::after {
-    animation: ecgVerticalBead 4.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+    animation: ecgVerticalBead 4.8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
   }
 
   .ecg-node-icon {
-    animation: ecgMedallionBreath 4.2s ease-out infinite;
-    animation-delay: calc(0.45s + var(--pillar-idx, 0) * 0.78s);
+    animation: ecgMedallionBreath 4.8s ease-out infinite;
+    animation-delay: calc(0.5s + var(--pillar-idx, 0) * 0.88s);
   }
 
   .ecg-node-icon::after {
-    animation: ecgHaloPulse 4.2s ease-out infinite;
-    animation-delay: calc(0.45s + var(--pillar-idx, 0) * 0.78s);
+    animation: ecgHaloPulse 4.8s ease-out infinite;
+    animation-delay: calc(0.5s + var(--pillar-idx, 0) * 0.88s);
   }
 
   @media (min-width: 64rem) {
     .ecg-node-meera .ecg-node-icon,
     .ecg-node-meera .ecg-node-icon::after {
-      animation-delay: 1.35s;
+      animation-delay: 1.5s;
     }
 
     .ecg-node-karthika .ecg-node-icon,
     .ecg-node-karthika .ecg-node-icon::after {
-      animation-delay: 1.95s;
+      animation-delay: 2.2s;
     }
 
     .ecg-node-zajil .ecg-node-icon,
     .ecg-node-zajil .ecg-node-icon::after {
-      animation-delay: 2.5s;
+      animation-delay: 2.85s;
     }
 
     .ecg-node-avani .ecg-node-icon,
     .ecg-node-avani .ecg-node-icon::after {
-      animation-delay: 3.1s;
+      animation-delay: 3.5s;
     }
   }
 
@@ -2844,7 +2957,7 @@ dialog[open]::backdrop {
   }
 }
 
-/* --- 2. How You Can Take Part (5 Role Cards — Full-Surface Click Affordance) --- */
+/* --- 2. How You Can Take Part (5 Swiss Architectural Role Cards) --- */
 .role-cards-grid {
   display: grid;
   grid-template-columns: 1fr;
@@ -2868,19 +2981,37 @@ dialog[open]::backdrop {
   position: relative;
   display: flex;
   flex-direction: column;
-  padding: 1.45rem 1.35rem 1.1rem;
+  padding: 1.5rem 1.35rem 1.1rem;
   background: var(--bg-surface);
   border: 1px solid var(--border-subtle);
-  border-radius: 10px;
+  border-radius: 6px;
   cursor: pointer;
-  transition: border-color 0.18s ease, box-shadow 0.2s ease, transform 0.18s ease, background-color 0.18s ease;
+  overflow: hidden;
+  transition: border-color 0.2s ease, box-shadow 0.22s ease, transform 0.2s ease, background-color 0.2s ease;
+}
+
+.role-card::before {
+  content: "";
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: 0;
+  block-size: 2.5px;
+  background: var(--brand-sky);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .role-card:hover {
-  border-color: var(--brand-sky);
+  border-color: #b7dcf4;
   background: #fbfdff;
-  box-shadow: 0 14px 32px -20px rgba(3, 105, 161, 0.28);
+  box-shadow: 0 14px 32px -22px rgba(3, 105, 161, 0.28);
   transform: translateY(-2px);
+}
+
+.role-card:hover::before,
+.role-card:has(.role-card-link:focus-visible)::before {
+  transform: scaleX(1);
 }
 
 .role-card:active {
@@ -2892,17 +3023,30 @@ dialog[open]::backdrop {
   outline-offset: 3px;
 }
 
+.role-card-num {
+  position: absolute;
+  inset-block-start: 1.05rem;
+  inset-inline-end: 1.15rem;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 0.85rem;
+  color: var(--ink-muted);
+  opacity: 0.7;
+  font-variant-numeric: tabular-nums;
+}
+
 .role-card h3 {
   font-family: var(--font-display);
-  font-size: 1.2rem;
+  font-size: 1.18rem;
   font-weight: 700;
   color: var(--ink-primary);
   margin: 0 0 0.7rem;
+  padding-inline-end: 1.5rem;
 }
 
 .role-card p {
   font-size: 1.0625rem;
-  line-height: 1.5;
+  line-height: 1.52;
   color: var(--ink-secondary);
   margin: 0 0 1.4rem;
   flex: 1 1 auto;
@@ -2927,7 +3071,7 @@ dialog[open]::backdrop {
   content: "";
   position: absolute;
   inset: 0;
-  border-radius: 10px;
+  border-radius: 6px;
 }
 
 .role-card-link:focus-visible {
@@ -2947,15 +3091,47 @@ dialog[open]::backdrop {
   transform: translateX(4px);
 }
 
-/* --- 3. Why We Exist (Pale Blue + Full-Width Heartbeat Divider) --- */
+/* --- 3. Why We Exist (Pale Blue + Classic Manifesto Epigraph + Heartbeat Divider) --- */
+.home-why-header {
+  display: grid;
+  gap: 1rem;
+  align-items: end;
+}
+
+@media (min-width: 56rem) {
+  .home-why-header {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: 2.5rem;
+  }
+}
+
 .home-why-band .home-h2 {
-  margin-block-end: 0.75rem;
+  margin-block-end: 0;
+}
+
+.home-manifesto-quote {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-optical-sizing: auto;
+  font-size: clamp(1.16rem, 1.9vw, 1.46rem);
+  line-height: 1.44;
+  color: var(--ink-secondary);
+  max-inline-size: 46ch;
+  padding-inline-start: 1.1rem;
+  border-inline-start: 2px solid var(--brand-sky);
+  margin: 0;
+}
+
+html[lang="ml"] .home-manifesto-quote {
+  font-style: normal;
+  font-size: clamp(1.02rem, 1.5vw, 1.2rem);
+  line-height: 1.62;
 }
 
 .why-ecg-divider {
   width: 100%;
   overflow-x: clip;
-  margin-block: 0.5rem 1.5rem;
+  margin-block: 1rem 1.75rem;
 }
 
 .why-ecg-divider svg {
@@ -2977,23 +3153,31 @@ dialog[open]::backdrop {
 }
 
 .home-why-col h3 {
-  font-family: var(--font-display);
-  font-size: clamp(1.3rem, 2.2vw, 1.65rem);
-  font-weight: 700;
-  line-height: 1.24;
+  font-family: var(--font-serif);
+  font-optical-sizing: auto;
+  font-size: clamp(1.4rem, 2.3vw, 1.78rem);
+  font-weight: 500;
+  line-height: 1.22;
+  letter-spacing: -0.02em;
   color: var(--ink-primary);
   margin: 0 0 0.75rem;
   max-inline-size: 28ch;
 }
 
+html[lang="ml"] .home-why-col h3 {
+  font-weight: 700;
+  font-size: clamp(1.22rem, 1.9vw, 1.45rem);
+  line-height: 1.35;
+}
+
 .home-why-col p {
   font-size: 1.0625rem;
-  line-height: 1.6;
+  line-height: 1.62;
   color: var(--ink-secondary);
   max-inline-size: 46ch;
 }
 
-/* --- 4. What We Do (6 Interactive Swiss Programme Hairline Rows) --- */
+/* --- 4. What We Do (6 Interactive Swiss Indexed Programme Rows) --- */
 .home-prog-list {
   list-style: none;
   margin: 0;
@@ -3005,12 +3189,12 @@ dialog[open]::backdrop {
   position: relative;
   display: grid;
   grid-template-columns: 1fr;
-  gap: 0.45rem 1.5rem;
+  gap: 0.35rem 1.35rem;
   align-items: center;
   padding: 1.3rem 0.65rem;
   margin-inline: -0.65rem;
   border-block-end: 1px solid var(--border-subtle);
-  border-radius: 8px;
+  border-radius: 6px;
   cursor: pointer;
   transition: background-color 0.16s ease, padding-inline-start 0.18s ease;
 }
@@ -3020,8 +3204,8 @@ dialog[open]::backdrop {
   position: absolute;
   inset-inline-start: 0;
   inset-block: 0.65rem;
-  inline-size: 3px;
-  border-radius: 3px;
+  inline-size: 2.5px;
+  border-radius: 2px;
   background: var(--brand-sky);
   opacity: 0;
   transform: scaleY(0.4);
@@ -3046,8 +3230,8 @@ dialog[open]::backdrop {
 
 @media (min-width: 48rem) {
   .home-prog-row {
-    grid-template-columns: minmax(12rem, 1.15fr) minmax(16rem, 2fr) auto;
-    padding: 1.45rem 0.85rem;
+    grid-template-columns: 2.1rem minmax(12rem, 1.15fr) minmax(16rem, 2fr) auto;
+    padding: 1.5rem 0.85rem;
     margin-inline: -0.85rem;
   }
 
@@ -3056,12 +3240,31 @@ dialog[open]::backdrop {
   }
 }
 
+.home-prog-index {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 0.94rem;
+  color: var(--ink-muted);
+  font-variant-numeric: tabular-nums;
+  transition: color 0.15s ease;
+}
+
+.home-prog-row:hover .home-prog-index {
+  color: var(--brand-primary);
+}
+
 .home-prog-title {
-  font-family: var(--font-display);
-  font-size: 1.18rem;
-  font-weight: 700;
+  font-family: var(--font-serif);
+  font-optical-sizing: auto;
+  font-size: 1.28rem;
+  font-weight: 500;
   color: var(--ink-primary);
   transition: color 0.15s ease;
+}
+
+html[lang="ml"] .home-prog-title {
+  font-weight: 700;
+  font-size: 1.12rem;
 }
 
 .home-prog-row:hover .home-prog-title {
@@ -3338,17 +3541,19 @@ dialog[open]::backdrop {
 
 .home-steps-list li {
   display: grid;
-  grid-template-columns: 2.25rem minmax(0, 1fr);
+  grid-template-columns: 2.5rem minmax(0, 1fr);
   gap: 0.85rem;
-  align-items: start;
+  align-items: baseline;
 }
 
 .home-step-num {
-  font-family: var(--font-display);
-  font-size: 1.75rem;
-  font-weight: 700;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.55rem;
+  font-weight: 500;
   line-height: 1;
   color: var(--brand-sky);
+  font-variant-numeric: tabular-nums;
 }
 
 .home-steps-list strong {
@@ -3366,11 +3571,80 @@ dialog[open]::backdrop {
   margin: 0;
 }
 
+/* Minimalist Interactive 14-District Kerala Index */
+.kerala-district-strip {
+  margin-block-start: 2.25rem;
+  padding-block-start: 1.5rem;
+  border-block-start: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.kerala-district-label {
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-on-dark-muted);
+  margin-block-end: 0.85rem;
+}
+
+.kerala-district-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.district-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-block-size: 2.25rem;
+  padding: 0.35rem 0.72rem;
+  font-family: var(--font-sans);
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: #cfe0ee;
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 4px;
+  cursor: pointer;
+  transition: border-color 0.16s ease, color 0.16s ease, background-color 0.16s ease, transform 0.12s ease;
+}
+
+.district-chip.is-hub::before {
+  content: "";
+  inline-size: 5px;
+  block-size: 5px;
+  border-radius: 50%;
+  background: var(--brand-sky);
+  flex-shrink: 0;
+}
+
+.district-chip:hover {
+  border-color: var(--brand-sky);
+  color: #ffffff;
+  background: rgba(14, 165, 233, 0.14);
+}
+
+.district-chip:active {
+  transform: translateY(1px);
+}
+
+.district-chip.is-selected {
+  background: var(--brand-sky);
+  border-color: var(--brand-sky);
+  color: var(--ink-primary);
+  font-weight: 700;
+}
+
+.district-chip.is-selected.is-hub::before {
+  background: var(--ink-primary);
+}
+
 .home-form-card {
   background: #ffffff;
   color: var(--ink-primary);
-  border-radius: 12px;
-  padding: clamp(1.4rem, 3.2vw, 2.25rem);
+  border-radius: 8px;
+  padding: clamp(1.45rem, 3.2vw, 2.35rem);
   box-shadow: 0 24px 56px -24px rgba(0, 0, 0, 0.45);
 }
 

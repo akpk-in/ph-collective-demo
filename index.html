@@ -44,16 +44,16 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..500&family=Noto+Sans+Malayalam:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
     rel="stylesheet"
   >
-  <link rel="stylesheet" href="./styles.css?v=nk25">
+  <link rel="stylesheet" href="./styles.css?v=nk26">
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
   <div id="filter-announcer" class="visually-hidden" role="status" aria-live="polite" aria-atomic="true"></div>
 
-  <!-- Minimalist Architectural Header (Logo · Nav · Join us) -->
+  <!-- Minimalist Architectural Header (Logo · Nav · Language · Join us) -->
   <header class="site-header" id="site-header">
     <div class="scroll-progress-bar" aria-hidden="true"></div>
     <div class="container header-inner" id="header-inner">
@@ -71,6 +71,13 @@
 
       <nav class="site-nav" aria-label="Primary">
         <button
+          type="button"
+          class="lang-toggle lang-toggle-mobile"
+          data-lang-toggle="true"
+          aria-label="Switch language to Malayalam"
+        >മല</button>
+
+        <button
           class="menu-button"
           id="menu-toggle"
           type="button"
@@ -83,18 +90,26 @@
             <line x1="3" y1="12" x2="21" y2="12"></line>
             <line x1="3" y1="18" x2="21" y2="18"></line>
           </svg>
-          <span>Menu</span>
+          <span data-i18n="nav.menu">Menu</span>
         </button>
 
         <ul id="site-menu" class="site-menu" popover="auto">
-          <li class="nav-home-mobile"><a href="#home" data-route="home">Home</a></li>
-          <li class="nav-first-desktop"><a href="#vision" data-route="vision">About</a></li>
-          <li><a href="#programmes" data-route="programmes">Programmes</a></li>
-          <li><a href="#themes" data-route="themes">Health themes</a></li>
-          <li><a href="#team" data-route="team">Team</a></li>
-          <li><a href="#governance" data-route="governance">Governance</a></li>
-          <li><a href="#contact" data-route="contact">Contact</a></li>
-          <li><a href="#home-join-form" data-home-join="true" class="nav-cta">Join us</a></li>
+          <li class="nav-home-mobile"><a href="#home" data-route="home" data-i18n="nav.home">Home</a></li>
+          <li class="nav-first-desktop"><a href="#vision" data-route="vision" data-i18n="nav.about">About</a></li>
+          <li><a href="#programmes" data-route="programmes" data-i18n="nav.programmes">Programmes</a></li>
+          <li><a href="#themes" data-route="themes" data-i18n="nav.themes">Health themes</a></li>
+          <li><a href="#team" data-route="team" data-i18n="nav.team">Team</a></li>
+          <li><a href="#governance" data-route="governance" data-i18n="nav.governance">Governance</a></li>
+          <li><a href="#contact" data-route="contact" data-i18n="nav.contact">Contact</a></li>
+          <li class="nav-lang-desktop">
+            <button
+              type="button"
+              class="lang-toggle"
+              data-lang-toggle="true"
+              aria-label="Switch language to Malayalam"
+            >മല</button>
+          </li>
+          <li><a href="#home-join-form" data-home-join="true" class="nav-cta" data-i18n="nav.join">Join us</a></li>
         </ul>
       </nav>
     </div>
@@ -102,14 +117,14 @@
 
   <main id="main-content" tabindex="-1">
     <!-- ===================================================================
-         VIEW 1: HOME (Redesigned Editorial Homepage)
+         VIEW 1: HOME (Classic Minimalist Editorial Homepage)
          =================================================================== -->
     <section class="view-panel is-active" id="view-home" data-view="home" aria-labelledby="home-heading">
-      <!-- 1. Hero with Heartbeat SVG & Team Portraits -->
+      <!-- 1. Hero with Heartbeat SVG & Mission Pillar Medallions -->
       <div class="home-hero">
         <div class="container">
           <h1 class="home-hero-title" id="home-heading">
-            All for <br class="hero-mobile-break">health<span class="hero-dot" aria-hidden="true">.</span>
+            <span data-i18n="hero.line1">All for</span> <br class="hero-mobile-break"><span data-i18n="hero.line2">health</span><span class="hero-dot" aria-hidden="true">.</span>
           </h1>
         </div>
 
@@ -117,12 +132,12 @@
           <div class="container home-hero-stage">
             <!-- Left Lead Copy & Actions -->
             <div class="home-hero-copy">
-              <p class="home-hero-lead">
+              <p class="home-hero-lead" data-i18n="hero.lead">
                 Kerala's youth-led public health collective. Learn in the field, run a health club or join a research team.
               </p>
               <div class="home-hero-actions">
-                <a class="home-btn-dark" href="#home-join-form" data-home-join="true">Join the collective</a>
-                <a class="home-link-underline" href="#programmes" data-route="programmes">See our programmes</a>
+                <a class="home-btn-dark" href="#home-join-form" data-home-join="true" data-i18n="hero.ctaPrimary">Join the collective</a>
+                <a class="home-link-underline" href="#programmes" data-route="programmes" data-i18n="hero.ctaSecondary">See our programmes</a>
               </div>
             </div>
 
@@ -232,52 +247,62 @@
         </div>
       </div>
 
-      <!-- 2. How You Can Take Part (5 Role Cards) -->
+      <!-- 2. How You Can Take Part (5 Architectural Editorial Role Cards) -->
       <div class="home-section">
         <div class="container">
-          <h2 class="home-h2">How you can take part</h2>
+          <div class="home-chapter" aria-hidden="true">
+            <span class="home-chapter-num">01</span>
+            <span class="home-chapter-rule"></span>
+            <span class="home-chapter-label" data-i18n="chapters.part">Participation</span>
+          </div>
+          <h2 class="home-h2" data-i18n="part.heading">How you can take part</h2>
           <div class="role-cards-grid">
             <article class="role-card">
-              <h3><span class="slash-accent" aria-hidden="true">/</span> Student</h3>
-              <p>Get fieldwork, workshops and a research mentor.</p>
+              <span class="role-card-num" aria-hidden="true">01</span>
+              <h3><span class="slash-accent" aria-hidden="true">/</span> <span data-i18n="role.student.title">Student</span></h3>
+              <p data-i18n="role.student.desc">Get fieldwork, workshops and a research mentor.</p>
               <a class="role-card-link" href="#home-join-form" data-home-role="Student">
-                <span>Join as a student</span>
+                <span data-i18n="role.student.cta">Join as a student</span>
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
               </a>
             </article>
 
             <article class="role-card">
-              <h3><span class="slash-accent" aria-hidden="true">/</span> Volunteer</h3>
-              <p>Run school health clubs and local campaigns.</p>
+              <span class="role-card-num" aria-hidden="true">02</span>
+              <h3><span class="slash-accent" aria-hidden="true">/</span> <span data-i18n="role.volunteer.title">Volunteer</span></h3>
+              <p data-i18n="role.volunteer.desc">Run school health clubs and local campaigns.</p>
               <a class="role-card-link" href="#home-join-form" data-home-role="Volunteer">
-                <span>Join as a volunteer</span>
+                <span data-i18n="role.volunteer.cta">Join as a volunteer</span>
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
               </a>
             </article>
 
             <article class="role-card">
-              <h3><span class="slash-accent" aria-hidden="true">/</span> Professional</h3>
-              <p>Share your skills and mentor students.</p>
+              <span class="role-card-num" aria-hidden="true">03</span>
+              <h3><span class="slash-accent" aria-hidden="true">/</span> <span data-i18n="role.professional.title">Professional</span></h3>
+              <p data-i18n="role.professional.desc">Share your skills and mentor students.</p>
               <a class="role-card-link" href="#home-join-form" data-home-role="Professional">
-                <span>Join as a professional</span>
+                <span data-i18n="role.professional.cta">Join as a professional</span>
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
               </a>
             </article>
 
             <article class="role-card">
-              <h3><span class="slash-accent" aria-hidden="true">/</span> Researcher</h3>
-              <p>Lead studies and guide student teams.</p>
+              <span class="role-card-num" aria-hidden="true">04</span>
+              <h3><span class="slash-accent" aria-hidden="true">/</span> <span data-i18n="role.researcher.title">Researcher</span></h3>
+              <p data-i18n="role.researcher.desc">Lead studies and guide student teams.</p>
               <a class="role-card-link" href="#home-join-form" data-home-role="Researcher">
-                <span>Join as a researcher</span>
+                <span data-i18n="role.researcher.cta">Join as a researcher</span>
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
               </a>
             </article>
 
             <article class="role-card">
-              <h3><span class="slash-accent" aria-hidden="true">/</span> Institution</h3>
-              <p>Host programmes and field placements.</p>
+              <span class="role-card-num" aria-hidden="true">05</span>
+              <h3><span class="slash-accent" aria-hidden="true">/</span> <span data-i18n="role.institution.title">Institution</span></h3>
+              <p data-i18n="role.institution.desc">Host programmes and field placements.</p>
               <a class="role-card-link" href="#home-join-form" data-home-role="Institution">
-                <span>Partner with us</span>
+                <span data-i18n="role.institution.cta">Partner with us</span>
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
               </a>
             </article>
@@ -285,10 +310,20 @@
         </div>
       </div>
 
-      <!-- 3. Why We Exist (Pale Blue Band + Full-Width Heartbeat Divider) -->
+      <!-- 3. Why We Exist (Pale Blue Band + Classic Manifesto Epigraph + Heartbeat Divider) -->
       <div class="home-section home-band-pale home-why-band">
         <div class="container">
-          <h2 class="home-h2">Why we exist</h2>
+          <div class="home-chapter" aria-hidden="true">
+            <span class="home-chapter-num">02</span>
+            <span class="home-chapter-rule"></span>
+            <span class="home-chapter-label" data-i18n="chapters.why">Mandate</span>
+          </div>
+          <div class="home-why-header">
+            <h2 class="home-h2" data-i18n="why.heading">Why we exist</h2>
+            <p class="home-manifesto-quote" data-i18n="why.epigraph">
+              &ldquo;Health is everyone&rsquo;s concern, and ensuring a healthy society is everyone&rsquo;s responsibility.&rdquo;
+            </p>
+          </div>
         </div>
 
         <div class="why-ecg-divider" aria-hidden="true">
@@ -318,90 +353,101 @@
         <div class="container">
           <div class="home-two-col">
             <div class="home-why-col">
-              <h3>Students rarely learn outside the clinic</h3>
-              <p>We give them field experience, research mentorship and a view of whole populations.</p>
+              <h3 data-i18n="why.col1.title">Students rarely learn outside the clinic</h3>
+              <p data-i18n="why.col1.body">We give them field experience, research mentorship and a view of whole populations.</p>
             </div>
             <div class="home-why-col">
-              <h3>Communities need health information they can trust</h3>
-              <p>We work with schools, neighbourhoods and institutions to share the science clearly.</p>
+              <h3 data-i18n="why.col2.title">Communities need health information they can trust</h3>
+              <p data-i18n="why.col2.body">We work with schools, neighbourhoods and institutions to share the science clearly.</p>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- 4. What We Do (6 Programme Rows) -->
+      <!-- 4. What We Do (6 Classic Swiss Indexed Programme Rows) -->
       <div class="home-section">
         <div class="container">
-          <h2 class="home-h2">What we do</h2>
+          <div class="home-chapter" aria-hidden="true">
+            <span class="home-chapter-num">03</span>
+            <span class="home-chapter-rule"></span>
+            <span class="home-chapter-label" data-i18n="chapters.prog">Programmes</span>
+          </div>
+          <h2 class="home-h2" data-i18n="prog.heading">What we do</h2>
           <ul class="home-prog-list">
             <li class="home-prog-row">
-              <span class="home-prog-title">School and youth clubs</span>
+              <span class="home-prog-index" aria-hidden="true">01</span>
+              <span class="home-prog-title" data-i18n="prog.1.title">School and youth clubs</span>
               <div class="home-prog-desc">
-                <strong>Young Public Health Champions</strong>
-                <span>Health clubs, quizzes and peer teaching</span>
+                <strong data-i18n="prog.1.name">Young Public Health Champions</strong>
+                <span data-i18n="prog.1.sub">Health clubs, quizzes and peer teaching</span>
               </div>
               <a class="home-prog-link" href="#programmes" data-route="programmes" data-wing="All" data-scroll="prog-school-youth" aria-label="Details about School and youth clubs">
-                <span>Details</span>
+                <span data-i18n="prog.details">Details</span>
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
               </a>
             </li>
 
             <li class="home-prog-row">
-              <span class="home-prog-title">Student research</span>
+              <span class="home-prog-index" aria-hidden="true">02</span>
+              <span class="home-prog-title" data-i18n="prog.2.title">Student research</span>
               <div class="home-prog-desc">
-                <strong>Student Public Health Research Collaborative</strong>
-                <span>Research teams across campuses, with training and mentors</span>
+                <strong data-i18n="prog.2.name">Student Public Health Research Collaborative</strong>
+                <span data-i18n="prog.2.sub">Research teams across campuses, with training and mentors</span>
               </div>
               <a class="home-prog-link" href="#programmes" data-route="programmes" data-wing="All" data-scroll="prog-research-collab" aria-label="Details about Student research">
-                <span>Details</span>
+                <span data-i18n="prog.details">Details</span>
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
               </a>
             </li>
 
             <li class="home-prog-row">
-              <span class="home-prog-title">Workshops and talks</span>
+              <span class="home-prog-index" aria-hidden="true">03</span>
+              <span class="home-prog-title" data-i18n="prog.3.title">Workshops and talks</span>
               <div class="home-prog-desc">
-                <strong>Public Health Conversations, every month</strong>
-                <span>Epidemiology, study design and scientific writing</span>
+                <strong data-i18n="prog.3.name">Public Health Conversations, every month</strong>
+                <span data-i18n="prog.3.sub">Epidemiology, study design and scientific writing</span>
               </div>
               <a class="home-prog-link" href="#programmes" data-route="programmes" data-wing="All" data-scroll="prog-workshops-knowledge" aria-label="Details about Workshops and talks">
-                <span>Details</span>
+                <span data-i18n="prog.details">Details</span>
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
               </a>
             </li>
 
             <li class="home-prog-row">
-              <span class="home-prog-title">Public education</span>
+              <span class="home-prog-index" aria-hidden="true">04</span>
+              <span class="home-prog-title" data-i18n="prog.4.title">Public education</span>
               <div class="home-prog-desc">
-                <strong>Awareness campaigns through the year</strong>
-                <span>Plain-language toolkits for homes and campuses</span>
+                <strong data-i18n="prog.4.name">Awareness campaigns through the year</strong>
+                <span data-i18n="prog.4.sub">Plain-language toolkits for homes and campuses</span>
               </div>
               <a class="home-prog-link" href="#programmes" data-route="programmes" data-wing="All" data-scroll="prog-ph-education" aria-label="Details about Public education">
-                <span>Details</span>
+                <span data-i18n="prog.details">Details</span>
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
               </a>
             </li>
 
             <li class="home-prog-row">
-              <span class="home-prog-title">Community health</span>
+              <span class="home-prog-index" aria-hidden="true">05</span>
+              <span class="home-prog-title" data-i18n="prog.5.title">Community health</span>
               <div class="home-prog-desc">
-                <strong>Health camps and preventive screening</strong>
-                <span>Local projects near our campuses</span>
+                <strong data-i18n="prog.5.name">Health camps and preventive screening</strong>
+                <span data-i18n="prog.5.sub">Local projects near our campuses</span>
               </div>
               <a class="home-prog-link" href="#programmes" data-route="programmes" data-wing="All" data-scroll="prog-community-engagement" aria-label="Details about Community health">
-                <span>Details</span>
+                <span data-i18n="prog.details">Details</span>
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
               </a>
             </li>
 
             <li class="home-prog-row">
-              <span class="home-prog-title">Internships</span>
+              <span class="home-prog-index" aria-hidden="true">06</span>
+              <span class="home-prog-title" data-i18n="prog.6.title">Internships</span>
               <div class="home-prog-desc">
-                <strong>Guided placements</strong>
-                <span>Research, community and digital health, with a mentor</span>
+                <strong data-i18n="prog.6.name">Guided placements</strong>
+                <span data-i18n="prog.6.sub">Research, community and digital health, with a mentor</span>
               </div>
               <a class="home-prog-link" href="#programmes" data-route="programmes" data-wing="All" data-scroll="prog-internship-mentorship" aria-label="Details about Internships">
-                <span>Details</span>
+                <span data-i18n="prog.details">Details</span>
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
               </a>
             </li>
@@ -412,37 +458,42 @@
       <!-- 5. Health Themes We Work On (3 Columns) -->
       <div class="home-section home-themes-section">
         <div class="container">
-          <h2 class="home-h2">Health themes we work on</h2>
+          <div class="home-chapter" aria-hidden="true">
+            <span class="home-chapter-num">04</span>
+            <span class="home-chapter-rule"></span>
+            <span class="home-chapter-label" data-i18n="chapters.themes">Focus Domains</span>
+          </div>
+          <h2 class="home-h2" data-i18n="themes.heading">Health themes we work on</h2>
           <div class="home-themes-grid">
             <div class="home-theme-col">
-              <h3><span class="slash-accent" aria-hidden="true">/</span> Infection and environment</h3>
+              <h3><span class="slash-accent" aria-hidden="true">/</span> <span data-i18n="themes.c1.title">Infection and environment</span></h3>
               <ul>
-                <li>One Health: people, animals, environment</li>
-                <li>Infectious diseases and outbreaks</li>
+                <li data-i18n="themes.c1.i1">One Health: people, animals, environment</li>
+                <li data-i18n="themes.c1.i2">Infectious diseases and outbreaks</li>
               </ul>
             </div>
 
             <div class="home-theme-col">
-              <h3><span class="slash-accent" aria-hidden="true">/</span> Health through life</h3>
+              <h3><span class="slash-accent" aria-hidden="true">/</span> <span data-i18n="themes.c2.title">Health through life</span></h3>
               <ul>
-                <li>Heart disease, diabetes and cancer</li>
-                <li>Mental and youth health</li>
-                <li>Women's and child health</li>
+                <li data-i18n="themes.c2.i1">Heart disease, diabetes and cancer</li>
+                <li data-i18n="themes.c2.i2">Mental and youth health</li>
+                <li data-i18n="themes.c2.i3">Women's and child health</li>
               </ul>
             </div>
 
             <div class="home-theme-col">
-              <h3><span class="slash-accent" aria-hidden="true">/</span> Systems and fairness</h3>
+              <h3><span class="slash-accent" aria-hidden="true">/</span> <span data-i18n="themes.c3.title">Systems and fairness</span></h3>
               <ul>
-                <li>Health at work</li>
-                <li>Digital public health</li>
-                <li>Housing, income and health equity</li>
-                <li>Health systems and policy</li>
+                <li data-i18n="themes.c3.i1">Health at work</li>
+                <li data-i18n="themes.c3.i2">Digital public health</li>
+                <li data-i18n="themes.c3.i3">Housing, income and health equity</li>
+                <li data-i18n="themes.c3.i4">Health systems and policy</li>
               </ul>
             </div>
           </div>
           <div style="margin-block-start: 1.75rem;">
-            <a class="home-text-link-blue" href="#themes" data-route="themes">Explore all nine health themes</a>
+            <a class="home-text-link-blue" href="#themes" data-route="themes" data-i18n="themes.all">Explore all nine health themes</a>
           </div>
         </div>
       </div>
@@ -450,64 +501,95 @@
       <!-- 6. Who We Are & How We're Run (Pale Blue Band) -->
       <div class="home-section home-band-pale">
         <div class="container">
+          <div class="home-chapter" aria-hidden="true">
+            <span class="home-chapter-num">05</span>
+            <span class="home-chapter-rule"></span>
+            <span class="home-chapter-label" data-i18n="chapters.people">Stewardship</span>
+          </div>
           <div class="home-two-col home-people-gov">
             <div>
-              <h2 class="home-h2">Who we are</h2>
+              <h2 class="home-h2" data-i18n="people.heading">Who we are</h2>
               <div class="home-team-mini-grid" id="home-team-mini"></div>
-              <a class="home-text-link-blue" href="#team" data-route="team">Meet the whole team</a>
+              <a class="home-text-link-blue" href="#team" data-route="team" data-i18n="people.all">Meet the whole team</a>
             </div>
 
             <div>
-              <h2 class="home-h2">How we're run</h2>
+              <h2 class="home-h2" data-i18n="gov.heading">How we're run</h2>
               <ul class="home-gov-list">
                 <li>
-                  <strong>Reviewed every quarter</strong>
-                  <span>Seven measures, from participation to funding</span>
+                  <strong data-i18n="gov.1.title">Reviewed every quarter</strong>
+                  <span data-i18n="gov.1.desc">Seven measures, from participation to funding</span>
                 </li>
                 <li>
-                  <strong>Reported every year</strong>
-                  <span>Our activities and accounts, open to read</span>
+                  <strong data-i18n="gov.2.title">Reported every year</strong>
+                  <span data-i18n="gov.2.desc">Our activities and accounts, open to read</span>
                 </li>
                 <li>
-                  <strong>Responsibly funded</strong>
-                  <span>Donations, partners and grants under Indian rules</span>
+                  <strong data-i18n="gov.3.title">Responsibly funded</strong>
+                  <span data-i18n="gov.3.desc">Donations, partners and grants under Indian rules</span>
                 </li>
               </ul>
-              <a class="home-text-link-blue" href="#governance" data-route="governance">Read about governance and funding</a>
+              <a class="home-text-link-blue" href="#governance" data-route="governance" data-i18n="gov.all">Read about governance and funding</a>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- 7. Take Your Part (Dark Band + Homepage Join Form) -->
+      <!-- 7. Take Your Part (Dark Band + Classic 14-District Index + Homepage Join Form) -->
       <div class="home-take-part" id="home-join-section">
         <div class="container">
+          <div class="home-chapter home-chapter-light" aria-hidden="true">
+            <span class="home-chapter-num">06</span>
+            <span class="home-chapter-rule"></span>
+            <span class="home-chapter-label" data-i18n="chapters.join">Membership</span>
+          </div>
           <div class="home-take-part-grid">
             <div class="home-steps-col">
-              <h2 class="home-h2 home-h2-light" id="take-your-part-heading">Take your part</h2>
+              <h2 class="home-h2 home-h2-light" id="take-your-part-heading" data-i18n="join.heading">Take your part</h2>
               <ol class="home-steps-list">
                 <li>
-                  <span class="home-step-num" aria-hidden="true">1</span>
+                  <span class="home-step-num" aria-hidden="true">01</span>
                   <div>
-                    <strong>Send your details</strong>
-                    <p>It takes five short answers.</p>
+                    <strong data-i18n="join.s1.title">Send your details</strong>
+                    <p data-i18n="join.s1.desc">It takes five short answers.</p>
                   </div>
                 </li>
                 <li>
-                  <span class="home-step-num" aria-hidden="true">2</span>
+                  <span class="home-step-num" aria-hidden="true">02</span>
                   <div>
-                    <strong>Hear from our founding team</strong>
-                    <p>They read your form and email you.</p>
+                    <strong data-i18n="join.s2.title">Hear from our founding team</strong>
+                    <p data-i18n="join.s2.desc">They read your form and email you.</p>
                   </div>
                 </li>
                 <li>
-                  <span class="home-step-num" aria-hidden="true">3</span>
+                  <span class="home-step-num" aria-hidden="true">03</span>
                   <div>
-                    <strong>Start with a programme</strong>
-                    <p>One that suits your interests and district.</p>
+                    <strong data-i18n="join.s3.title">Start with a programme</strong>
+                    <p data-i18n="join.s3.desc">One that suits your interests and district.</p>
                   </div>
                 </li>
               </ol>
+
+              <!-- Minimalist Interactive 14-District Kerala Index -->
+              <div class="kerala-district-strip">
+                <div class="kerala-district-label" data-i18n="join.districtsLabel">14 Districts · Select yours to pre-fill</div>
+                <div class="kerala-district-chips" id="kerala-district-chips" role="group" aria-label="Select a Kerala district">
+                  <button type="button" class="district-chip" data-pick-district="Alappuzha">Alappuzha</button>
+                  <button type="button" class="district-chip is-hub" data-pick-district="Ernakulam">Ernakulam</button>
+                  <button type="button" class="district-chip" data-pick-district="Idukki">Idukki</button>
+                  <button type="button" class="district-chip" data-pick-district="Kannur">Kannur</button>
+                  <button type="button" class="district-chip" data-pick-district="Kasaragod">Kasaragod</button>
+                  <button type="button" class="district-chip" data-pick-district="Kollam">Kollam</button>
+                  <button type="button" class="district-chip" data-pick-district="Kottayam">Kottayam</button>
+                  <button type="button" class="district-chip" data-pick-district="Kozhikode">Kozhikode</button>
+                  <button type="button" class="district-chip" data-pick-district="Malappuram">Malappuram</button>
+                  <button type="button" class="district-chip" data-pick-district="Palakkad">Palakkad</button>
+                  <button type="button" class="district-chip" data-pick-district="Pathanamthitta">Pathanamthitta</button>
+                  <button type="button" class="district-chip is-hub" data-pick-district="Thiruvananthapuram">Thiruvananthapuram</button>
+                  <button type="button" class="district-chip" data-pick-district="Thrissur">Thrissur</button>
+                  <button type="button" class="district-chip" data-pick-district="Wayanad">Wayanad</button>
+                </div>
+              </div>
             </div>
 
             <div class="home-form-card">
@@ -515,7 +597,7 @@
                 <input type="text" name="_honey" tabindex="-1" autocomplete="off" class="visually-hidden" aria-hidden="true">
                 <div class="home-form-fields">
                   <div class="home-field">
-                    <label for="home-full-name">Full name</label>
+                    <label for="home-full-name" data-i18n="form.name">Full name</label>
                     <input
                       id="home-full-name"
                       name="fullName"
@@ -527,12 +609,12 @@
                       data-error="home-name-error"
                     >
                     <div id="home-name-error" class="error-msg">
-                      <span role="img" aria-label="Error">!</span> Please enter your full name (at least 2 characters).
+                      <span role="img" aria-label="Error">!</span> <span data-i18n="form.nameErr">Please enter your full name (at least 2 characters).</span>
                     </div>
                   </div>
 
                   <div class="home-field">
-                    <label for="home-email">Email</label>
+                    <label for="home-email" data-i18n="form.email">Email</label>
                     <input
                       id="home-email"
                       name="email"
@@ -546,30 +628,30 @@
                       data-error="home-email-error"
                     >
                     <div id="home-email-error" class="error-msg">
-                      <span role="img" aria-label="Error">!</span> Please enter a valid email address (for example, name@example.com).
+                      <span role="img" aria-label="Error">!</span> <span data-i18n="form.emailErr">Please enter a valid email address (for example, name@example.com).</span>
                     </div>
                   </div>
 
                   <div class="home-field-row-2">
                     <div class="home-field">
-                      <label for="home-role">I am a</label>
+                      <label for="home-role" data-i18n="form.role">I am a</label>
                       <select id="home-role" name="role" required data-error="home-role-error">
-                        <option value="">Choose one</option>
-                        <option value="Student">Student</option>
-                        <option value="Volunteer">Volunteer</option>
-                        <option value="Professional">Professional</option>
-                        <option value="Researcher">Researcher</option>
-                        <option value="Institution">Institution</option>
+                        <option value="" data-i18n="form.choose">Choose one</option>
+                        <option value="Student" data-i18n="role.student.title">Student</option>
+                        <option value="Volunteer" data-i18n="role.volunteer.title">Volunteer</option>
+                        <option value="Professional" data-i18n="role.professional.title">Professional</option>
+                        <option value="Researcher" data-i18n="role.researcher.title">Researcher</option>
+                        <option value="Institution" data-i18n="role.institution.title">Institution</option>
                       </select>
                       <div id="home-role-error" class="error-msg">
-                        <span role="img" aria-label="Error">!</span> Please choose your role.
+                        <span role="img" aria-label="Error">!</span> <span data-i18n="form.roleErr">Please choose your role.</span>
                       </div>
                     </div>
 
                     <div class="home-field">
-                      <label for="home-district">District</label>
+                      <label for="home-district" data-i18n="form.district">District</label>
                       <select id="home-district" name="district" required data-error="home-district-error">
-                        <option value="">Choose one</option>
+                        <option value="" data-i18n="form.choose">Choose one</option>
                         <option value="Alappuzha">Alappuzha</option>
                         <option value="Ernakulam">Ernakulam</option>
                         <option value="Idukki">Idukki</option>
@@ -586,13 +668,13 @@
                         <option value="Wayanad">Wayanad</option>
                       </select>
                       <div id="home-district-error" class="error-msg">
-                        <span role="img" aria-label="Error">!</span> Please choose your Kerala district.
+                        <span role="img" aria-label="Error">!</span> <span data-i18n="form.districtErr">Please choose your Kerala district.</span>
                       </div>
                     </div>
                   </div>
 
                   <div class="home-field">
-                    <label for="home-college">College or organisation (optional)</label>
+                    <label for="home-college" data-i18n="form.college">College or organisation (optional)</label>
                     <input
                       id="home-college"
                       name="college"
@@ -603,8 +685,8 @@
                   </div>
 
                   <div class="home-form-submit-row">
-                    <button class="home-btn-sky" id="home-submit-btn" type="submit">Send my details</button>
-                    <p class="home-form-note">Used only for joining and programme updates.</p>
+                    <button class="home-btn-sky" id="home-submit-btn" type="submit" data-i18n="form.submit">Send my details</button>
+                    <p class="home-form-note" data-i18n="form.privacy">Used only for joining and programme updates.</p>
                   </div>
                 </div>
               </form>
@@ -615,7 +697,7 @@
                 <p id="home-join-success-detail"></p>
                 <div class="success-actions">
                   <button type="button" class="btn-ghost-sm" id="home-copy-btn">Copy Summary</button>
-                  <a class="btn-ghost-sm" href="#programmes" data-route="programmes">Explore programmes</a>
+                  <a class="btn-ghost-sm" href="#programmes" data-route="programmes" data-i18n="form.exploreProg">Explore programmes</a>
                 </div>
               </div>
             </div>
@@ -1252,23 +1334,23 @@
             <span class="slash-accent" aria-hidden="true">/</span>
             <span data-brand-name>Kerala Public Health Collective</span>
           </a>
-          <p class="footer-location">Thiruvananthapuram and Kochi, Kerala, India</p>
+          <p class="footer-location" data-i18n="footer.location">Thiruvananthapuram and Kochi, Kerala, India</p>
         </div>
 
         <nav class="footer-nav" aria-label="Footer">
           <ul class="footer-links">
-            <li><a href="#vision" data-route="vision">About</a></li>
-            <li><a href="#programmes" data-route="programmes">Programmes</a></li>
-            <li><a href="#themes" data-route="themes">Health themes</a></li>
-            <li><a href="#team" data-route="team">Team</a></li>
-            <li><a href="#governance" data-route="governance">Governance</a></li>
-            <li><a href="#contact" data-route="contact">Contact</a></li>
+            <li><a href="#vision" data-route="vision" data-i18n="nav.about">About</a></li>
+            <li><a href="#programmes" data-route="programmes" data-i18n="nav.programmes">Programmes</a></li>
+            <li><a href="#themes" data-route="themes" data-i18n="nav.themes">Health themes</a></li>
+            <li><a href="#team" data-route="team" data-i18n="nav.team">Team</a></li>
+            <li><a href="#governance" data-route="governance" data-i18n="nav.governance">Governance</a></li>
+            <li><a href="#contact" data-route="contact" data-i18n="nav.contact">Contact</a></li>
           </ul>
         </nav>
       </div>
     </div>
   </footer>
 
-  <script type="module" src="./app.js?v=nk24"></script>
+  <script type="module" src="./app.js?v=nk26"></script>
 </body>
 </html>

@@ -230,6 +230,7 @@ function renderHome() {
   const ecgPillars = [
     {
       slot: "meera",
+      key: "edu",
       title: "Education",
       subtitle: "Health literacy",
       route: "programmes",
@@ -245,6 +246,7 @@ function renderHome() {
     },
     {
       slot: "karthika",
+      key: "comm",
       title: "Community",
       subtitle: "Collective action",
       route: "programmes",
@@ -264,6 +266,7 @@ function renderHome() {
     },
     {
       slot: "zajil",
+      key: "res",
       title: "Research",
       subtitle: "Field evidence",
       route: "programmes",
@@ -281,6 +284,7 @@ function renderHome() {
     },
     {
       slot: "avani",
+      key: "one",
       title: "One Health",
       subtitle: "People & planet",
       route: "themes",
@@ -312,8 +316,8 @@ function renderHome() {
           >
             <span class="ecg-node-avatar ecg-node-icon">${item.icon}</span>
             <span class="ecg-node-caption">
-              <span class="ecg-node-name">${escapeHtml(item.title)}</span>
-              <span class="ecg-node-role">${escapeHtml(item.subtitle)}</span>
+              <span class="ecg-node-name" data-i18n="pillar.${item.key}.title">${escapeHtml(item.title)}</span>
+              <span class="ecg-node-role" data-i18n="pillar.${item.key}.sub">${escapeHtml(item.subtitle)}</span>
             </span>
             <span class="ecg-node-chevron" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
@@ -327,10 +331,9 @@ function renderHome() {
   const homeView = document.getElementById("view-home");
   if (motionToggle && homeView && !motionToggle.dataset.bound) {
     motionToggle.dataset.bound = "true";
-    const labelEl = motionToggle.querySelector(".ecg-motion-label");
     motionToggle.addEventListener("click", () => {
-      const paused = homeView.classList.toggle("is-motion-paused");
-      if (labelEl) labelEl.textContent = paused ? "Play pulse" : "Pause pulse";
+      homeView.classList.toggle("is-motion-paused");
+      syncPulseToggleLabel();
     });
   }
 
@@ -854,6 +857,8 @@ function navigateTo(route, options = { updateHash: true, focusMain: false }) {
 /* ==========================================================================
    6. Modern Web Guidance: Responsive Popover Navbar Measurement
    ========================================================================== */
+let remeasureNavbar = null;
+
 function initResponsiveNavbar() {
   const header = document.getElementById("site-header");
   const inner = document.getElementById("header-inner");
@@ -900,6 +905,11 @@ function initResponsiveNavbar() {
     });
   };
 
+  remeasureNavbar = () => {
+    lastMeasuredWidth = 0;
+    updateNavLayout();
+  };
+
   if ("ResizeObserver" in window) {
     const ro = new ResizeObserver(updateNavLayout);
     ro.observe(header);
@@ -908,7 +918,7 @@ function initResponsiveNavbar() {
     window.addEventListener("resize", updateNavLayout);
   }
   if (document.fonts && document.fonts.ready) {
-    document.fonts.ready.then(updateNavLayout);
+    document.fonts.ready.then(remeasureNavbar);
   }
   updateNavLayout();
 
@@ -1730,6 +1740,262 @@ function initScrollReveals() {
   targets.forEach((el) => io.observe(el));
 }
 
+/* ==========================================================================
+   10. Minimalist Bilingual Switcher (English / മലയാളം) & 14-District Strip
+   ========================================================================== */
+const I18N_ML = {
+  "nav.home": "ഹോം",
+  "nav.menu": "മെനു",
+  "nav.about": "ഞങ്ങളെക്കുറിച്ച്",
+  "nav.programmes": "പദ്ധതികൾ",
+  "nav.themes": "ആരോഗ്യ മേഖലകൾ",
+  "nav.team": "ടീം",
+  "nav.governance": "ഭരണഘടന",
+  "nav.contact": "ബന്ധപ്പെടുക",
+  "nav.join": "ചേരൂ",
+  "hero.line1": "എല്ലാവർക്കും",
+  "hero.line2": "ആരോഗ്യം",
+  "hero.lead": "കേരളത്തിലെ യുവജന നേതൃത്വത്തിലുള്ള പൊതുജനാരോഗ്യ കൂട്ടായ്മ. ഫീൽഡിൽ പഠിക്കാം, ഹെൽത്ത് ക്ലബ്ബുകൾ നടത്താം, ഗവേഷണ സംഘത്തിന്റെ ഭാഗമാകാം.",
+  "hero.ctaPrimary": "കൂട്ടായ്മയിൽ ചേരൂ",
+  "hero.ctaSecondary": "പദ്ധതികൾ കാണാം",
+  "pillar.edu.title": "വിദ്യാഭ്യാസം",
+  "pillar.edu.sub": "ആരോഗ്യ സാക്ഷരത",
+  "pillar.comm.title": "സമൂഹം",
+  "pillar.comm.sub": "കൂട്ടായ പ്രവർത്തനം",
+  "pillar.res.title": "ഗവേഷണം",
+  "pillar.res.sub": "ഫീൽഡ് തെളിവുകൾ",
+  "pillar.one.title": "വൺ ഹെൽത്ത്",
+  "pillar.one.sub": "മനുഷ്യനും പ്രകൃതിയും",
+  "chapters.part": "പങ്കാളിത്തം",
+  "chapters.why": "ലക്ഷ്യം",
+  "chapters.prog": "പദ്ധതികൾ",
+  "chapters.themes": "പ്രധാന മേഖലകൾ",
+  "chapters.people": "നേതൃത്വം",
+  "chapters.join": "അംഗത്വം",
+  "part.heading": "നിങ്ങൾക്കും എങ്ങനെ പങ്കാളിയാകാം",
+  "role.student.title": "വിദ്യാർത്ഥി",
+  "role.student.desc": "ഫീൽഡ് പഠനം, വർക്ക്ഷോപ്പുകൾ, ഗവേഷണ മാർഗ്ഗനിർദ്ദേശം എന്നിവ നേടാം.",
+  "role.student.cta": "വിദ്യാർത്ഥിയായി ചേരൂ",
+  "role.volunteer.title": "വളണ്ടിയർ",
+  "role.volunteer.desc": "സ്കൂൾ ഹെൽത്ത് ക്ലബ്ബുകളും പ്രാദേശിക ബോധവൽക്കരണവും നയിക്കാം.",
+  "role.volunteer.cta": "വളണ്ടിയറായി ചേരൂ",
+  "role.professional.title": "പ്രൊഫഷണൽ",
+  "role.professional.desc": "നിങ്ങളുടെ വൈദഗ്ധ്യം പങ്കുവെക്കാം, വിദ്യാർത്ഥികൾക്ക് വഴികാട്ടിയാകാം.",
+  "role.professional.cta": "പ്രൊഫഷണലായി ചേരൂ",
+  "role.researcher.title": "ഗവേഷകൻ",
+  "role.researcher.desc": "പഠനങ്ങൾക്ക് നേതൃത്വം നൽകാം, വിദ്യാർത്ഥി സംഘങ്ങളെ നയിക്കാം.",
+  "role.researcher.cta": "ഗവേഷകനായി ചേരൂ",
+  "role.institution.title": "സ്ഥാപനം",
+  "role.institution.desc": "പരിപാടികൾക്കും ഫീൽഡ് പ്ലേസ്മെന്റുകൾക്കും വേദിയാകാം.",
+  "role.institution.cta": "ഞങ്ങളുമായി സഹകരിക്കൂ",
+  "why.heading": "ഞങ്ങളുടെ ലക്ഷ്യം",
+  "why.epigraph": "“ആരോഗ്യം എല്ലാവരുടെയും കരുതലാണ്; ആരോഗ്യമുള്ള സമൂഹം ഉറപ്പാക്കുക എന്നത് എല്ലാവരുടെയും ഉത്തരവാദിത്തമാണ്.”",
+  "why.col1.title": "ക്ലിനിക്കിന് പുറത്തുള്ള പഠനം വിദ്യാർത്ഥികൾക്ക് വിരളമാണ്",
+  "why.col1.body": "ഫീൽഡ് അനുഭവവും ഗവേഷണ മാർഗ്ഗനിർദ്ദേശവും സമൂഹത്തിന്റെ സമഗ്ര ആരോഗ്യ കാഴ്ചപ്പാടും ഞങ്ങൾ നൽകുന്നു.",
+  "why.col2.title": "സമൂഹത്തിന് വിശ്വസിക്കാവുന്ന ആരോഗ്യ വിവരങ്ങൾ ആവശ്യമാണ്",
+  "why.col2.body": "സ്കൂളുകൾ, അയൽക്കൂട്ടങ്ങൾ, സ്ഥാപനങ്ങൾ എന്നിവയുമായി ചേർന്ന് ശാസ്ത്രീയ അറിവുകൾ ലളിതമായി പങ്കുവെക്കുന്നു.",
+  "prog.heading": "ഞങ്ങൾ ചെയ്യുന്ന കാര്യങ്ങൾ",
+  "prog.details": "വിശദാംശങ്ങൾ",
+  "prog.1.title": "സ്കൂൾ & യൂത്ത് ക്ലബ്ബുകൾ",
+  "prog.1.name": "യംഗ് പബ്ലിക് ഹെൽത്ത് ചാമ്പ്യൻസ്",
+  "prog.1.sub": "ഹെൽത്ത് ക്ലബ്ബുകൾ, ക്വിസ്സുകൾ, പിയർ പഠനം",
+  "prog.2.title": "വിദ്യാർത്ഥി ഗവേഷണം",
+  "prog.2.name": "സ്റ്റുഡന്റ് പബ്ലിക് ഹെൽത്ത് റിസർച്ച് കൊളാബറേറ്റീവ്",
+  "prog.2.sub": "ക്യാമ്പസുകളിലുടനീളം പരിശീലനവും മെന്റർഷിപ്പുമുള്ള ഗവേഷണ സംഘങ്ങൾ",
+  "prog.3.title": "വർക്ക്ഷോപ്പുകളും സംവാദങ്ങളും",
+  "prog.3.name": "പബ്ലിക് ഹെൽത്ത് കോൺവർസേഷൻസ് (പ്രതിമാസം)",
+  "prog.3.sub": "എപ്പിഡെമിയോളജി, പഠനരൂപകൽപ്പന, ശാസ്ത്രീയ എഴുത്ത്",
+  "prog.4.title": "പൊതുജന വിദ്യാഭ്യാസം",
+  "prog.4.name": "വർഷം മുഴുവൻ ബോധവൽക്കരണ ക്യാമ്പെയ്നുകൾ",
+  "prog.4.sub": "വീടുകൾക്കും ക്യാമ്പസുകൾക്കും ലളിതമായ ആരോഗ്യ കൈപ്പുസ്തകങ്ങൾ",
+  "prog.5.title": "കമ്മ്യൂണിറ്റി ഹെൽത്ത്",
+  "prog.5.name": "ആരോഗ്യ ക്യാമ്പുകളും പ്രതിരോധ പരിശോധനകളും",
+  "prog.5.sub": "ക്യാമ്പസുകൾക്ക് സമീപമുള്ള പ്രാദേശിക പദ്ധതികൾ",
+  "prog.6.title": "ഇന്റേൺഷിപ്പുകൾ",
+  "prog.6.name": "വഴികാട്ടിയോടുകൂടിയ പ്ലേസ്മെന്റുകൾ",
+  "prog.6.sub": "ഗവേഷണം, കമ്മ്യൂണിറ്റി, ഡിജിറ്റൽ ഹെൽത്ത് മേഖലകളിൽ മെന്റർഷിപ്പ്",
+  "themes.heading": "ഞങ്ങൾ പ്രവർത്തിക്കുന്ന ആരോഗ്യ മേഖലകൾ",
+  "themes.c1.title": "അണുബാധയും പരിസ്ഥിതിയും",
+  "themes.c1.i1": "വൺ ഹെൽത്ത്: മനുഷ്യൻ, മൃഗങ്ങൾ, പരിസ്ഥിതി",
+  "themes.c1.i2": "പകർച്ചവ്യാധികളും രോഗപ്രതിരോധവും",
+  "themes.c2.title": "ജീവിതചക്രത്തിലെ ആരോഗ്യം",
+  "themes.c2.i1": "ഹൃദ്രോഗം, പ്രമേഹം, കാൻസർ",
+  "themes.c2.i2": "മാനസികാരോഗ്യവും യുവജന ആരോഗ്യവും",
+  "themes.c2.i3": "സ്ത്രീകളുടെയും കുട്ടികളുടെയും ആരോഗ്യം",
+  "themes.c3.title": "ആരോഗ്യ സംവിധാനങ്ങളും സമത്വവും",
+  "themes.c3.i1": "തൊഴിലിടങ്ങളിലെ ആരോഗ്യം",
+  "themes.c3.i2": "ഡിജിറ്റൽ പൊതുജനാരോഗ്യം",
+  "themes.c3.i3": "പാർപ്പിടം, വരുമാനം, ആരോഗ്യ സമത്വം",
+  "themes.c3.i4": "ആരോഗ്യ സംവിധാനങ്ങളും നയങ്ങളും",
+  "themes.all": "ഒൻപത് ആരോഗ്യ മേഖലകളും കാണാം",
+  "people.heading": "ഞങ്ങൾ ആരാണ്",
+  "people.all": "മുഴുവൻ ടീമിനെയും പരിചയപ്പെടൂ",
+  "gov.heading": "ഞങ്ങളുടെ പ്രവർത്തന രീതി",
+  "gov.1.title": "ത്രൈമാസ അവലോകനം",
+  "gov.1.desc": "പങ്കാളിത്തം മുതൽ ഫണ്ടിങ് വരെ ഏഴ് സുതാര്യ മാനദണ്ഡങ്ങൾ",
+  "gov.2.title": "വാർഷിക റിപ്പോർട്ടിങ്",
+  "gov.2.desc": "പ്രവർത്തനങ്ങളും കണക്കുകളും പൊതുജനങ്ങൾക്ക് വായിക്കാം",
+  "gov.3.title": "ഉത്തരവാദിത്തമുള്ള ഫണ്ടിങ്",
+  "gov.3.desc": "ഇന്ത്യൻ നിയമങ്ങൾക്കനുസൃതമായ സംഭാവനകൾ, പങ്കാളിത്തങ്ങൾ, ഗ്രാന്റുകൾ",
+  "gov.all": "ഭരണഘടനയും ഫണ്ടിങ്ങും വായിക്കൂ",
+  "join.heading": "നിങ്ങളും പങ്കാളിയാകൂ",
+  "join.s1.title": "നിങ്ങളുടെ വിവരങ്ങൾ അയയ്ക്കൂ",
+  "join.s1.desc": "അഞ്ച് ലളിതമായ ചോദ്യങ്ങൾ മാത്രം.",
+  "join.s2.title": "സ്ഥാപക സംഘം നിങ്ങളെ ബന്ധപ്പെടും",
+  "join.s2.desc": "നിങ്ങളുടെ ഫോം പരിശോധിച്ച് ഇമെയിൽ വഴി മറുപടി നൽകും.",
+  "join.s3.title": "ഒരു പദ്ധതിയിൽ തുടങ്ങൂ",
+  "join.s3.desc": "നിങ്ങളുടെ താല്പര്യത്തിനും ജില്ലയ്ക്കും അനുയോജ്യമായത്.",
+  "join.districtsLabel": "14 ജില്ലകൾ · നിങ്ങളുടെ ജില്ല തിരഞ്ഞെടുക്കൂ",
+  "form.name": "പൂർണ്ണ നാമം",
+  "form.nameErr": "ദയവായി നിങ്ങളുടെ പേര് നൽകുക (കുറഞ്ഞത് 2 അക്ഷരങ്ങൾ).",
+  "form.email": "ഇമെയിൽ",
+  "form.emailErr": "സാധുവായ ഒരു ഇമെയിൽ വിലാസം നൽകുക (ഉദാ: name@example.com).",
+  "form.role": "ഞാൻ ഒരു",
+  "form.choose": "തിരഞ്ഞെടുക്കുക",
+  "form.roleErr": "ദയവായി നിങ്ങളുടെ റോൾ തിരഞ്ഞെടുക്കുക.",
+  "form.district": "ജില്ല",
+  "form.districtErr": "ദയവായി നിങ്ങളുടെ ജില്ല തിരഞ്ഞെടുക്കുക.",
+  "form.college": "കോളേജ് അല്ലെങ്കിൽ സ്ഥാപനം (ഓപ്ഷണൽ)",
+  "form.submit": "വിവരങ്ങൾ അയയ്ക്കൂ",
+  "form.privacy": "അംഗത്വത്തിനും പദ്ധതി വിവരങ്ങൾക്കും മാത്രമായി ഉപയോഗിക്കുന്നു.",
+  "form.exploreProg": "പദ്ധതികൾ കാണാം",
+  "footer.location": "തിരുവനന്തപുരം & കൊച്ചി, കേരളം, ഇന്ത്യ"
+};
+
+const DISTRICT_ML = {
+  Alappuzha: "ആലപ്പുഴ",
+  Ernakulam: "എറണാകുളം",
+  Idukki: "ഇടുക്കി",
+  Kannur: "കണ്ണൂർ",
+  Kasaragod: "കാസർഗോഡ്",
+  Kollam: "കൊല്ലം",
+  Kottayam: "കോട്ടയം",
+  Kozhikode: "കോഴിക്കോട്",
+  Malappuram: "മലപ്പുറം",
+  Palakkad: "പാലക്കാട്",
+  Pathanamthitta: "പത്തനംതിട്ട",
+  Thiruvananthapuram: "തിരുവനന്തപുരം",
+  Thrissur: "തൃശ്ശൂർ",
+  Wayanad: "വയനാട്"
+};
+
+let activeLang = "en";
+
+function syncPulseToggleLabel() {
+  const homeView = document.getElementById("view-home");
+  const labelEl = document.querySelector("#ecg-motion-toggle .ecg-motion-label");
+  if (!homeView || !labelEl) return;
+  const paused = homeView.classList.contains("is-motion-paused");
+  if (activeLang === "ml") {
+    labelEl.textContent = paused ? "പൾസ് തുടരുക" : "പൾസ് നിർത്തുക";
+  } else {
+    labelEl.textContent = paused ? "Play pulse" : "Pause pulse";
+  }
+}
+
+function applyLanguage(lang) {
+  const next = lang === "ml" ? "ml" : "en";
+  activeLang = next;
+  document.documentElement.lang = next;
+
+  document.querySelectorAll("[data-i18n]").forEach((el) => {
+    if (!el.dataset.i18nEn) {
+      el.dataset.i18nEn = el.textContent;
+    }
+    const key = el.getAttribute("data-i18n");
+    el.textContent = next === "ml" && I18N_ML[key] ? I18N_ML[key] : el.dataset.i18nEn;
+  });
+
+  // Translate 14 district chips & select option labels (keeping English option values intact for form routing)
+  document.querySelectorAll("[data-pick-district]").forEach((btn) => {
+    const val = btn.getAttribute("data-pick-district");
+    btn.textContent = next === "ml" && DISTRICT_ML[val] ? DISTRICT_ML[val] : val;
+  });
+
+  const districtSel = document.getElementById("home-district");
+  if (districtSel) {
+    [...districtSel.options].forEach((opt) => {
+      if (!opt.value) return;
+      opt.textContent = next === "ml" && DISTRICT_ML[opt.value] ? DISTRICT_ML[opt.value] : opt.value;
+    });
+  }
+
+  document.querySelectorAll("[data-lang-toggle]").forEach((btn) => {
+    btn.textContent = next === "ml" ? "EN" : "മല";
+    btn.setAttribute(
+      "aria-label",
+      next === "ml" ? "Switch language to English" : "Switch language to Malayalam"
+    );
+  });
+
+  syncPulseToggleLabel();
+
+  try {
+    localStorage.setItem("kphc_lang", next);
+  } catch {
+    // ignore storage errors
+  }
+
+  // Re-measure responsive header width after text length changes
+  if (typeof remeasureNavbar === "function") {
+    requestAnimationFrame(remeasureNavbar);
+  }
+}
+
+function initLanguageSwitcher() {
+  document.querySelectorAll("[data-lang-toggle]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      applyLanguage(activeLang === "ml" ? "en" : "ml");
+      announceFilterStatus(activeLang === "ml" ? "ഭാഷ മലയാളത്തിലേക്ക് മാറ്റി." : "Language switched to English.");
+    });
+  });
+
+  let saved = "en";
+  try {
+    const stored = localStorage.getItem("kphc_lang");
+    if (stored === "ml" || stored === "en") saved = stored;
+  } catch {
+    // ignore
+  }
+  if (saved === "ml") {
+    applyLanguage("ml");
+  }
+}
+
+function initDistrictStrip() {
+  const chipsWrap = document.getElementById("kerala-district-chips");
+  const districtSel = document.getElementById("home-district");
+  if (!chipsWrap || !districtSel) return;
+
+  const syncChips = (val) => {
+    chipsWrap.querySelectorAll("[data-pick-district]").forEach((btn) => {
+      const match = btn.getAttribute("data-pick-district") === val;
+      btn.classList.toggle("is-selected", match);
+      btn.setAttribute("aria-pressed", match ? "true" : "false");
+    });
+  };
+
+  chipsWrap.addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-pick-district]");
+    if (!btn) return;
+    const chosen = btn.getAttribute("data-pick-district");
+    districtSel.value = chosen;
+    districtSel.dispatchEvent(new Event("change", { bubbles: true }));
+    syncChips(chosen);
+    const nameInput = document.getElementById("home-full-name");
+    if (nameInput && !nameInput.value) {
+      nameInput.focus({ preventScroll: true });
+    }
+  });
+
+  districtSel.addEventListener("change", () => syncChips(districtSel.value));
+  const homeForm = document.getElementById("home-join-form");
+  if (homeForm) {
+    homeForm.addEventListener("reset", () => setTimeout(() => syncChips("")));
+  }
+  syncChips(districtSel.value);
+}
+
 function init() {
   hydrateBrandName();
   renderHome();
@@ -1743,7 +2009,9 @@ function init() {
   initDialogs();
   initAccessibleForm();
   initScrollChrome();
+  initDistrictStrip();
   bindEvents();
+  initLanguageSwitcher();
 
   const initialRoute = window.location.hash.replace("#", "") || "home";
   if (initialRoute === "home-join-form" || initialRoute === "home-join-section") {
