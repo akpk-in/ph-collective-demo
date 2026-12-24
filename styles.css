@@ -2154,7 +2154,7 @@ html[lang="ml"] .home-h2 {
 }
 
 html[lang="ml"] .home-hero-title {
-  font-size: clamp(1.85rem, 7.6vw, 3.1rem);
+  font-size: clamp(1.62rem, 7.1vw, 3rem);
   line-height: 1.18;
   letter-spacing: -0.02em;
 }
@@ -2163,9 +2163,13 @@ html[lang="ml"] .home-hero-title {
   display: block;
 }
 
+.hero-end-word {
+  white-space: nowrap;
+}
+
 .hero-dot {
   color: var(--brand-sky);
-  display: inline-block;
+  display: inline;
 }
 
 @media (min-width: 48rem) {
