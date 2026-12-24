@@ -2154,8 +2154,8 @@ html[lang="ml"] .home-h2 {
 }
 
 html[lang="ml"] .home-hero-title {
-  font-size: clamp(2.3rem, 9.2vw, 3.5rem);
-  line-height: 1.16;
+  font-size: clamp(1.85rem, 7.6vw, 3.1rem);
+  line-height: 1.18;
   letter-spacing: -0.02em;
 }
 
@@ -2175,7 +2175,7 @@ html[lang="ml"] .home-hero-title {
   }
 
   html[lang="ml"] .home-hero-title {
-    font-size: clamp(3rem, 6.8vw, 5.4rem);
+    font-size: clamp(2.55rem, 5.6vw, 4.75rem);
     line-height: 1.14;
   }
 
