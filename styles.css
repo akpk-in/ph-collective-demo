@@ -3867,7 +3867,9 @@ html[lang="ml"] .home-prog-title {
   inset-block-start: -0.07em;
   inset-inline-start: 0.14em;
   inline-size: 0.54em;
-  block-size: auto;
+  block-size: 0.39em;
+  aspect-ratio: 64 / 46;
+  max-inline-size: none;
   transform: rotate(-14deg);
   transform-origin: 28% 82%;
   pointer-events: none;
@@ -3878,6 +3880,7 @@ html[lang="ml"] .xmas-hero-cap {
   inset-block-start: -0.14em;
   inset-inline-start: 0.08em;
   inline-size: 0.56em;
+  block-size: 0.4em;
   transform: rotate(-12deg);
 }
 
