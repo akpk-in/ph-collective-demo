@@ -2012,25 +2012,26 @@ function initChristmasSnow() {
   let rafId = 0;
   let lastTs = 0;
 
-  // Glacier-sky hues calibrated to stay clearly legible on pure white (#FFFFFF) and luminous on dark (#07151F)
-  const palette = ["14, 165, 233", "56, 189, 248", "2, 132, 199", "125, 211, 252"];
+  // Calm soft glacier-sky hues — clearly readable without visual noise
+  const palette = ["56, 189, 248", "125, 211, 252", "14, 165, 233"];
 
   const buildParticles = () => {
-    const count = Math.max(42, Math.min(82, Math.round((width * height) / 16500)));
+    const isMobile = width < 768;
+    const count = isMobile ? 10 : 16;
     particles = Array.from({ length: count }, (_, i) => {
-      const depth = 0.5 + ((i * 37) % 100) / 120; // 0.50..1.33
+      const depth = 0.45 + ((i * 37) % 100) / 150; // 0.45..1.11
       const isCrystal = i % 2 === 0;
       return {
-        x: ((i + 0.5) / count) * width + (((i * 53) % 47) - 23),
+        x: ((i + 0.5) / count) * width + (((i * 41) % 33) - 16),
         y: ((i * 67) % 100) * 0.01 * height,
-        r: isCrystal ? 5.2 + depth * 3.1 : 2.1 + depth * 2.1,
-        vy: (28 + depth * 32) * (isCrystal ? 0.85 : 1),
-        swayAmp: 14 + depth * 18,
-        swayFreq: 0.55 + (i % 5) * 0.14,
-        phase: i * 1.17,
+        r: isCrystal ? 4.2 + depth * 2.1 : 1.8 + depth * 1.2,
+        vy: (16 + depth * 16) * (isCrystal ? 0.85 : 1),
+        swayAmp: 10 + depth * 12,
+        swayFreq: 0.42 + (i % 5) * 0.1,
+        phase: i * 1.31,
         rot: (i * 0.7) % (Math.PI * 2),
-        vRot: ((i % 2 === 0 ? 1 : -1) * (0.3 + (i % 4) * 0.12)),
-        alpha: isCrystal ? 0.58 + (i % 3) * 0.11 : 0.48 + (i % 3) * 0.12,
+        vRot: ((i % 2 === 0 ? 1 : -1) * (0.22 + (i % 4) * 0.08)),
+        alpha: isCrystal ? 0.44 + (i % 3) * 0.06 : 0.38 + (i % 3) * 0.06,
         rgb: palette[i % palette.length],
         isCrystal
       };
