@@ -47,11 +47,12 @@
     href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..500&family=Noto+Sans+Malayalam:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
     rel="stylesheet"
   >
-  <link rel="stylesheet" href="./styles.css?v=nk31">
+  <link rel="stylesheet" href="./styles.css?v=nk32">
 </head>
-<body>
+<body class="xmas-theme">
   <a class="skip-link" href="#main-content">Skip to main content</a>
   <div id="filter-announcer" class="visually-hidden" role="status" aria-live="polite" aria-atomic="true"></div>
+  <canvas class="xmas-snow-canvas" id="xmas-snow-canvas" aria-hidden="true"></canvas>
 
   <!-- Minimalist Architectural Header (Logo · Nav · Language · Join us) -->
   <header class="site-header" id="site-header">
@@ -124,7 +125,7 @@
       <div class="home-hero">
         <div class="container">
           <h1 class="home-hero-title" id="home-heading">
-            <span data-i18n="hero.line1">All for</span> <br class="hero-mobile-break"><span class="hero-end-word"><span data-i18n="hero.line2">health</span><span class="hero-dot" aria-hidden="true">.</span></span>
+            <span class="xmas-cap-anchor"><svg class="xmas-hero-cap" viewBox="0 0 64 46" fill="none" aria-hidden="true"><path d="M12 31C15.5 14.5 29.5 4 46.5 5.2C51.2 5.5 55.2 7.5 57.5 10.6C48 11.4 41.2 17 39.2 28.5L12 31Z" fill="#EA4335"/><path d="M39.2 28.5C40.4 19.8 45.2 13.8 53.2 11.4C44.2 12.6 38 18.6 35.2 29L39.2 28.5Z" fill="#C5221F"/><rect x="8" y="27.2" width="35" height="9.2" rx="4.6" transform="rotate(-5.5 8 27.2)" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.2"/><circle cx="57" cy="12.5" r="5.4" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.2"/></svg><span data-i18n="hero.line1">All for</span></span> <br class="hero-mobile-break"><span class="hero-end-word"><span data-i18n="hero.line2">health</span><span class="hero-dot" aria-hidden="true">.</span><svg class="xmas-sparkle" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2L13.9 9.2L21 11L13.9 12.8L12 20L10.1 12.8L3 11L10.1 9.2L12 2Z" fill="#0EA5E9"/></svg></span>
           </h1>
         </div>
 
@@ -1351,6 +1352,6 @@
     </div>
   </footer>
 
-  <script type="module" src="./app.js?v=nk31"></script>
+  <script type="module" src="./app.js?v=nk32"></script>
 </body>
 </html>

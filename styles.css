@@ -3855,6 +3855,85 @@ html[lang="ml"] .home-prog-title {
 }
 
 /* ==========================================================================
+   Minimal Christmas Theme — Google / Antigravity Restraint (1-class removable)
+   ========================================================================== */
+.xmas-cap-anchor {
+  position: relative;
+  display: inline-block;
+}
+
+.xmas-hero-cap {
+  position: absolute;
+  inset-block-start: -0.07em;
+  inset-inline-start: 0.14em;
+  inline-size: 0.54em;
+  block-size: auto;
+  transform: rotate(-14deg);
+  transform-origin: 28% 82%;
+  pointer-events: none;
+  z-index: 2;
+}
+
+html[lang="ml"] .xmas-hero-cap {
+  inset-block-start: -0.14em;
+  inset-inline-start: 0.08em;
+  inline-size: 0.56em;
+  transform: rotate(-12deg);
+}
+
+.xmas-sparkle {
+  display: inline-block;
+  inline-size: 0.22em;
+  block-size: 0.22em;
+  vertical-align: super;
+  margin-inline-start: 0.04em;
+  transform: translateY(-0.18em);
+  opacity: 0.78;
+  pointer-events: none;
+}
+
+@keyframes xmasSparkleBreathe {
+  0%, 100% {
+    transform: translateY(-0.18em) scale(0.86) rotate(0deg);
+    opacity: 0.52;
+  }
+  50% {
+    transform: translateY(-0.18em) scale(1.08) rotate(12deg);
+    opacity: 0.95;
+  }
+}
+
+.xmas-snow-canvas {
+  position: fixed;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  pointer-events: none;
+  z-index: 45;
+  transition: opacity 0.35s ease;
+}
+
+.xmas-theme.is-motion-paused .xmas-snow-canvas {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .xmas-theme .xmas-sparkle {
+    animation: xmasSparkleBreathe 4.8s ease-in-out infinite;
+  }
+
+  .xmas-theme.is-motion-paused .xmas-sparkle {
+    animation-play-state: paused;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .xmas-snow-canvas {
+    display: none;
+  }
+}
+
+/* ==========================================================================
    Print / Save-as-PDF Stylesheet
    ========================================================================== */
 @media print {
@@ -3865,6 +3944,9 @@ html[lang="ml"] .home-prog-title {
   .btn-ghost-sm,
   .closing-strip,
   .ecg-controls-bar,
+  .xmas-snow-canvas,
+  .xmas-hero-cap,
+  .xmas-sparkle,
   dialog {
     display: none !important;
   }

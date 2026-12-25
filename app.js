@@ -332,7 +332,8 @@ function renderHome() {
   if (motionToggle && homeView && !motionToggle.dataset.bound) {
     motionToggle.dataset.bound = "true";
     motionToggle.addEventListener("click", () => {
-      homeView.classList.toggle("is-motion-paused");
+      const paused = homeView.classList.toggle("is-motion-paused");
+      document.body.classList.toggle("is-motion-paused", paused);
       syncPulseToggleLabel();
     });
   }
@@ -1996,6 +1997,152 @@ function initDistrictStrip() {
   syncChips(districtSel.value);
 }
 
+function initChristmasSnow() {
+  const canvas = document.getElementById("xmas-snow-canvas");
+  if (!canvas || !document.body.classList.contains("xmas-theme")) return;
+  if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return;
+
+  let width = 0;
+  let height = 0;
+  let dpr = 1;
+  let particles = [];
+  let rafId = 0;
+  let lastTs = 0;
+
+  // Glacier-sky hues calibrated to stay clearly legible on pure white (#FFFFFF) and luminous on dark (#07151F)
+  const palette = ["14, 165, 233", "56, 189, 248", "2, 132, 199", "125, 211, 252"];
+
+  const buildParticles = () => {
+    const count = Math.max(42, Math.min(82, Math.round((width * height) / 16500)));
+    particles = Array.from({ length: count }, (_, i) => {
+      const depth = 0.5 + ((i * 37) % 100) / 120; // 0.50..1.33
+      const isCrystal = i % 2 === 0;
+      return {
+        x: ((i + 0.5) / count) * width + (((i * 53) % 47) - 23),
+        y: ((i * 67) % 100) * 0.01 * height,
+        r: isCrystal ? 5.2 + depth * 3.1 : 2.1 + depth * 2.1,
+        vy: (28 + depth * 32) * (isCrystal ? 0.85 : 1),
+        swayAmp: 14 + depth * 18,
+        swayFreq: 0.55 + (i % 5) * 0.14,
+        phase: i * 1.17,
+        rot: (i * 0.7) % (Math.PI * 2),
+        vRot: ((i % 2 === 0 ? 1 : -1) * (0.3 + (i % 4) * 0.12)),
+        alpha: isCrystal ? 0.58 + (i % 3) * 0.11 : 0.48 + (i % 3) * 0.12,
+        rgb: palette[i % palette.length],
+        isCrystal
+      };
+    });
+  };
+
+  const drawCrystal = (p, cx, cy) => {
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.rotate(p.rot);
+    ctx.strokeStyle = `rgba(${p.rgb}, ${p.alpha.toFixed(2)})`;
+    ctx.lineWidth = Math.max(1.1, p.r * 0.16);
+    ctx.lineCap = "round";
+    for (let k = 0; k < 6; k += 1) {
+      const a = (k * Math.PI) / 3;
+      const cos = Math.cos(a);
+      const sin = Math.sin(a);
+      const tipX = cos * p.r;
+      const tipY = sin * p.r;
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      ctx.lineTo(tipX, tipY);
+      // Crisp geometric V-branch near outer third of each spoke
+      const bDist = p.r * 0.62;
+      const bLen = p.r * 0.28;
+      const bx = cos * bDist;
+      const by = sin * bDist;
+      ctx.moveTo(bx, by);
+      ctx.lineTo(bx + Math.cos(a + 0.58) * bLen, by + Math.sin(a + 0.58) * bLen);
+      ctx.moveTo(bx, by);
+      ctx.lineTo(bx + Math.cos(a - 0.58) * bLen, by + Math.sin(a - 0.58) * bLen);
+      ctx.stroke();
+    }
+    ctx.restore();
+  };
+
+  const renderAt = (t) => {
+    ctx.clearRect(0, 0, width, height);
+    for (const p of particles) {
+      const drawX = p.x + Math.sin(t * p.swayFreq + p.phase) * p.swayAmp;
+      if (p.isCrystal) {
+        drawCrystal(p, drawX, p.y);
+      } else {
+        ctx.fillStyle = `rgba(${p.rgb}, ${p.alpha.toFixed(2)})`;
+        ctx.beginPath();
+        ctx.arc(drawX, p.y, p.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+  };
+
+  const resize = () => {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    width = Math.max(canvas.clientWidth || window.innerWidth || 360, 1);
+    height = Math.max(canvas.clientHeight || window.innerHeight || 640, 1);
+    canvas.width = Math.round(width * dpr);
+    canvas.height = Math.round(height * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    buildParticles();
+    renderAt(performance.now() * 0.001);
+  };
+
+  const frame = (ts) => {
+    if (document.hidden || document.body.classList.contains("is-motion-paused")) {
+      lastTs = 0;
+      rafId = 0;
+      return;
+    }
+    const dt = lastTs ? Math.min((ts - lastTs) / 1000, 0.05) : 0.016;
+    lastTs = ts;
+    const t = ts * 0.001;
+
+    for (const p of particles) {
+      p.y += p.vy * dt;
+      p.rot += p.vRot * dt;
+      if (p.y - p.r > height + 14) {
+        p.y = -14;
+        p.x = (p.x + width * 0.37) % width;
+      }
+    }
+
+    renderAt(t);
+    rafId = requestAnimationFrame(frame);
+  };
+
+  const start = () => {
+    if (!rafId && !document.hidden && !document.body.classList.contains("is-motion-paused")) {
+      lastTs = 0;
+      rafId = requestAnimationFrame(frame);
+    }
+  };
+
+  resize();
+  window.addEventListener("resize", resize, { passive: true });
+  if ("ResizeObserver" in window) {
+    const ro = new ResizeObserver(() => resize());
+    ro.observe(canvas);
+  }
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden) start();
+  });
+
+  const motionToggle = document.getElementById("ecg-motion-toggle");
+  if (motionToggle) {
+    motionToggle.addEventListener("click", () => {
+      if (!document.body.classList.contains("is-motion-paused")) start();
+    });
+  }
+
+  start();
+}
+
 function init() {
   hydrateBrandName();
   renderHome();
@@ -2010,6 +2157,7 @@ function init() {
   initAccessibleForm();
   initScrollChrome();
   initDistrictStrip();
+  initChristmasSnow();
   bindEvents();
   initLanguageSwitcher();
 
